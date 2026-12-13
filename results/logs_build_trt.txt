@@ -1,85 +1,85 @@
-[12/12/2026-22:43:13] [TRT] [W] Missing scale and zero-point for tensor num_points, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:43:13] [TRT] [W] Missing scale and zero-point for tensor coords, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:43:13] [TRT] [W] Missing scale and zero-point for tensor dir_labels, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:43:13] [TRT] [W] Missing scale and zero-point for tensor /Greater_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:43:13] [TRT] [W] Missing scale and zero-point for tensor ONNXTRT_squeezeTensor_167_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:43:13] [TRT] [W] Missing scale and zero-point for tensor /TopK_output (1), expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:43:13] [TRT] [W] Missing scale and zero-point for tensor ONNXTRT_castHelper_169_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:43:13] [TRT] [W] Missing scale and zero-point for tensor /Constant_15_output_0_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:43:13] [TRT] [W] Missing scale and zero-point for tensor ONNXTRT_castHelper_171_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:43:13] [TRT] [W] Missing scale and zero-point for tensor /voxel_encoder/Slice_1_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:43:13] [TRT] [W] Missing scale and zero-point for tensor /Gather_11_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:43:13] [TRT] [W] Missing scale and zero-point for tensor ONNXTRT_castHelper_172_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:43:13] [TRT] [W] Missing scale and zero-point for tensor ONNXTRT_castHelper_209_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:43:13] [TRT] [W] Missing scale and zero-point for tensor /Gather_10_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:43:13] [TRT] [W] Missing scale and zero-point for tensor ONNXTRT_castHelper_210_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:43:13] [TRT] [W] Missing scale and zero-point for tensor ONNXTRT_castHelper_110_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:43:13] [TRT] [W] Missing scale and zero-point for tensor /voxel_encoder/Range_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:43:13] [TRT] [W] Missing scale and zero-point for tensor ONNXTRT_ShapeShuffle_120_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:43:13] [TRT] [W] Missing scale and zero-point for tensor /voxel_encoder/Reshape_1_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:43:13] [TRT] [W] Missing scale and zero-point for tensor /voxel_encoder/Reshape_2_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:43:13] [TRT] [W] Missing scale and zero-point for tensor /voxel_encoder/Cast_3_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:43:13] [TRT] [W] Missing scale and zero-point for tensor /voxel_encoder/Less_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:43:13] [TRT] [W] Missing scale and zero-point for tensor /TopK_output_1, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:43:13] [TRT] [W] Missing scale and zero-point for tensor /Gather_1_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:43:13] [TRT] [W] Missing scale and zero-point for tensor /Cast_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:43:13] [TRT] [W] Missing scale and zero-point for tensor ONNXTRT_Broadcast_130_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:43:13] [TRT] [W] Missing scale and zero-point for tensor /Mul_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:43:13] [TRT] [W] Missing scale and zero-point for tensor ONNXTRT_castHelper_131_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:43:13] [TRT] [W] Missing scale and zero-point for tensor /Gather_2_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:43:13] [TRT] [W] Missing scale and zero-point for tensor /Cast_1_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:43:13] [TRT] [W] Missing scale and zero-point for tensor /Add_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:43:13] [TRT] [W] Missing scale and zero-point for tensor /Reshape_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:43:13] [TRT] [W] Missing scale and zero-point for tensor ONNXTRT_castHelper_208_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:43:13] [TRT] [W] Missing scale and zero-point for tensor /Gather_9_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:43:13] [TRT] [W] Missing scale and zero-point for tensor /Expand_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:43:13] [TRT] [W] Missing scale and zero-point for tensor (Unnamed Layer* 197) [Cast]_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:45:29] [TRT] [W] Missing scale and zero-point for tensor num_points, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:45:29] [TRT] [W] Missing scale and zero-point for tensor coords, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:45:29] [TRT] [W] Missing scale and zero-point for tensor /Gather_9_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:45:29] [TRT] [W] Missing scale and zero-point for tensor ONNXTRT_castHelper_171_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:45:29] [TRT] [W] Missing scale and zero-point for tensor /Greater_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:45:29] [TRT] [W] Missing scale and zero-point for tensor dir_labels, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:45:29] [TRT] [W] Missing scale and zero-point for tensor ONNXTRT_squeezeTensor_167_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:45:29] [TRT] [W] Missing scale and zero-point for tensor /TopK_output_1, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:45:29] [TRT] [W] Missing scale and zero-point for tensor ONNXTRT_castHelper_169_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:45:29] [TRT] [W] Missing scale and zero-point for tensor ONNXTRT_castHelper_172_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:45:29] [TRT] [W] Missing scale and zero-point for tensor /TopK_output (1), expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:45:29] [TRT] [W] Missing scale and zero-point for tensor /Constant_15_output_0_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:45:29] [TRT] [W] Missing scale and zero-point for tensor /voxel_encoder/Slice_1_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:45:29] [TRT] [W] Missing scale and zero-point for tensor ONNXTRT_castHelper_209_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:45:29] [TRT] [W] Missing scale and zero-point for tensor /Gather_10_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:45:29] [TRT] [W] Missing scale and zero-point for tensor ONNXTRT_castHelper_210_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:45:29] [TRT] [W] Missing scale and zero-point for tensor ONNXTRT_castHelper_110_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:45:29] [TRT] [W] Missing scale and zero-point for tensor /voxel_encoder/Range_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:45:29] [TRT] [W] Missing scale and zero-point for tensor ONNXTRT_ShapeShuffle_120_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:45:29] [TRT] [W] Missing scale and zero-point for tensor /voxel_encoder/Reshape_1_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:45:29] [TRT] [W] Missing scale and zero-point for tensor /voxel_encoder/Reshape_2_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:45:29] [TRT] [W] Missing scale and zero-point for tensor /voxel_encoder/Cast_3_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:45:29] [TRT] [W] Missing scale and zero-point for tensor /voxel_encoder/Less_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:45:29] [TRT] [W] Missing scale and zero-point for tensor /Gather_1_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:45:29] [TRT] [W] Missing scale and zero-point for tensor /Cast_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:45:29] [TRT] [W] Missing scale and zero-point for tensor ONNXTRT_Broadcast_130_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:45:29] [TRT] [W] Missing scale and zero-point for tensor /Mul_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:45:29] [TRT] [W] Missing scale and zero-point for tensor ONNXTRT_castHelper_131_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:45:29] [TRT] [W] Missing scale and zero-point for tensor /Gather_2_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:45:29] [TRT] [W] Missing scale and zero-point for tensor /Cast_1_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:45:29] [TRT] [W] Missing scale and zero-point for tensor /Add_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:45:29] [TRT] [W] Missing scale and zero-point for tensor /Reshape_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:45:29] [TRT] [W] Missing scale and zero-point for tensor /Gather_11_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:45:29] [TRT] [W] Missing scale and zero-point for tensor /Expand_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:45:29] [TRT] [W] Missing scale and zero-point for tensor (Unnamed Layer* 197) [Cast]_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:45:29] [TRT] [W] Missing scale and zero-point for tensor ONNXTRT_castHelper_208_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
-[12/12/2026-22:45:29] [TRT] [E] Error Code: 9: Skipping tactic 0x0000000000000000 due to exception [myelin_graph.h:attachExceptionMsgToGraph:840] MyelinCheckException: gvn.cpp:311: CHECK(graph().ssa_validation()) failed. 
-built pointpillars_fp32.engine in 17 s (42.4 MB)
-built pointpillars_fp16.engine in 41 s (20.3 MB)
-built pointpillars_int8.engine in 159 s (15.8 MB), minmax calibration on 100 tune frames
+[12/12/2026-23:58:14] [TRT] [W] Missing scale and zero-point for tensor num_points, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/12/2026-23:58:14] [TRT] [W] Missing scale and zero-point for tensor coords, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/12/2026-23:58:14] [TRT] [W] Missing scale and zero-point for tensor ONNXTRT_castHelper_169_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/12/2026-23:58:14] [TRT] [W] Missing scale and zero-point for tensor dir_labels, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/12/2026-23:58:14] [TRT] [W] Missing scale and zero-point for tensor /Greater_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/12/2026-23:58:14] [TRT] [W] Missing scale and zero-point for tensor /TopK_output (1), expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/12/2026-23:58:14] [TRT] [W] Missing scale and zero-point for tensor /Constant_15_output_0_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/12/2026-23:58:14] [TRT] [W] Missing scale and zero-point for tensor ONNXTRT_castHelper_171_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/12/2026-23:58:14] [TRT] [W] Missing scale and zero-point for tensor ONNXTRT_castHelper_172_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/12/2026-23:58:14] [TRT] [W] Missing scale and zero-point for tensor /TopK_output_1, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/12/2026-23:58:14] [TRT] [W] Missing scale and zero-point for tensor ONNXTRT_squeezeTensor_167_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/12/2026-23:58:14] [TRT] [W] Missing scale and zero-point for tensor /voxel_encoder/Slice_1_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/12/2026-23:58:14] [TRT] [W] Missing scale and zero-point for tensor ONNXTRT_castHelper_208_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/12/2026-23:58:14] [TRT] [W] Missing scale and zero-point for tensor /Gather_9_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/12/2026-23:58:14] [TRT] [W] Missing scale and zero-point for tensor ONNXTRT_castHelper_110_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/12/2026-23:58:14] [TRT] [W] Missing scale and zero-point for tensor /voxel_encoder/Range_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/12/2026-23:58:14] [TRT] [W] Missing scale and zero-point for tensor ONNXTRT_ShapeShuffle_120_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/12/2026-23:58:14] [TRT] [W] Missing scale and zero-point for tensor /voxel_encoder/Reshape_1_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/12/2026-23:58:14] [TRT] [W] Missing scale and zero-point for tensor /voxel_encoder/Reshape_2_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/12/2026-23:58:14] [TRT] [W] Missing scale and zero-point for tensor /voxel_encoder/Cast_3_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/12/2026-23:58:14] [TRT] [W] Missing scale and zero-point for tensor /voxel_encoder/Less_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/12/2026-23:58:14] [TRT] [W] Missing scale and zero-point for tensor /Gather_1_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/12/2026-23:58:14] [TRT] [W] Missing scale and zero-point for tensor /Cast_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/12/2026-23:58:14] [TRT] [W] Missing scale and zero-point for tensor ONNXTRT_Broadcast_130_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/12/2026-23:58:14] [TRT] [W] Missing scale and zero-point for tensor /Mul_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/12/2026-23:58:14] [TRT] [W] Missing scale and zero-point for tensor ONNXTRT_castHelper_131_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/12/2026-23:58:14] [TRT] [W] Missing scale and zero-point for tensor /Gather_2_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/12/2026-23:58:14] [TRT] [W] Missing scale and zero-point for tensor /Cast_1_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/12/2026-23:58:14] [TRT] [W] Missing scale and zero-point for tensor /Add_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/12/2026-23:58:14] [TRT] [W] Missing scale and zero-point for tensor /Reshape_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/12/2026-23:58:14] [TRT] [W] Missing scale and zero-point for tensor /Gather_10_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/12/2026-23:58:14] [TRT] [W] Missing scale and zero-point for tensor ONNXTRT_castHelper_209_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/12/2026-23:58:14] [TRT] [W] Missing scale and zero-point for tensor /Gather_11_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/12/2026-23:58:14] [TRT] [W] Missing scale and zero-point for tensor /Expand_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/12/2026-23:58:14] [TRT] [W] Missing scale and zero-point for tensor ONNXTRT_castHelper_210_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/12/2026-23:58:14] [TRT] [W] Missing scale and zero-point for tensor (Unnamed Layer* 197) [Cast]_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/13/2026-00:01:19] [TRT] [W] Missing scale and zero-point for tensor num_points, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/13/2026-00:01:19] [TRT] [W] Missing scale and zero-point for tensor coords, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/13/2026-00:01:19] [TRT] [W] Missing scale and zero-point for tensor ONNXTRT_castHelper_172_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/13/2026-00:01:19] [TRT] [W] Missing scale and zero-point for tensor dir_labels, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/13/2026-00:01:19] [TRT] [W] Missing scale and zero-point for tensor /Greater_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/13/2026-00:01:19] [TRT] [W] Missing scale and zero-point for tensor /TopK_output (1), expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/13/2026-00:01:19] [TRT] [W] Missing scale and zero-point for tensor ONNXTRT_squeezeTensor_167_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/13/2026-00:01:19] [TRT] [W] Missing scale and zero-point for tensor /TopK_output_1, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/13/2026-00:01:19] [TRT] [W] Missing scale and zero-point for tensor ONNXTRT_castHelper_169_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/13/2026-00:01:19] [TRT] [W] Missing scale and zero-point for tensor ONNXTRT_castHelper_171_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/13/2026-00:01:19] [TRT] [W] Missing scale and zero-point for tensor /Constant_15_output_0_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/13/2026-00:01:19] [TRT] [W] Missing scale and zero-point for tensor /voxel_encoder/Slice_1_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/13/2026-00:01:19] [TRT] [W] Missing scale and zero-point for tensor ONNXTRT_castHelper_208_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/13/2026-00:01:19] [TRT] [W] Missing scale and zero-point for tensor /Gather_9_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/13/2026-00:01:19] [TRT] [W] Missing scale and zero-point for tensor ONNXTRT_castHelper_110_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/13/2026-00:01:19] [TRT] [W] Missing scale and zero-point for tensor ONNXTRT_castHelper_209_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/13/2026-00:01:19] [TRT] [W] Missing scale and zero-point for tensor /voxel_encoder/Range_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/13/2026-00:01:19] [TRT] [W] Missing scale and zero-point for tensor ONNXTRT_ShapeShuffle_120_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/13/2026-00:01:19] [TRT] [W] Missing scale and zero-point for tensor /voxel_encoder/Reshape_1_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/13/2026-00:01:19] [TRT] [W] Missing scale and zero-point for tensor /voxel_encoder/Reshape_2_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/13/2026-00:01:19] [TRT] [W] Missing scale and zero-point for tensor /voxel_encoder/Cast_3_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/13/2026-00:01:19] [TRT] [W] Missing scale and zero-point for tensor /voxel_encoder/Less_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/13/2026-00:01:19] [TRT] [W] Missing scale and zero-point for tensor /Gather_1_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/13/2026-00:01:19] [TRT] [W] Missing scale and zero-point for tensor /Cast_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/13/2026-00:01:19] [TRT] [W] Missing scale and zero-point for tensor ONNXTRT_Broadcast_130_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/13/2026-00:01:19] [TRT] [W] Missing scale and zero-point for tensor /Mul_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/13/2026-00:01:19] [TRT] [W] Missing scale and zero-point for tensor ONNXTRT_castHelper_131_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/13/2026-00:01:19] [TRT] [W] Missing scale and zero-point for tensor /Gather_2_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/13/2026-00:01:19] [TRT] [W] Missing scale and zero-point for tensor /Cast_1_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/13/2026-00:01:19] [TRT] [W] Missing scale and zero-point for tensor /Add_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/13/2026-00:01:19] [TRT] [W] Missing scale and zero-point for tensor /Reshape_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/13/2026-00:01:19] [TRT] [W] Missing scale and zero-point for tensor ONNXTRT_castHelper_210_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/13/2026-00:01:19] [TRT] [W] Missing scale and zero-point for tensor /Gather_11_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/13/2026-00:01:19] [TRT] [W] Missing scale and zero-point for tensor /Gather_10_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/13/2026-00:01:19] [TRT] [W] Missing scale and zero-point for tensor /Expand_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/13/2026-00:01:19] [TRT] [W] Missing scale and zero-point for tensor (Unnamed Layer* 197) [Cast]_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/13/2026-00:01:20] [TRT] [E] Error Code: 9: Skipping tactic 0x0000000000000000 due to exception [myelin_graph.h:attachExceptionMsgToGraph:840] MyelinCheckException: gvn.cpp:311: CHECK(graph().ssa_validation()) failed. 
+built pointpillars_fp32.engine in 37 s (41.7 MB)
+built pointpillars_fp16.engine in 69 s (20.4 MB)
+built pointpillars_int8.engine in 198 s (15.6 MB), minmax calibration on 100 tune frames
 int8mixed: 14 layers pinned to FP16 (scopes ['/voxel_encoder/', '/bbox_head/'])
-built pointpillars_int8mixed.engine in 102 s (16.2 MB), minmax calibration on 100 tune frames
+built pointpillars_int8mixed.engine in 155 s (16.1 MB), minmax calibration on 100 tune frames
 # INT8 recipe check on the tune split (not the test split)
 
 | Variant | Car 3D moderate | Car BEV moderate | Pedestrian 3D moderate | Cyclist 3D moderate |
 |---|---|---|---|---|
 | torch-fp32 | 61.83 | 79.09 | 0.00 | 18.25 |
 | trt-int8 | 59.72 | 76.60 | 0.00 | 18.85 |
-| trt-int8mixed | 61.98 | 79.58 | 0.00 | 19.89 |
+| trt-int8mixed | 64.96 | 78.01 | 0.00 | 20.03 |

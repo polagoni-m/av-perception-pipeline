@@ -46,7 +46,7 @@ flowchart LR
     NMS --> ROS["ROS 2 node<br/>Detection3DArray + annotated image"]
 ```
 
-The ONNX/TensorRT graph covers everything from the pillar tensors to the top-K decoded boxes. Voxelization (a scatter with first-come point and pillar caps) and rotated NMS stay outside the graph in C++ on the CPU. Keeping them out means the graph has no custom ops, so the same ONNX file runs unchanged in ONNX Runtime CPU/CUDA and TensorRT. The cost is about 7 ms of CPU pre-processing per frame (see the latency table).
+The ONNX/TensorRT graph covers everything from the pillar tensors to the top-K decoded boxes. Voxelization (a scatter with first-come point and pillar caps) and rotated NMS stay outside the graph in C++ on the CPU. Keeping them out means the graph has no custom ops, so the same ONNX file runs unchanged in ONNX Runtime CPU/CUDA and TensorRT. The cost is roughly 7–11 ms of CPU pre-processing per frame, depending on machine load (end-to-end minus network in the latency table).
 
 ## Dataset, split and licence
 
@@ -96,6 +96,19 @@ Reading the table:
 * **Pedestrian:** gains the most (moderate 3D 17.81 → 30.85). This means the camera removes many confident LiDAR pedestrian false positives. The pedestrian GT count is small (59 moderate), so these AP values are noisy.
 * **Cyclist:** 3D AP is roughly unchanged, but BEV AP drops (easy −3.8, moderate −1.4). Fusion is not a uniform win.
 
+### Fusion v1 vs. v2 on the tune split
+
+Both fusion designs evaluated on the 214 tune frames only, from [`results/ap_table_tune.md`](results/ap_table_tune.md) (v2, the current design) and [`results/ap_table_tune_fusion_v1.md`](results/ap_table_tune_fusion_v1.md) (v1: its own tuned parameters, no rider merging). Moderate AP|R40, LiDAR-only / fused. These numbers are in-sample for the fusion parameters, which were tuned on the same frames, and the tune split has very few pedestrians (18 moderate, LiDAR-only AP 0.00).
+
+| Moderate AP | LiDAR-only | Fused v1 | Fused v2 |
+|---|---|---|---|
+| Car 3D @0.7 | 61.83 | 62.42 | 62.55 |
+| Car BEV @0.7 | 79.09 | 80.22 | 80.37 |
+| Cyclist 3D @0.5 | 18.25 | 16.34 | 28.61 |
+| Cyclist BEV @0.5 | 28.27 | 23.38 | 40.28 |
+
+The tune split shows the same Cyclist drop for v1 that was first noticed on the test split, and the gain from rider merging, without any test data. It does not undo the fact that the v2 design was prompted by a test-split result.
+
 ### Latency and throughput (PointPillars, batch 1)
 
 From [`results/latency.md`](results/latency.md). Setup:
@@ -107,15 +120,17 @@ From [`results/latency.md`](results/latency.md). Setup:
 
 | Variant | Network p50 (ms) | Network p95 (ms) | Throughput (frames/s) | End-to-end p50 (ms) | End-to-end p95 (ms) | GPU memory (MB) |
 |---|---|---|---|---|---|---|
-| PyTorch FP32 | 28.07 | 31.57 | 35.3 | 38.15 | 45.27 | 582 |
-| ONNX Runtime CUDA FP32 | 27.1 | 30.1 | 36.5 | 35.82 | 49.02 | 1046 |
-| TensorRT FP32 | 14.62 | 16.88 | 67.7 | 21.61 | 34.01 | 600 |
-| TensorRT FP16 | 8.57 | 10.54 | 115.6 | 16.9 | 25.29 | 580 |
-| TensorRT INT8 | 7.13 | 8.82 | 139.2 | 17.19 | 26.49 | 574 |
-| TensorRT INT8 + FP16 PFN/head | 6.52 | 8.04 | 153.2 | 15.2 | 21.68 | 376 |
-| ONNX Runtime CPU FP32 | 343.53 | 389.76 | 2.8 | 345.38 | 393.28 | n/a (CPU) |
+| PyTorch FP32 | 35.91 | 77.83 | 19.8 | 43.39 | 65.03 | 582 |
+| ONNX Runtime CUDA FP32 | 37.31 | 58.02 | 21.3 | 45.03 | 81.91 | 1054 |
+| TensorRT FP32 | 20.04 | 25.36 | 40.6 | 34.55 | 70.21 | 614 |
+| TensorRT FP16 | 11.01 | 20.62 | 64.3 | 18.9 | 29.25 | 580 |
+| TensorRT INT8 | 8.73 | 26.36 | 71.6 | 16.05 | 22.41 | 574 |
+| TensorRT INT8 + FP16 PFN/head | 8.48 | 26.35 | 96.3 | 17.2 | 22.81 | 374 |
+| ONNX Runtime CPU FP32 | 400.46 | 435.36 | 2.6 | 448.7 | 469.48 | n/a (CPU) |
 
-*GPU memory* is the increase in device memory after warm-up, excluding the CUDA context. Strict FP32 is used everywhere: TF32 is disabled in PyTorch, ONNX Runtime and TensorRT. These are laptop-GPU numbers under WSL2. Clocks and power limits vary between runs, so expect differences of several milliseconds from run to run.
+*GPU memory* is the increase in device memory after warm-up, excluding the CUDA context. Strict FP32 is used everywhere: TF32 is disabled in PyTorch, ONNX Runtime and TensorRT. These are laptop-GPU numbers under WSL2. Clocks and power limits vary between runs, so expect differences of several milliseconds from run to run. Throughput is 1000 / *mean* network latency, so it is pulled down by slow outliers (see the p95 column).
+
+This table comes from the re-run at commit `d65e64d`, made while another process (a Gazebo simulation) was also loading the same laptop. An earlier run at commit `51ce025` on a quieter machine measured lower latencies across the board (for example TensorRT FP16 8.57 ms p50 and INT8 + FP16 PFN/head 6.52 ms p50); it is kept in [`results/history/latency_run_51ce025.md`](results/history/latency_run_51ce025.md). The ranking of the variants is the same in both runs.
 
 ### Accuracy drift after conversion (full test split)
 
@@ -125,15 +140,16 @@ From [`results/accuracy_drift.md`](results/accuracy_drift.md). Box-level columns
 |---|---|---|---|---|---|---|---|
 | PyTorch FP32 | 94.22 / 87.50 / 79.80 | 17.81 | 67.27 | 100.00% of 10919 | 0 | 0.0 | 0 |
 | ORT CUDA FP32 | 94.22 / 87.50 / 79.80 | 17.81 | 67.27 | 100.00% | 0 | 0.000102 | 0 |
-| TensorRT FP32 | 94.22 / 87.50 / 79.80 | 17.81 | 67.27 | 100.00% | 0 | 0.000491 | 0 |
-| TensorRT FP16 | 94.15 / 87.46 / 78.04 | 17.81 | 67.26 | 98.49% | 207 | 0.832 | 45 |
+| TensorRT FP32 | 94.22 / 87.50 / 79.80 | 17.81 | 67.27 | 100.00% | 0 | 0.000489 | 0 |
+| TensorRT FP16 | 94.14 / 87.43 / 78.03 | 17.81 | 67.25 | 98.51% | 211 | 0.826 | 40 |
 | TensorRT INT8 | 93.39 / 84.97 / 77.19 | 17.54 | 65.36 | 83.78% | 1485 | 6.23 | 508 |
-| TensorRT INT8 + FP16 PFN/head | 93.58 / 85.27 / 77.46 | 18.45 | 66.75 | 83.57% | 1544 | 6.05 | 501 |
+| TensorRT INT8 + FP16 PFN/head | 93.78 / 85.25 / 77.35 | 18.49 | 64.84 | 83.23% | 1568 | 6.12 | 524 |
 | ORT CPU FP32 | 94.22 / 87.50 / 79.80 | 17.81 | 67.27 | 100.00% | 0 | 0.0000512 | 0 |
 
 * **FP32 conversions (ORT and TensorRT):** numerically identical in AP. Box differences are far below 1 mm.
-* **FP16:** costs 0.04 Car 3D AP on moderate and 1.8 on hard. Network latency drops from 28.07 to 8.57 ms.
-* **INT8:** loses 2.2–2.5 Car 3D AP on moderate. About 16% of boxes move enough to no longer match the FP32 box.
+* **FP16:** costs 0.07 Car 3D AP on moderate and 1.8 on hard. Network p50 latency drops from 35.91 ms (PyTorch FP32) to 11.01 ms.
+* **INT8:** loses 2.3–2.5 Car 3D AP on moderate. About 16–17% of boxes move enough to no longer match the FP32 box.
+* TensorRT engine builds are not bit-for-bit deterministic, so the FP16 and INT8 + FP16 rows differ slightly from the earlier run ([`results/history/accuracy_drift_run_51ce025.md`](results/history/accuracy_drift_run_51ce025.md)).
 
 ### Qualitative
 
@@ -196,6 +212,7 @@ ros2 launch av_perception_ros perception.launch.py model_path:=$HOME/data/av/wor
 ```
 
 * **Topics in:** `/kitti/velo/pointcloud`, `/kitti/camera_color_left/image_raw`, `/kitti/camera_color_left/camera_info`, plus `/tf_static` (`velo_link → camera_color_left`).
+* **Scope:** the node runs the **LiDAR detector only**. It subscribes to the camera image to draw the annotated output, but it does not run the camera detector or late fusion; fusion is evaluated offline (`scripts/evaluate.py`).
 * **Topics out:** `/perception/detections_3d` (`vision_msgs/Detection3DArray`, frame `velo_link`) and `/perception/image_annotated`.
 * **Interpreter:** set `AVP_PYTHON=$(which python)` to run the node under the venv interpreter that has `onnxruntime-gpu`.
 * **Launch test:** the node's subscriptions are discovered first, then the bag is played. The test asserts that every frame produces a `Detection3DArray` and an annotated image, with the correct frame, classes, score threshold and input stamps.
@@ -208,7 +225,7 @@ docker run --rm -v $HOME/data/av/work:/models av-perception-ros \
     ros2 launch av_perception_ros perception.launch.py model_path:=/models/pointpillars.onnx bag:=/models/bags/kitti_0009
 ```
 
-The image is ROS 2 Jazzy base + ONNX Runtime CPU + the package, with no CUDA and no PyTorch. It is 1.63 GB ([`results/docker_image.txt`](results/docker_image.txt)). In the recorded smoke test (4 CPU cores) the containerised node processed all 10 frames of the KITTI bag at 241–314 ms per frame. That is the same order as the ONNX Runtime CPU row above. The `exit code -2` at the end of that log is the SIGINT sent by `timeout`.
+The image is ROS 2 Jazzy base + ONNX Runtime CPU + the package, with no CUDA and no PyTorch. It is 1.63 GB ([`results/docker_image.txt`](results/docker_image.txt)). In the recorded smoke test (4 CPU cores) the containerised node processed all 10 frames of the KITTI bag at 319–449 ms per frame. That is the same order as the ONNX Runtime CPU row above. The `exit code -2` at the end of that log is the SIGINT sent by `timeout`.
 
 ## CI
 
@@ -233,13 +250,13 @@ GPU benchmarks, TensorRT and the KITTI evaluation are **not** run in CI, because
   * A ~200-line plain-PyTorch port loads the official checkpoint strictly and exports to ONNX without custom ops.
   * The port is checked by strict checkpoint loading (every key and shape must match) and by the evaluation itself: errors in the feature layout, anchors or heading offset show up directly as lost AP, and the port reaches Car 3D AP 87.50 (moderate, IoU 0.7).
   * The cost is maintaining the port by hand. For example, the legacy pillar-feature layout and the direction-classifier offset had to be matched exactly.
-* **Graph boundary:** voxelization and NMS run in C++ on the CPU instead of TensorRT plugins. This makes the model portable across all three runtimes. The price is about 7 ms of CPU time per frame, which now dominates the FP16/INT8 end-to-end latency.
+* **Graph boundary:** voxelization and NMS run in C++ on the CPU instead of TensorRT plugins. This makes the model portable across all three runtimes. The price is roughly 7–11 ms of CPU time per frame, which is a large share of the FP16/INT8 end-to-end latency.
 * **Late fusion:** chosen over early or mid-level fusion because it needs no joint training data and no retraining, and each detector stays replaceable. Its limit is that it can only re-score LiDAR boxes; it cannot recover objects the LiDAR missed.
 * **Camera detector:** torchvision Faster R-CNN (BSD-3) was chosen over YOLO-family models, whose common implementations are AGPL-licensed. This keeps the MIT licence of this repository clean.
 * **INT8 recipe:**
   * Entropy calibration was tried first. On the tune split it collapsed Cyclist 3D AP from 18.25 to 1.01; that check is kept in [`results/history/int8_tune_check_entropy.md`](results/history/int8_tune_check_entropy.md).
   * MinMax calibration was chosen on the **tune** split ([`results/int8_tune_check.md`](results/int8_tune_check.md)).
-  * Pinning the pillar feature net and the head to FP16 gives the best INT8 variant.
+  * Pinning the pillar feature net and the head to FP16 gives slightly better Car and Pedestrian AP than plain INT8, but lower Cyclist AP in the current run; it is not a uniform win.
 * **Strict FP32 comparisons:** TF32 is turned off so that "FP32 vs FP16" really measures FP16.
 * **Version pins:**
   * TensorRT 10.7 instead of 11.x, to keep the venv within the disk budget.
@@ -272,4 +289,4 @@ GPU benchmarks, TensorRT and the KITTI evaluation are **not** run in CI, because
 
 ## Licence
 
-Code: MIT ([LICENSE](LICENSE)). The KITTI data and figures derived from it are CC BY-NC-SA 3.0. The PointPillars weights are from mmdetection3d (Apache-2.0); the Faster R-CNN weights are from torchvision (BSD-3-Clause).
+Code: MIT ([LICENSE](LICENSE)); the MIT licence covers the code only. The KITTI data and the demo GIF and images derived from it are CC BY-NC-SA 3.0, with attribution to Geiger et al. ([`results/LICENSE-DATA`](results/LICENSE-DATA)). The PointPillars weights are from mmdetection3d (Apache-2.0); the Faster R-CNN weights are from torchvision (BSD-3-Clause).

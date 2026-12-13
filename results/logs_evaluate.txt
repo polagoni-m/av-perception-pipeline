@@ -1,7 +1,7 @@
 # KITTI-style AP|R40 on the held-out test split (1069 frames, drives 0009, 0023, 0032, 0039, 0093, every 2nd frame)
 
 LiDAR-only = pretrained PointPillars (PyTorch FP32). Fused = LiDAR boxes re-scored by the COCO Faster R-CNN camera detector,
-fusion parameters chosen on the tune split: `{"camera_weight": 0.8, "miss_penalty": 0.5, "iou_min": 0.5}`.
+fusion parameters chosen on the tune split: `{"camera_weight": 0.8, "miss_penalty": 0.5, "iou_min": 0.5}`, rider merging on.
 
 | Class | IoU | Metric | Easy (LiDAR / fused) | Moderate (LiDAR / fused) | Hard (LiDAR / fused) | GT (E/M/H) |
 |---|---|---|---|---|---|---|
@@ -16,4 +16,4 @@ fusion parameters chosen on the tune split: `{"camera_weight": 0.8, "miss_penalt
 
 Fusion outcome counts over all LiDAR detections: {"missed": 4425, "matched": 5683, "unjudged": 811}
 
-Per-frame CPU stages during this run (PyTorch backend): FOV crop + voxelization p50 7.4 ms, NMS/post p50 0.4 ms; pillars per frame p50 5088.
+Per-frame CPU stages during this run (PyTorch backend): FOV crop + voxelization p50 11.2 ms, NMS/post p50 0.3 ms; pillars per frame p50 5088.
