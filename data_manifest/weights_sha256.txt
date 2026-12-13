@@ -1,0 +1,2 @@
+# sha256 of downloaded pretrained weights
+37dc242098f0d3dd7d870e0fe7cd4514f76fd85a04fb1377681279f963b3cbe5  hv_pointpillars_secfpn_6x8_160e_kitti-3d-3class_20220301_150306-37dc2420.pth

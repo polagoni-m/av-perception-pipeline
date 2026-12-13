@@ -1,0 +1,53 @@
+# Main pipeline configuration. Override any key from the command line, e.g.
+#   python scripts/evaluate.py --set fusion.camera_weight=0.5
+data: configs/data.yaml
+work_dir: ~/data/av/work            # caches, ONNX models, TensorRT engines (outside the repo)
+results_dir: results
+
+weights:
+  # Public mmdet3d model-zoo checkpoint (Apache-2.0), trained by OpenMMLab on the
+  # KITTI 3D object *train* split (3712 frames). Not trained or fine-tuned here.
+  pointpillars:
+    url: https://download.openmmlab.com/mmdetection3d/v1.0.0_models/pointpillars/hv_pointpillars_secfpn_6x8_160e_kitti-3d-3class/hv_pointpillars_secfpn_6x8_160e_kitti-3d-3class_20220301_150306-37dc2420.pth
+    path: ~/data/av/weights/pointpillars_kitti_3class.pth
+    sha256: null   # filled in by scripts/download_weights.py --record on first download
+  torch_home: ~/data/av/weights/torch   # torchvision COCO Faster R-CNN weights are cached here
+
+model:
+  class_names: [Pedestrian, Cyclist, Car]
+  voxel_size: [0.16, 0.16, 4.0]
+  pc_range: [0.0, -39.68, -3.0, 69.12, 39.68, 1.0]
+  max_points: 32
+  max_voxels: 40000
+  nms_pre: 100
+  nms_thr: 0.01
+  score_thr: 0.1
+  max_num: 50
+
+camera:
+  score_min: 0.2
+
+fusion:                       # defaults; scripts/tune_fusion.py writes the tuned values
+  params_file: results/fusion_params.yaml
+  grid:
+    camera_weight: [0.0, 0.2, 0.4, 0.6]
+    miss_penalty: [0.3, 0.5, 0.7, 1.0]
+    iou_min: [0.3, 0.5]
+
+eval:
+  classes: [Car, Pedestrian, Cyclist]
+  min_overlap: {Car: 0.7, Pedestrian: 0.5, Cyclist: 0.5}
+
+deploy:
+  onnx_name: pointpillars.onnx  # written to work_dir
+  opset: 17
+  trt_min_pillars: 1000
+  trt_opt_pillars: 12000
+  trt_max_pillars: 40000
+  int8_calib_frames: 100      # taken from the tune split only
+  workspace_gb: 2
+
+benchmark:
+  warmup: 20
+  iters: 300
+  frames: 50                  # distinct test frames cycled through during timing

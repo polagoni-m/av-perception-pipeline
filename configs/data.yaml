@@ -1,0 +1,22 @@
+# KITTI raw subset used by this repo.
+#
+# All drives below belong to the *validation* half of the widely used
+# KITTI 3D object train/val split (3712 / 3769 frames, Chen et al. 2015). That
+# split is drive-disjoint, and the pretrained PointPillars weights were trained
+# on the train half only, so none of these drives were seen in training.
+# scripts/prepare_data.py re-checks this against the official devkit mapping.
+#
+# "tune" is used only to choose late-fusion parameters and as INT8 calibration
+# data; every reported number comes from "test".
+data_root: ~/data/av/kitti_raw
+base_url: https://s3.eu-central-1.amazonaws.com/avg-kitti
+date: "2011_09_26"
+frame_step: 2          # keep every 2nd frame (10 Hz -> 5 Hz) to fit the disk budget
+splits:
+  tune: ["0014", "0017"]
+  test: ["0009", "0023", "0032", "0039", "0093"]
+checksums: data_manifest/kitti_raw_sha256.txt
+manifest: data_manifest/manifest.csv
+devkit_split:
+  devkit_url: https://s3.eu-central-1.amazonaws.com/avg-kitti/devkit_object.zip
+  train_list_url: https://raw.githubusercontent.com/open-mmlab/OpenPCDet/master/data/kitti/ImageSets/train.txt

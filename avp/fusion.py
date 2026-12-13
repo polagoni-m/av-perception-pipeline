@@ -1,0 +1,137 @@
+"""Late fusion of LiDAR 3D boxes with 2D camera detections.
+
+Each LiDAR box is projected into the image (8 corners -> 2D hull). Projected
+boxes and camera boxes are associated one-to-one with the Hungarian algorithm
+on 2D IoU, restricted to compatible classes. Then:
+
+* matched (agreement): the score becomes ``(1 - w) * s_lidar + w * s_camera``
+* unmatched LiDAR box that the camera *should* have seen (fully in front of the
+  camera, projected height >= ``min_visible_px``, at most ``max_trunc``
+  truncated by the image border): score is multiplied by ``miss_penalty``
+* unmatched LiDAR box the camera could not judge (small, far, truncated, or
+  outside the image): score unchanged
+* unmatched camera box: reported as a camera-only object with the LiDAR points
+  in its frustum (count and median range), but no 3D box is invented
+
+Fusion never moves or resizes a 3D box; it only re-scores (and keeps the
+LiDAR label). All parameters are chosen on the ``tune`` split.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+import numpy as np
+from scipy.optimize import linear_sum_assignment
+
+from .calib import KittiCalib
+from .geometry import iou_2d, points_in_frustum, project_boxes_to_image, unclipped_box2d
+from .postprocess import Detections3D
+
+# camera class name -> LiDAR class name it can confirm
+CAMERA_TO_LIDAR = {
+    "car": "Car",
+    "truck": "Car",
+    "bus": "Car",
+    "person": "Pedestrian",
+    "bicycle": "Cyclist",
+    "motorcycle": "Cyclist",
+}
+
+
+@dataclass
+class Detections2D:
+    boxes: np.ndarray  # [M, 4] x1 y1 x2 y2
+    scores: np.ndarray  # [M]
+    names: np.ndarray  # [M] camera class names (COCO)
+
+    def __len__(self) -> int:
+        return len(self.boxes)
+
+    @classmethod
+    def empty(cls) -> "Detections2D":
+        return cls(np.zeros((0, 4)), np.zeros(0), np.array([], dtype=object))
+
+
+@dataclass
+class FusionConfig:
+    iou_min: float = 0.5
+    camera_weight: float = 0.3
+    miss_penalty: float = 0.5
+    min_visible_px: float = 25.0
+    max_trunc: float = 0.3
+    camera_score_min: float = 0.3
+
+    @classmethod
+    def from_dict(cls, d: dict) -> "FusionConfig":
+        return cls(**{k: v for k, v in d.items() if k in cls.__dataclass_fields__})
+
+
+@dataclass
+class FusionResult:
+    detections: Detections3D  # re-scored LiDAR detections
+    box2d: np.ndarray  # [N, 4] projected 2D boxes (zeros if not visible)
+    matched_cam: np.ndarray  # [N] index of the matched camera box, -1 if none
+    status: np.ndarray  # [N] "matched" | "missed" | "unjudged"
+    camera_only: list = field(default_factory=list)  # dicts for unmatched camera boxes
+
+
+def _visibility(boxes: np.ndarray, calib: KittiCalib):
+    _, box2d, valid = project_boxes_to_image(boxes, calib)
+    raw = unclipped_box2d(boxes, calib)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        full = (raw[:, 2] - raw[:, 0]) * (raw[:, 3] - raw[:, 1])
+        clipped = (box2d[:, 2] - box2d[:, 0]) * (box2d[:, 3] - box2d[:, 1])
+        trunc = np.where(valid & (full > 0), 1.0 - clipped / np.maximum(full, 1e-9), 1.0)
+    height = np.where(valid, box2d[:, 3] - box2d[:, 1], 0.0)
+    return box2d, valid, height, np.clip(trunc, 0.0, 1.0)
+
+
+def associate(lidar_box2d: np.ndarray, lidar_valid: np.ndarray, lidar_names, cam: Detections2D, iou_min: float):
+    """One-to-one association. Returns ``match [N]`` (camera index or -1) and the IoU matrix."""
+    n, m = len(lidar_box2d), len(cam)
+    match = -np.ones(n, dtype=np.int64)
+    if n == 0 or m == 0:
+        return match, np.zeros((n, m))
+    iou = iou_2d(lidar_box2d, cam.boxes)
+    compat = np.array([[CAMERA_TO_LIDAR.get(str(c), None) == ln for c in cam.names] for ln in lidar_names], dtype=bool)
+    iou = np.where(compat & lidar_valid[:, None], iou, 0.0)
+    cost = 1.0 - iou
+    rows, cols = linear_sum_assignment(cost)
+    for r, c in zip(rows, cols):
+        if iou[r, c] >= iou_min:
+            match[r] = c
+    return match, iou
+
+
+def late_fusion(det: Detections3D, cam: Detections2D, calib: KittiCalib, cfg: FusionConfig, points: np.ndarray | None = None) -> FusionResult:
+    keep_cam = cam.scores >= cfg.camera_score_min
+    cam = Detections2D(cam.boxes[keep_cam], cam.scores[keep_cam], cam.names[keep_cam])
+    n = len(det)
+    names = [det.class_names[i] for i in det.labels]
+    box2d, valid, height, trunc = _visibility(det.boxes, calib) if n else (np.zeros((0, 4)), np.zeros(0, bool), np.zeros(0), np.zeros(0))
+    match, _ = associate(box2d, valid, names, cam, cfg.iou_min)
+    scores = det.scores.astype(np.float64).copy()
+    status = np.empty(n, dtype=object)
+    for i in range(n):
+        if match[i] >= 0:
+            scores[i] = (1.0 - cfg.camera_weight) * scores[i] + cfg.camera_weight * cam.scores[match[i]]
+            status[i] = "matched"
+        elif valid[i] and height[i] >= cfg.min_visible_px and trunc[i] <= cfg.max_trunc:
+            scores[i] = scores[i] * cfg.miss_penalty
+            status[i] = "missed"
+        else:
+            status[i] = "unjudged"
+    camera_only = []
+    used = set(int(c) for c in match if c >= 0)
+    for j in range(len(cam)):
+        if j in used or str(cam.names[j]) not in CAMERA_TO_LIDAR:
+            continue
+        entry = {"box2d": cam.boxes[j].tolist(), "score": float(cam.scores[j]), "name": str(cam.names[j])}
+        if points is not None:
+            m = points_in_frustum(points, cam.boxes[j], calib)
+            entry["frustum_points"] = int(m.sum())
+            entry["median_range_m"] = float(np.median(np.linalg.norm(points[m, :3], axis=1))) if m.any() else None
+        camera_only.append(entry)
+    fused = Detections3D(det.boxes, scores, det.labels, det.class_names)
+    return FusionResult(fused, box2d, match, status, camera_only)
