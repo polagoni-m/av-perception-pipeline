@@ -23,8 +23,14 @@ def _set(d: dict, dotted: str, value):
 
 
 def load_config(path: str | Path, overrides: list[str] | None = None) -> dict:
-    """Load YAML; ``overrides`` are ``a.b=value`` strings parsed as YAML scalars."""
+    """Load YAML; ``overrides`` are ``a.b=value`` strings parsed as YAML scalars.
+
+    The environment variable ``AVP_WORK_DIR``, if set, replaces ``work_dir`` (caches,
+    ONNX model, TensorRT engines), so a second checkout can run without touching the first.
+    """
     cfg = yaml.safe_load(Path(path).read_text())
+    if "work_dir" in cfg and os.environ.get("AVP_WORK_DIR"):
+        cfg["work_dir"] = os.environ["AVP_WORK_DIR"]
     for ov in overrides or []:
         k, v = ov.split("=", 1)
         _set(cfg, k, yaml.safe_load(v))
@@ -42,7 +48,10 @@ def config_hash(cfg: dict) -> str:
 def git_commit() -> str:
     try:
         out = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=REPO, capture_output=True, text=True, check=True).stdout.strip()
-        dirty = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=REPO, capture_output=True, text=True).stdout.strip()
+        # results/ holds the outputs being written, so only code/config changes count as dirty
+        dirty = subprocess.run(
+            ["git", "status", "--porcelain", "--untracked-files=no", "--", ".", ":(exclude)results"], cwd=REPO, capture_output=True, text=True
+        ).stdout.strip()
         return out + ("-dirty" if dirty else "")
     except Exception:
         return "unknown"

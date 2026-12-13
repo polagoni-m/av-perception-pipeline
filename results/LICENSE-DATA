@@ -1,0 +1,33 @@
+Licence of the KITTI-derived media in this folder
+=================================================
+
+The MIT licence in the repository root (LICENSE) covers the source code only.
+
+The following files are derived from the KITTI raw dataset (camera images,
+Velodyne scans and object tracklets of recording 2011_09_26) and are licensed
+under the Creative Commons Attribution-NonCommercial-ShareAlike 3.0 licence
+(CC BY-NC-SA 3.0, https://creativecommons.org/licenses/by-nc-sa/3.0/), the
+licence of the source data:
+
+  results/demo.gif
+  results/figures/lidar_projection.png
+  results/figures/fusion_example.png
+  results/figures/bev_example.png
+  results/ros/ros_annotated_image.png
+
+Changes made: LiDAR points, projected 3D boxes, detector outputs, labels and
+captions were drawn on the images; the GIF frames were resized.
+
+Attribution: KITTI Vision Benchmark Suite, (c) Andreas Geiger, Philip Lenz,
+Christoph Stiller and Raquel Urtasun (Karlsruhe Institute of Technology and
+Toyota Technological Institute at Chicago).
+  A. Geiger, P. Lenz, C. Stiller, R. Urtasun. "Vision meets Robotics: The
+  KITTI Dataset." International Journal of Robotics Research (IJRR), 2013.
+  https://www.cvlibs.net/datasets/kitti/
+
+No KITTI images, point clouds, calibration files or labels are committed to
+this repository; scripts/prepare_data.py downloads them from the official
+source into ~/data/av.
+
+The numeric results (tables, CSV and log files) in this folder are
+measurements produced by the code in this repository.
