@@ -66,7 +66,7 @@ class KittiCalib:
     image_size: tuple[int, int]  # (width, height) of the rectified image
 
     @classmethod
-    def from_dir(cls, calib_dir: str | Path, cam: int = 2) -> "KittiCalib":
+    def from_dir(cls, calib_dir: str | Path, cam: int = 2) -> KittiCalib:
         calib_dir = Path(calib_dir)
         c2c = _read_kv(calib_dir / "calib_cam_to_cam.txt")
         v2c = _read_kv(calib_dir / "calib_velo_to_cam.txt")
@@ -150,7 +150,7 @@ class KittiCalib:
         }
 
     @classmethod
-    def from_dict(cls, d: dict) -> "KittiCalib":
+    def from_dict(cls, d: dict) -> KittiCalib:
         return cls(
             P=np.array(d["P"], dtype=np.float64),
             R_rect=np.array(d["R_rect"], dtype=np.float64),
@@ -159,7 +159,7 @@ class KittiCalib:
         )
 
     @classmethod
-    def from_camera_info(cls, P: np.ndarray, T_lidar_to_optical: np.ndarray, width: int, height: int) -> "KittiCalib":
+    def from_camera_info(cls, P: np.ndarray, T_lidar_to_optical: np.ndarray, width: int, height: int) -> KittiCalib:
         """Build a calib from ROS-style data: ``CameraInfo.p`` plus a lidar->optical extrinsic.
 
         The extrinsic points into the camera's own (rectified) optical frame, so

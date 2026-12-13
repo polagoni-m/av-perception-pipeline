@@ -58,7 +58,7 @@ class FrameGT:
     track_ids: np.ndarray  # [N]
 
     @classmethod
-    def empty(cls) -> "FrameGT":
+    def empty(cls) -> FrameGT:
         return cls(np.zeros((0, 7)), np.array([], dtype=object), np.zeros(0, np.int64), np.zeros(0, np.int64), np.zeros(0, np.int64))
 
 
@@ -119,9 +119,11 @@ def _parse_timestamps(path: Path) -> list[float]:
     from datetime import datetime
 
     out = []
-    for line in path.read_text().splitlines():
+    # One line per frame; a frame whose scan is missing has an empty line (e.g. drive 0009).
+    for line in path.read_text().rstrip("\n").split("\n"):
         line = line.strip()
         if not line:
+            out.append(float("nan"))
             continue
         day, t = line.split(" ")
         hms, frac = t.split(".")

@@ -28,7 +28,7 @@ class CameraDetector:
 
     def __call__(self, image: np.ndarray) -> Detections2D:
         torch = self.torch
-        x = torch.from_numpy(np.ascontiguousarray(image)).permute(2, 0, 1).float().div(255.0).to(self.device)
+        x = torch.from_numpy(np.array(image, copy=True)).permute(2, 0, 1).float().div(255.0).to(self.device)
         with torch.inference_mode(), torch.autocast(device_type="cuda", enabled=self.half and self.device.startswith("cuda")):
             out = self.model([x])[0]
         labels = out["labels"].cpu().numpy()

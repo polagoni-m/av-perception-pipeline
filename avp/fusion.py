@@ -13,6 +13,11 @@ on 2D IoU, restricted to compatible classes. Then:
 * unmatched camera box: reported as a camera-only object with the LiDAR points
   in its frustum (count and median range), but no 3D box is invented
 
+COCO has no "cyclist" class: a rider is a ``person`` box on top of a
+``bicycle``/``motorcycle`` box, and each part alone covers only part of the
+projected 3D cyclist box. ``merge_riders`` adds the union of each rider/bike
+pair as an extra ``cyclist`` camera box before association.
+
 Fusion never moves or resizes a 3D box; it only re-scores (and keeps the
 LiDAR label). All parameters are chosen on the ``tune`` split.
 """
@@ -36,6 +41,7 @@ CAMERA_TO_LIDAR = {
     "person": "Pedestrian",
     "bicycle": "Cyclist",
     "motorcycle": "Cyclist",
+    "cyclist": "Cyclist",  # synthesised by merge_riders
 }
 
 
@@ -49,7 +55,7 @@ class Detections2D:
         return len(self.boxes)
 
     @classmethod
-    def empty(cls) -> "Detections2D":
+    def empty(cls) -> Detections2D:
         return cls(np.zeros((0, 4)), np.zeros(0), np.array([], dtype=object))
 
 
@@ -61,9 +67,10 @@ class FusionConfig:
     min_visible_px: float = 25.0
     max_trunc: float = 0.3
     camera_score_min: float = 0.3
+    merge_riders: bool = True
 
     @classmethod
-    def from_dict(cls, d: dict) -> "FusionConfig":
+    def from_dict(cls, d: dict) -> FusionConfig:
         return cls(**{k: v for k, v in d.items() if k in cls.__dataclass_fields__})
 
 
@@ -74,6 +81,38 @@ class FusionResult:
     matched_cam: np.ndarray  # [N] index of the matched camera box, -1 if none
     status: np.ndarray  # [N] "matched" | "missed" | "unjudged"
     camera_only: list = field(default_factory=list)  # dicts for unmatched camera boxes
+
+
+def merge_riders(cam: Detections2D, min_x_overlap: float = 0.5) -> Detections2D:
+    """Append a ``cyclist`` box for every person standing on a bicycle/motorcycle box.
+
+    A person and a bike form a rider when their horizontal overlap covers at least
+    ``min_x_overlap`` of the narrower box and the person's lower half reaches into
+    the bike box. The new box is the union of both; its score is the mean.
+    """
+    bikes = [i for i, n in enumerate(cam.names) if n in ("bicycle", "motorcycle")]
+    people = [i for i, n in enumerate(cam.names) if n == "person"]
+    extra_b, extra_s = [], []
+    for b in bikes:
+        bx1, by1, bx2, by2 = cam.boxes[b]
+        best, best_ov = -1, 0.0
+        for p in people:
+            px1, py1, px2, py2 = cam.boxes[p]
+            ov = max(0.0, min(bx2, px2) - max(bx1, px1)) / max(min(bx2 - bx1, px2 - px1), 1e-6)
+            reaches = py2 > by1 + 0.25 * (by2 - by1) and (py1 + py2) / 2 < by2
+            if ov >= min_x_overlap and reaches and ov > best_ov:
+                best, best_ov = p, ov
+        if best >= 0:
+            pb = cam.boxes[best]
+            extra_b.append([min(bx1, pb[0]), min(by1, pb[1]), max(bx2, pb[2]), max(by2, pb[3])])
+            extra_s.append(0.5 * (cam.scores[b] + cam.scores[best]))
+    if not extra_b:
+        return cam
+    return Detections2D(
+        np.vstack([cam.boxes, np.array(extra_b)]),
+        np.concatenate([cam.scores, np.array(extra_s)]),
+        np.concatenate([cam.names, np.array(["cyclist"] * len(extra_b), dtype=object)]),
+    )
 
 
 def _visibility(boxes: np.ndarray, calib: KittiCalib):
@@ -107,6 +146,8 @@ def associate(lidar_box2d: np.ndarray, lidar_valid: np.ndarray, lidar_names, cam
 def late_fusion(det: Detections3D, cam: Detections2D, calib: KittiCalib, cfg: FusionConfig, points: np.ndarray | None = None) -> FusionResult:
     keep_cam = cam.scores >= cfg.camera_score_min
     cam = Detections2D(cam.boxes[keep_cam], cam.scores[keep_cam], cam.names[keep_cam])
+    if cfg.merge_riders:
+        cam = merge_riders(cam)
     n = len(det)
     names = [det.class_names[i] for i in det.labels]
     box2d, valid, height, trunc = _visibility(det.boxes, calib) if n else (np.zeros((0, 4)), np.zeros(0, bool), np.zeros(0), np.zeros(0))
@@ -125,7 +166,7 @@ def late_fusion(det: Detections3D, cam: Detections2D, calib: KittiCalib, cfg: Fu
     camera_only = []
     used = set(int(c) for c in match if c >= 0)
     for j in range(len(cam)):
-        if j in used or str(cam.names[j]) not in CAMERA_TO_LIDAR:
+        if j in used or str(cam.names[j]) not in CAMERA_TO_LIDAR or cam.names[j] == "cyclist":
             continue
         entry = {"box2d": cam.boxes[j].tolist(), "score": float(cam.scores[j]), "name": str(cam.names[j])}
         if points is not None:

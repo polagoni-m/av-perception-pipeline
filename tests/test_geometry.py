@@ -63,10 +63,7 @@ def test_from_camera_info_reproduces_projection():
 
 def test_kitti_calib_file_parsing(tmp_path):
     (tmp_path / "calib_cam_to_cam.txt").write_text(
-        "calib_time: 09-Jan-2012 13:57:47\n"
-        "R_rect_00: 1 0 0 0 1 0 0 0 1\n"
-        "S_rect_02: 1.242000e+03 3.750000e+02\n"
-        "P_rect_02: 700 0 600 42 0 700 180 0 0 0 1 0\n"
+        "calib_time: 09-Jan-2012 13:57:47\nR_rect_00: 1 0 0 0 1 0 0 0 1\nS_rect_02: 1.242000e+03 3.750000e+02\nP_rect_02: 700 0 600 42 0 700 180 0 0 0 1 0\n"
     )
     R = R_VELO_TO_CAM.reshape(-1)
     (tmp_path / "calib_velo_to_cam.txt").write_text("calib_time: x\nR: " + " ".join(map(str, R)) + "\nT: 0 -0.08 -0.27\n")

@@ -27,7 +27,7 @@ extend-exclude = ["ros2_ws/build", "ros2_ws/install", "ros2_ws/log", "build"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP"]
-ignore = ["E741", "B905", "UP038"]
+ignore = ["E501", "E741", "B905"]  # line length is handled by ruff format
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

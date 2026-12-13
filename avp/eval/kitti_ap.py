@@ -64,12 +64,7 @@ def _clean(gt: EvalGT, dt: EvalDet, cls: str, diff: int):
             valid = 0
         else:
             valid = -1
-        ignore = (
-            gt.occlusion[i] > MAX_OCCLUSION[diff]
-            or gt.occlusion[i] < 0
-            or gt.truncation[i] > MAX_TRUNCATION[diff]
-            or gt.height2d[i] <= MIN_HEIGHT[diff]
-        )
+        ignore = gt.occlusion[i] > MAX_OCCLUSION[diff] or gt.occlusion[i] < 0 or gt.truncation[i] > MAX_TRUNCATION[diff] or gt.height2d[i] <= MIN_HEIGHT[diff]
         if valid == 1 and not ignore:
             ignored_gt[i] = 0
             n_valid += 1

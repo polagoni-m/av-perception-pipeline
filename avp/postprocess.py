@@ -25,11 +25,11 @@ class Detections3D:
     def __len__(self) -> int:
         return len(self.boxes)
 
-    def select(self, mask) -> "Detections3D":
+    def select(self, mask) -> Detections3D:
         return Detections3D(self.boxes[mask], self.scores[mask], self.labels[mask], self.class_names)
 
     @classmethod
-    def empty(cls, class_names) -> "Detections3D":
+    def empty(cls, class_names) -> Detections3D:
         return cls(np.zeros((0, 7)), np.zeros(0), np.zeros(0, dtype=np.int64), list(class_names))
 
 

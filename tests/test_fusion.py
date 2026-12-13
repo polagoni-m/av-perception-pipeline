@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from avp.fusion import Detections2D, FusionConfig, associate, late_fusion
+from avp.fusion import Detections2D, FusionConfig, associate, late_fusion, merge_riders
 from avp.geometry import project_boxes_to_image
 from avp.postprocess import Detections3D
 
@@ -67,3 +67,18 @@ def test_low_confidence_camera_boxes_are_ignored(calib):
     cam = Detections2D(b2d, np.array([0.1]), np.array(["car"], dtype=object))
     r = late_fusion(lidar(box, [0.6], [2]), cam, calib, FusionConfig(camera_score_min=0.3))
     assert r.status.tolist() == ["missed"]
+
+
+def test_merge_riders_builds_cyclist_box():
+    cam = Detections2D(
+        np.array([[100, 100, 140, 200], [95, 150, 150, 210], [400, 100, 440, 200]], float),
+        np.array([0.9, 0.7, 0.8]),
+        np.array(["person", "bicycle", "person"], dtype=object),
+    )
+    out = merge_riders(cam)
+    assert len(out) == 4 and out.names[-1] == "cyclist"
+    np.testing.assert_allclose(out.boxes[-1], [95, 100, 150, 210])
+    assert out.scores[-1] == pytest.approx(0.8)
+    # a pedestrian far from any bike is left alone
+    alone = Detections2D(cam.boxes[[2]], cam.scores[[2]], cam.names[[2]])
+    assert len(merge_riders(alone)) == 1

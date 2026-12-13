@@ -21,7 +21,9 @@ def voxelize_np(points: np.ndarray, voxel_size, pc_range, max_points: int, max_v
     pts = np.ascontiguousarray(points, dtype=np.float32)
     vs = np.asarray(voxel_size, dtype=np.float32)
     lo = np.asarray(pc_range[:3], dtype=np.float32)
-    grid = np.round((np.asarray(pc_range[3:], dtype=np.float64) - np.asarray(pc_range[:3], dtype=np.float64)) / np.asarray(voxel_size, dtype=np.float64)).astype(np.int64)
+    grid = np.round(
+        (np.asarray(pc_range[3:], dtype=np.float64) - np.asarray(pc_range[:3], dtype=np.float64)) / np.asarray(voxel_size, dtype=np.float64)
+    ).astype(np.int64)
     c = np.floor((pts[:, :3] - lo) / vs).astype(np.int64)
     ok = np.all((c >= 0) & (c < grid), axis=1)
     idx = np.nonzero(ok)[0]
@@ -62,6 +64,8 @@ def voxelize(points: np.ndarray, voxel_size, pc_range, max_points: int = 32, max
     if use_cpp:
         if not HAVE_CPP:
             raise RuntimeError("C++ extension avp._ops is not built")
-        v, co, n = _ops.voxelize(np.ascontiguousarray(points, dtype=np.float32), list(map(float, voxel_size)), list(map(float, pc_range)), int(max_points), int(max_voxels))
+        v, co, n = _ops.voxelize(
+            np.ascontiguousarray(points, dtype=np.float32), list(map(float, voxel_size)), list(map(float, pc_range)), int(max_points), int(max_voxels)
+        )
         return v, co, n
     return voxelize_np(points, voxel_size, pc_range, max_points, max_voxels)

@@ -51,7 +51,7 @@ class PointPillarsConfig:
         return len(self.anchor_sizes) * len(self.anchor_rotations)
 
     @classmethod
-    def from_dict(cls, d: dict) -> "PointPillarsConfig":
+    def from_dict(cls, d: dict) -> PointPillarsConfig:
         return cls(**{k: v for k, v in d.items() if k in cls.__dataclass_fields__})
 
 
