@@ -45,6 +45,8 @@ deploy:
   trt_opt_pillars: 12000
   trt_max_pillars: 40000
   int8_calib_frames: 100      # taken from the tune split only
+  int8_calibrator: minmax     # entropy | minmax  (chosen on the tune split, see results/int8_tune_check.md)
+  int8mixed_fp16_scopes: ["/voxel_encoder/", "/bbox_head/"]
   workspace_gb: 2
 
 benchmark:

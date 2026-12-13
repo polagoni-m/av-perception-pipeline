@@ -27,7 +27,6 @@ from avp.eval.pipeline_eval import frames_gt, fused_eval_dets, lidar_eval_dets, 
 from avp.fusion import FusionConfig  # noqa: E402
 from avp.runner import dataset, run_camera, run_lidar  # noqa: E402
 
-
 SPEC = (("Car", 0.7), ("Pedestrian", 0.5), ("Cyclist", 0.5))
 
 
@@ -58,7 +57,9 @@ def main() -> None:
         fc = FusionConfig(**dict(zip(keys, vals)))
         r = run_eval(gts, fused_eval_dets(frames, lidar, cam, fc), spec, metrics=("3d",))
         obj = objective(r)
-        rows.append({**dict(zip(keys, vals)), "map3d_moderate": round(obj, 3), **{f"{c.lower()}_3d_mod": round(pick(r, c, "3d", t, "moderate"), 2) for c, t in SPEC}})
+        rows.append(
+            {**dict(zip(keys, vals)), "map3d_moderate": round(obj, 3), **{f"{c.lower()}_3d_mod": round(pick(r, c, "3d", t, "moderate"), 2) for c, t in SPEC}}
+        )
         print("  ", dict(zip(keys, vals)), f"{obj:.2f}")
     best = max(rows, key=lambda r: r["map3d_moderate"])
     with open(res_dir / "fusion_tuning.csv", "w", newline="") as f:

@@ -97,7 +97,7 @@ def main() -> None:
         frame = np.concatenate(
             [caption(top, f"{fr.frame_id}  fused detections (score >= {SHOW_SCORE})"), caption(bev, "BEV, forward = right; white = ground truth")], axis=0
         )
-        gif.append(Image.fromarray(frame).quantize(colors=128, method=Image.Quantize.MEDIANCUT))
+        gif.append(Image.fromarray(frame).quantize(colors=96, method=Image.Quantize.MEDIANCUT))
     gif[0].save(res / "demo.gif", save_all=True, append_images=gif[1:], duration=200, loop=0, optimize=True)
     print(f"demo.gif: {len(gif)} frames, {(res / 'demo.gif').stat().st_size / 1e6:.1f} MB")
 

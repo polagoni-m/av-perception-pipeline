@@ -47,6 +47,7 @@ VARIANTS = {
     "trt-fp32": ("trt", "fp32", "cuda"),
     "trt-fp16": ("trt", "fp16", "cuda"),
     "trt-int8": ("trt", "int8", "cuda"),
+    "trt-int8mixed": ("trt", "int8mixed", "cuda"),
     "ort-cpu-fp32": ("ort", "fp32", "cpu"),
 }
 
@@ -104,7 +105,7 @@ def bench_one(cfg: dict, name: str) -> dict:
         "throughput_fps": round(1000.0 / float(net.mean()), 1),
         "e2e_p50_ms": round(float(np.percentile(e2e, 50)), 2),
         "e2e_p95_ms": round(float(np.percentile(e2e, 95)), 2),
-        "gpu_mem_mb": round(mem, 0) if device == "cuda" else "n/a (CPU)",
+        "gpu_mem_mb": int(round(mem)) if device == "cuda" else "n/a (CPU)",
         "pillars_p50": int(np.median([len(p[0]) for p in pillars])),
         "providers": getattr(det.backend, "providers", ""),
     }
@@ -172,10 +173,11 @@ def drift(cfg: dict, names: list[str]) -> list[dict]:
                 "ref_boxes": nref,
                 "matched_frac": round(1 - unmatched_ref / max(nref, 1), 4),
                 "extra_boxes": unmatched_new,
-                "mean_abs_dscore": round(float(np.mean(dscore)), 5) if dscore else 0.0,
+                "mean_abs_dscore": float(f"{np.mean(dscore):.3g}") if dscore else 0.0,
                 "max_abs_dscore": round(float(np.max(dscore)), 4) if dscore else 0.0,
-                "mean_dcenter_cm": round(100 * float(np.mean(dcenter)), 3) if dcenter else 0.0,
-                "mean_dyaw_deg": round(float(np.degrees(np.mean(dyaw))), 4) if dyaw else 0.0,
+                "mean_dcenter_cm": float(f"{100 * np.mean(dcenter):.3g}") if dcenter else 0.0,
+                "median_dyaw_deg": float(f"{np.degrees(np.median(dyaw)):.3g}") if dyaw else 0.0,
+                "heading_flips": int(np.sum(np.array(dyaw) > np.pi / 2)) if dyaw else 0,
                 "mean_bev_iou_to_ref": round(float(np.mean(ious)), 4) if ious else 0.0,
             }
         )
@@ -272,13 +274,13 @@ def main() -> None:
         "AP is KITTI-style AP|R40 (Car IoU 0.7, Pedestrian/Cyclist IoU 0.5). Box-level columns compare each variant's final boxes with",
         "PyTorch FP32 on the same frames (same-class greedy matching at BEV IoU >= 0.5).",
         "",
-        "| Variant | Car 3D E/M/H | Car BEV M | Ped 3D M | Cyc 3D M | Matched ref boxes | Extra boxes | Mean abs score diff | Mean centre diff (cm) | Mean yaw diff (deg) |",
-        "|---|---|---|---|---|---|---|---|---|---|",
+        "| Variant | Car 3D E/M/H | Car BEV M | Ped 3D M | Cyc 3D M | Matched ref boxes | Extra boxes | Mean abs score diff | Mean centre diff (cm) | Median yaw diff (deg) | Heading flips |",
+        "|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for r in dr:
         md.append(
             f"| {r['variant']} | {fmt(r['car_3d_easy'])} / {fmt(r['car_3d_mod'])} / {fmt(r['car_3d_hard'])} | {fmt(r['car_bev_mod'])} | {fmt(r['ped_3d_mod'])} | {fmt(r['cyc_3d_mod'])} | "
-            f"{100 * r['matched_frac']:.2f}% of {r['ref_boxes']} | {r['extra_boxes']} | {r['mean_abs_dscore']} | {r['mean_dcenter_cm']} | {r['mean_dyaw_deg']} |"
+            f"{100 * r['matched_frac']:.2f}% of {r['ref_boxes']} | {r['extra_boxes']} | {r['mean_abs_dscore']} | {r['mean_dcenter_cm']} | {r['median_dyaw_deg']} | {r['heading_flips']} |"
         )
     (res / "accuracy_drift.md").write_text("\n".join(md) + "\n")
     print("\n".join(md))
