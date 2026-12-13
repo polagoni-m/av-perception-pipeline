@@ -42,7 +42,9 @@ jobs:
           apt-get install -y --no-install-recommends python3-pip python3-numpy python3-scipy python3-pil python3-yaml cmake g++ \
             ros-jazzy-vision-msgs ros-jazzy-rosbag2-storage-mcap ros-jazzy-tf2-ros-py ros-jazzy-message-filters ros-jazzy-launch-testing-ros
           pip3 install --break-system-packages torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
-          pip3 install --break-system-packages onnx==1.23.2 onnxruntime==1.22.0 pybind11==2.13.6 scikit-build-core==0.10.7
+          # onnx 1.17 here (1.23 in the Python job and locally): newer onnx pulls numpy 2 via ml_dtypes, which
+          # cannot replace the Debian numpy that the ROS packages use. onnx is only needed to export the test model.
+          pip3 install --break-system-packages onnx==1.17.0 onnxruntime==1.22.0 pybind11==2.13.6 scikit-build-core==0.10.7
           pip3 install --break-system-packages --no-build-isolation --no-deps .
       - name: Export a randomly initialised PointPillars to ONNX (weights are not redistributed)
         run: python3 scripts/export_onnx.py --random-init --out /tmp/pointpillars_random.onnx

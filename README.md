@@ -237,7 +237,7 @@ The image is ROS 2 Jazzy base + ONNX Runtime CPU + the package, with no CUDA and
    * an ONNX-vs-PyTorch tolerance check on CPU with a randomly initialised network;
    * the box-op/metric/fusion tests run a second time on the pure-Python fallbacks.
 2. **ROS 2 (`ros:jazzy` container):**
-   * export a randomly initialised PointPillars to ONNX (the pretrained weights are not redistributed);
+   * export a randomly initialised PointPillars to ONNX (the pretrained weights are not redistributed); this job pins onnx 1.17 instead of 1.23, because newer onnx needs numpy 2, which cannot replace the Debian numpy used by ROS;
    * `colcon build`;
    * the launch test on a generated synthetic bag.
 
