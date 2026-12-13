@@ -1,0 +1,19 @@
+image: av-perception-ros:latest (docker/Dockerfile, base ros:jazzy-ros-base)
+size (docker image ls): 1.63GB
+size (bytes, docker image inspect): 1632747920
+built: 2026-12-13T04:03:49Z
+
+smoke test: CPU node on the 10-frame KITTI bag, 4 CPUs, 60 s timeout
+[perception_node-1] [INFO] [av_perception]: loaded /models/pointpillars.onnx with providers ['CPUExecutionProvider']
+[perception_node-1] [INFO] [av_perception]: frame 1: 122320 pts, 4076 pillars, 6 detections, 313.8 ms (pre 9.2 / net 281.0 / post 0.4)
+[perception_node-1] [INFO] [av_perception]: frame 2: 118963 pts, 4048 pillars, 7 detections, 265.4 ms (pre 9.4 / net 250.6 / post 0.2)
+[perception_node-1] [INFO] [av_perception]: frame 3: 114801 pts, 4251 pillars, 9 detections, 286.2 ms (pre 5.4 / net 274.4 / post 0.3)
+[perception_node-1] [INFO] [av_perception]: frame 4: 111501 pts, 4281 pillars, 7 detections, 251.9 ms (pre 5.0 / net 241.4 / post 0.2)
+[perception_node-1] [INFO] [av_perception]: frame 5: 111442 pts, 4532 pillars, 10 detections, 281.8 ms (pre 4.7 / net 267.1 / post 0.2)
+[perception_node-1] [INFO] [av_perception]: frame 6: 114295 pts, 4842 pillars, 9 detections, 258.6 ms (pre 5.4 / net 247.4 / post 0.2)
+[perception_node-1] [INFO] [av_perception]: frame 7: 116914 pts, 5035 pillars, 10 detections, 261.0 ms (pre 4.9 / net 250.5 / post 0.2)
+[perception_node-1] [INFO] [av_perception]: frame 8: 115910 pts, 5625 pillars, 9 detections, 290.9 ms (pre 5.5 / net 278.8 / post 0.3)
+[perception_node-1] [INFO] [av_perception]: frame 9: 115175 pts, 6381 pillars, 9 detections, 241.4 ms (pre 4.9 / net 229.9 / post 0.3)
+[perception_node-1] [INFO] [av_perception]: frame 10: 116352 pts, 6743 pillars, 8 detections, 278.1 ms (pre 6.1 / net 265.7 / post 0.2)
+[ERROR] [perception_node-1]: process has died [pid 27, exit code -2, cmd '/opt/ros2_ws/install/av_perception_ros/lib/av_perception_ros/perception_node --ros-args -r __node:=av_perception --params-file /tmp/launch_params__q_b6qlq'].
+(exit code -2 = SIGINT from the 60 s timeout used to stop the launch)

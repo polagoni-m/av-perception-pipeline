@@ -1,0 +1,9 @@
+{
+  "detection_msgs": 10,
+  "image_msgs": 10,
+  "detections_per_class": {
+    "Car": 81,
+    "Pedestrian": 2,
+    "Cyclist": 1
+  }
+}

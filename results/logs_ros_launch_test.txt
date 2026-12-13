@@ -1,0 +1,20 @@
+Finished <<< av_perception_ros [1.88s]
+
+Summary: 1 package finished [2.12s]
+wrote 5 frames to /home/mayank/data/av/work/bags/synthetic
+wrote 10 frames to /home/mayank/data/av/work/bags/kitti_0009
+== launch test: synthetic bag ==
+============================== 1 passed in 7.66s ===============================
+== launch test: KITTI bag (10 test frames, pretrained model) ==
+============================== 1 passed in 9.81s ===============================
+
+Summary: 1 test, 0 errors, 0 failures, 0 skipped
+{
+  "detection_msgs": 10,
+  "image_msgs": 10,
+  "detections_per_class": {
+    "Car": 81,
+    "Pedestrian": 2,
+    "Cyclist": 1
+  }
+}

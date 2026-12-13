@@ -1,0 +1,41 @@
+{'variant': 'torch-fp32', 'iters': 300, 'net_p50_ms': 28.07, 'net_p95_ms': 31.57, 'net_mean_ms': 28.3, 'throughput_fps': 35.3, 'e2e_p50_ms': 38.15, 'e2e_p95_ms': 45.27, 'gpu_mem_mb': 582, 'pillars_p50': 5194, 'providers': ''}
+{'variant': 'ort-cuda-fp32', 'iters': 300, 'net_p50_ms': 27.1, 'net_p95_ms': 30.1, 'net_mean_ms': 27.39, 'throughput_fps': 36.5, 'e2e_p50_ms': 35.82, 'e2e_p95_ms': 49.02, 'gpu_mem_mb': 1046, 'pillars_p50': 5194, 'providers': ['CUDAExecutionProvider', 'CPUExecutionProvider']}
+{'variant': 'trt-fp32', 'iters': 300, 'net_p50_ms': 14.62, 'net_p95_ms': 16.88, 'net_mean_ms': 14.78, 'throughput_fps': 67.7, 'e2e_p50_ms': 21.61, 'e2e_p95_ms': 34.01, 'gpu_mem_mb': 600, 'pillars_p50': 5194, 'providers': ''}
+{'variant': 'trt-fp16', 'iters': 300, 'net_p50_ms': 8.57, 'net_p95_ms': 10.54, 'net_mean_ms': 8.65, 'throughput_fps': 115.6, 'e2e_p50_ms': 16.9, 'e2e_p95_ms': 25.29, 'gpu_mem_mb': 580, 'pillars_p50': 5194, 'providers': ''}
+{'variant': 'trt-int8', 'iters': 300, 'net_p50_ms': 7.13, 'net_p95_ms': 8.82, 'net_mean_ms': 7.18, 'throughput_fps': 139.2, 'e2e_p50_ms': 17.19, 'e2e_p95_ms': 26.49, 'gpu_mem_mb': 574, 'pillars_p50': 5194, 'providers': ''}
+{'variant': 'trt-int8mixed', 'iters': 300, 'net_p50_ms': 6.52, 'net_p95_ms': 8.04, 'net_mean_ms': 6.53, 'throughput_fps': 153.2, 'e2e_p50_ms': 15.2, 'e2e_p95_ms': 21.68, 'gpu_mem_mb': 376, 'pillars_p50': 5194, 'providers': ''}
+{'variant': 'ort-cpu-fp32', 'iters': 30, 'net_p50_ms': 343.53, 'net_p95_ms': 389.76, 'net_mean_ms': 351.76, 'throughput_fps': 2.8, 'e2e_p50_ms': 345.38, 'e2e_p95_ms': 393.28, 'gpu_mem_mb': 'n/a (CPU)', 'pillars_p50': 5194, 'providers': ['CPUExecutionProvider']}
+# PointPillars latency on an RTX 4050 Laptop GPU (6 GB) under WSL2
+
+Batch 1, 5194 pillars per frame (median) from 50 test frames; 20 warm-up + 300 timed calls per GPU variant (CPU variant: 5 + 30). *Network* = PFN + scatter + backbone + neck + head + top-K + decode, measured from host arrays to host arrays. *End-to-end* adds FOV crop + voxelization (C++) and rotated NMS on the CPU. GPU memory is the increase in device memory after warm-up, CUDA context excluded.
+
+| Variant | Network p50 (ms) | Network p95 (ms) | Throughput (frames/s) | End-to-end p50 (ms) | End-to-end p95 (ms) | GPU memory (MB) |
+|---|---|---|---|---|---|---|
+| torch-fp32 | 28.07 | 31.57 | 35.3 | 38.15 | 45.27 | 582 |
+| ort-cuda-fp32 | 27.1 | 30.1 | 36.5 | 35.82 | 49.02 | 1046 |
+| trt-fp32 | 14.62 | 16.88 | 67.7 | 21.61 | 34.01 | 600 |
+| trt-fp16 | 8.57 | 10.54 | 115.6 | 16.9 | 25.29 | 580 |
+| trt-int8 | 7.13 | 8.82 | 139.2 | 17.19 | 26.49 | 574 |
+| trt-int8mixed | 6.52 | 8.04 | 153.2 | 15.2 | 21.68 | 376 |
+| ort-cpu-fp32 | 343.53 | 389.76 | 2.8 | 345.38 | 393.28 | n/a (CPU) |
+{'variant': 'torch-fp32', 'car_3d_easy': 94.22, 'car_3d_mod': 87.5, 'car_3d_hard': 79.8, 'car_bev_mod': 94.02, 'ped_3d_mod': 17.81, 'cyc_3d_mod': 67.27, 'ref_boxes': 10919, 'matched_frac': 1.0, 'extra_boxes': 0, 'mean_abs_dscore': 0.0, 'max_abs_dscore': 0.0, 'mean_dcenter_cm': 0.0, 'median_dyaw_deg': 0.0, 'heading_flips': 0, 'mean_bev_iou_to_ref': 1.0}
+{'variant': 'ort-cuda-fp32', 'car_3d_easy': 94.22, 'car_3d_mod': 87.5, 'car_3d_hard': 79.8, 'car_bev_mod': 94.02, 'ped_3d_mod': 17.81, 'cyc_3d_mod': 67.27, 'ref_boxes': 10919, 'matched_frac': 1.0, 'extra_boxes': 0, 'mean_abs_dscore': 6.68e-07, 'max_abs_dscore': 0.0, 'mean_dcenter_cm': 0.000102, 'median_dyaw_deg': 8.54e-06, 'heading_flips': 0, 'mean_bev_iou_to_ref': 1.0}
+{'variant': 'trt-fp32', 'car_3d_easy': 94.22, 'car_3d_mod': 87.5, 'car_3d_hard': 79.8, 'car_bev_mod': 94.02, 'ped_3d_mod': 17.81, 'cyc_3d_mod': 67.27, 'ref_boxes': 10919, 'matched_frac': 1.0, 'extra_boxes': 0, 'mean_abs_dscore': 1.32e-06, 'max_abs_dscore': 0.0, 'mean_dcenter_cm': 0.000491, 'median_dyaw_deg': 2.65e-05, 'heading_flips': 0, 'mean_bev_iou_to_ref': 1.0}
+{'variant': 'trt-fp16', 'car_3d_easy': 94.15, 'car_3d_mod': 87.46, 'car_3d_hard': 78.04, 'car_bev_mod': 93.97, 'ped_3d_mod': 17.81, 'cyc_3d_mod': 67.26, 'ref_boxes': 10919, 'matched_frac': 0.9849, 'extra_boxes': 207, 'mean_abs_dscore': 0.00384, 'max_abs_dscore': 0.0947, 'mean_dcenter_cm': 0.832, 'median_dyaw_deg': 0.0274, 'heading_flips': 45, 'mean_bev_iou_to_ref': 0.9936}
+{'variant': 'trt-int8', 'car_3d_easy': 93.39, 'car_3d_mod': 84.97, 'car_3d_hard': 77.19, 'car_bev_mod': 94.13, 'ped_3d_mod': 17.54, 'cyc_3d_mod': 65.36, 'ref_boxes': 10919, 'matched_frac': 0.8378, 'extra_boxes': 1485, 'mean_abs_dscore': 0.0327, 'max_abs_dscore': 0.4064, 'mean_dcenter_cm': 6.23, 'median_dyaw_deg': 0.697, 'heading_flips': 508, 'mean_bev_iou_to_ref': 0.9279}
+{'variant': 'trt-int8mixed', 'car_3d_easy': 93.58, 'car_3d_mod': 85.27, 'car_3d_hard': 77.46, 'car_bev_mod': 94.11, 'ped_3d_mod': 18.45, 'cyc_3d_mod': 66.75, 'ref_boxes': 10919, 'matched_frac': 0.8357, 'extra_boxes': 1544, 'mean_abs_dscore': 0.0327, 'max_abs_dscore': 0.4454, 'mean_dcenter_cm': 6.05, 'median_dyaw_deg': 0.611, 'heading_flips': 501, 'mean_bev_iou_to_ref': 0.9262}
+{'variant': 'ort-cpu-fp32', 'car_3d_easy': 94.22, 'car_3d_mod': 87.5, 'car_3d_hard': 79.8, 'car_bev_mod': 94.02, 'ped_3d_mod': 17.81, 'cyc_3d_mod': 67.27, 'ref_boxes': 10919, 'matched_frac': 1.0, 'extra_boxes': 0, 'mean_abs_dscore': 3.41e-07, 'max_abs_dscore': 0.0, 'mean_dcenter_cm': 5.12e-05, 'median_dyaw_deg': 6.83e-06, 'heading_flips': 0, 'mean_bev_iou_to_ref': 1.0}
+# Accuracy drift after conversion (full test split)
+
+AP is KITTI-style AP|R40 (Car IoU 0.7, Pedestrian/Cyclist IoU 0.5). Box-level columns compare each variant's final boxes with
+PyTorch FP32 on the same frames (same-class greedy matching at BEV IoU >= 0.5).
+
+| Variant | Car 3D E/M/H | Car BEV M | Ped 3D M | Cyc 3D M | Matched ref boxes | Extra boxes | Mean abs score diff | Mean centre diff (cm) | Median yaw diff (deg) | Heading flips |
+|---|---|---|---|---|---|---|---|---|---|---|
+| torch-fp32 | 94.22 / 87.50 / 79.80 | 94.02 | 17.81 | 67.27 | 100.00% of 10919 | 0 | 0.0 | 0.0 | 0.0 | 0 |
+| ort-cuda-fp32 | 94.22 / 87.50 / 79.80 | 94.02 | 17.81 | 67.27 | 100.00% of 10919 | 0 | 6.68e-07 | 0.000102 | 8.54e-06 | 0 |
+| trt-fp32 | 94.22 / 87.50 / 79.80 | 94.02 | 17.81 | 67.27 | 100.00% of 10919 | 0 | 1.32e-06 | 0.000491 | 2.65e-05 | 0 |
+| trt-fp16 | 94.15 / 87.46 / 78.04 | 93.97 | 17.81 | 67.26 | 98.49% of 10919 | 207 | 0.00384 | 0.832 | 0.0274 | 45 |
+| trt-int8 | 93.39 / 84.97 / 77.19 | 94.13 | 17.54 | 65.36 | 83.78% of 10919 | 1485 | 0.0327 | 6.23 | 0.697 | 508 |
+| trt-int8mixed | 93.58 / 85.27 / 77.46 | 94.11 | 18.45 | 66.75 | 83.57% of 10919 | 1544 | 0.0327 | 6.05 | 0.611 | 501 |
+| ort-cpu-fp32 | 94.22 / 87.50 / 79.80 | 94.02 | 17.81 | 67.27 | 100.00% of 10919 | 0 | 3.41e-07 | 5.12e-05 | 6.83e-06 | 0 |

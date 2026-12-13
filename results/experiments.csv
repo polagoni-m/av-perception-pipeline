@@ -1,0 +1,17 @@
+time,commit,run,split,frames,backend,config_hash,fusion_params,car_3d_mod_lidar,car_3d_mod_fused,car_bev_mod_lidar,car_bev_mod_fused,net_p50_ms,net_p95_ms
+2026-12-12 21:47:27,4d5fde0-dirty,evaluate,test,1069,torch-fp32,e680c669e4,"{""camera_weight"": 0.6, ""miss_penalty"": 0.3, ""iou_min"": 0.5}",87.5,87.81,94.02,94.37,,
+2026-12-12 21:49:24,4d5fde0-dirty,evaluate,test,1069,torch-fp32,639f93c80b,"{""camera_weight"": 0.8, ""miss_penalty"": 0.5, ""iou_min"": 0.5}",87.5,87.63,94.02,94.28,,
+2026-12-12 22:02:39,63c004c-dirty,benchmark,test,,torch-fp32,30d5383f07,,87.5,,,,24.96,26.98
+2026-12-12 22:02:39,63c004c-dirty,benchmark,test,,ort-cuda-fp32,30d5383f07,,87.5,,,,26.52,28.69
+2026-12-12 22:02:39,63c004c-dirty,benchmark,test,,trt-fp32,30d5383f07,,87.5,,,,13.18,14.59
+2026-12-12 22:02:39,63c004c-dirty,benchmark,test,,trt-fp16,30d5383f07,,87.57,,,,6.09,7.29
+2026-12-12 22:02:39,63c004c-dirty,benchmark,test,,trt-int8,30d5383f07,,69.75,,,,4.26,5.89
+2026-12-12 22:02:39,63c004c-dirty,benchmark,test,,ort-cpu-fp32,30d5383f07,,87.5,,,,283.14,323.4
+2026-12-12 22:40:17,51ce025,evaluate,test,1069,torch-fp32,bfd7ef45f1,"{""camera_weight"": 0.8, ""miss_penalty"": 0.5, ""iou_min"": 0.5}",87.5,87.63,94.02,94.28,,
+2026-12-12 23:00:27,51ce025,benchmark,test,,torch-fp32,bfd7ef45f1,,87.5,,,,28.07,31.57
+2026-12-12 23:00:27,51ce025,benchmark,test,,ort-cuda-fp32,bfd7ef45f1,,87.5,,,,27.1,30.1
+2026-12-12 23:00:27,51ce025,benchmark,test,,trt-fp32,bfd7ef45f1,,87.5,,,,14.62,16.88
+2026-12-12 23:00:27,51ce025,benchmark,test,,trt-fp16,bfd7ef45f1,,87.46,,,,8.57,10.54
+2026-12-12 23:00:27,51ce025,benchmark,test,,trt-int8,bfd7ef45f1,,84.97,,,,7.13,8.82
+2026-12-12 23:00:27,51ce025,benchmark,test,,trt-int8mixed,bfd7ef45f1,,85.27,,,,6.52,8.04
+2026-12-12 23:00:27,51ce025,benchmark,test,,ort-cpu-fp32,bfd7ef45f1,,87.5,,,,343.53,389.76

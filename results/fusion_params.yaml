@@ -1,0 +1,8 @@
+chosen_on: tune split (drives 0014, 0017)
+objective: mean moderate 3D AP|R40 of Car@0.7, Pedestrian@0.5, Cyclist@0.5
+lidar_only_objective: 26.693
+best_objective: 30.385
+params:
+  camera_weight: 0.8
+  miss_penalty: 0.5
+  iou_min: 0.5

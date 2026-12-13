@@ -1,0 +1,8 @@
+chosen_on: tune split (drives 0014, 0017)
+objective: mean Car 3D AP|R40 @0.7 over easy/moderate/hard
+lidar_only_objective: 65.124
+best_objective: 66.962
+params:
+  camera_weight: 0.6
+  miss_penalty: 0.3
+  iou_min: 0.5
