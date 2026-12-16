@@ -1,0 +1,16 @@
+# Runtime settings of the service (read by serving/settings.py). Changing them
+# needs a rollout: `kubectl -n avp rollout restart deploy/avp-detector`.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: avp-detector-config
+  namespace: avp
+data:
+  AVP_DEVICE: "cpu"
+  AVP_ORT_THREADS: "2"        # = CPU limit of the container
+  AVP_SCORE_THR: "0.1"
+  AVP_MAX_POINTS: "300000"
+  AVP_MAX_CONCURRENCY: "1"    # one inference at a time per pod; ORT uses the 2 threads
+  AVP_MAX_QUEUE: "16"         # waiting requests per pod before 503 + Retry-After
+  AVP_WARMUP_RUNS: "2"
+  AVP_LOG_LEVEL: "INFO"

@@ -1,0 +1,19 @@
+# metrics-server for the HPA. kind's kubelets use self-signed serving certificates,
+# so the scrape needs --kubelet-insecure-tls (acceptable on a local test cluster only).
+#   kubectl apply -k k8s/metrics-server
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - https://github.com/kubernetes-sigs/metrics-server/releases/download/v0.9.1/components.yaml
+patches:
+  - target:
+      kind: Deployment
+      name: metrics-server
+      namespace: kube-system
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/args/-
+        value: --kubelet-insecure-tls
+      - op: add
+        path: /spec/template/spec/containers/0/args/-
+        value: --metric-resolution=15s

@@ -1,0 +1,90 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: avp-detector
+  namespace: avp
+  labels:
+    app.kubernetes.io/name: avp-detector
+spec:
+  replicas: 1                      # the HPA owns the replica count after creation
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: avp-detector
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0            # keep serving during a rollout; new pod must be Ready first
+      maxSurge: 1
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: avp-detector
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8080"
+        prometheus.io/path: "/metrics"
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: detector
+          image: avp-serving:0.1.0       # loaded into kind with `kind load docker-image`
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: avp-detector-config
+          # memory (results/k8s_serving/memory_probe.json): ~0.5 GB RSS on KITTI scans, but
+          # 40000-pillar scans (the model's max_voxels) grow ONNX Runtime's CPU arena to
+          # ~1.6 GB. A 1536Mi limit was OOM-killed (results/k8s_serving/history/), so the
+          # limit covers the worst case and the request the typical case.
+          resources:
+            requests:
+              cpu: "1"
+              memory: 768Mi
+            limits:
+              cpu: "2"
+              memory: 2Gi
+          # startup: model load + warm-up; liveness/readiness only start after it succeeds
+          startupProbe:
+            httpGet: {path: /readyz, port: http}
+            periodSeconds: 2
+            failureThreshold: 60
+          # Probes are tolerant on purpose: under CPU saturation the event loop can take
+          # seconds to answer, and restarting an overloaded pod only sheds its in-flight
+          # requests onto the others. With timeout 3 s / 3 failures, liveness restarted a
+          # pod during the 16-worker test (results/k8s_serving/history/).
+          readinessProbe:
+            httpGet: {path: /readyz, port: http}
+            periodSeconds: 5
+            timeoutSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 6
+          lifecycle:
+            preStop:
+              sleep: {seconds: 5}      # let endpoints drop the pod before SIGTERM
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 64Mi

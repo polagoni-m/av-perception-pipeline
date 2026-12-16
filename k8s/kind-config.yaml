@@ -1,0 +1,16 @@
+# Local two-node kind cluster (kind v0.33.0, Kubernetes v1.37.0) for the inference service.
+#   kind create cluster --name avp --config k8s/kind-config.yaml
+# The Service is a NodePort (30080); it is mapped to 127.0.0.1:30080 on the host so
+# a load generator outside the cluster goes through kube-proxy and is spread over pods.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+  - role: control-plane
+    image: kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5
+    extraPortMappings:
+      - containerPort: 30080
+        hostPort: 30080
+        listenAddress: "127.0.0.1"
+        protocol: TCP
+  - role: worker
+    image: kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5

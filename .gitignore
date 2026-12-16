@@ -20,3 +20,4 @@ _skbuild/
 *.so
 .venv/
 work/
+.kind-overlay.*/

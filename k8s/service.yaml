@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: avp-detector
+  namespace: avp
+  labels:
+    app.kubernetes.io/name: avp-detector
+spec:
+  type: NodePort                   # kind maps nodePort 30080 to 127.0.0.1:30080 (k8s/kind-config.yaml)
+  selector:
+    app.kubernetes.io/name: avp-detector
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+      nodePort: 30080
