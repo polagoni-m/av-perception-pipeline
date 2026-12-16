@@ -1,0 +1,165 @@
+== environment
+== parity: served vs in-process detector
+{
+ "server_model_sha256": "86cbeeb6e567f9a14fe1d7547971f80a66c5dbdd39c378325b627640f7a707bc",
+ "local_model_sha256": "86cbeeb6e567f9a14fe1d7547971f80a66c5dbdd39c378325b627640f7a707bc",
+ "frames": 20,
+ "total_boxes": 194,
+ "all_counts_and_labels_equal": true,
+ "max_abs_box_diff": 0.0,
+ "max_abs_score_diff": 0.0
+}
+== docker baseline (one container, --cpus 2), 05:16:52
+{"concurrency": 1, "duration_s": 30.1, "requests": 39, "ok": 39, "errors": {}, "throughput_rps": 1.29, "p50_ms": 784.4, "p95_ms": 902.7, "p99_ms": 954.9, "max_ms": 974.6, "server_net_p50_ms": 768.7, "server_queue_p50_ms": 0.0}
+{"concurrency": 2, "duration_s": 30.9, "requests": 49, "ok": 49, "errors": {}, "throughput_rps": 1.58, "p50_ms": 1239.4, "p95_ms": 1456.8, "p99_ms": 1543.5, "max_ms": 1554.8, "server_net_p50_ms": 616.0, "server_queue_p50_ms": 599.5}
+{"concurrency": 4, "duration_s": 32.4, "requests": 48, "ok": 48, "errors": {}, "throughput_rps": 1.48, "p50_ms": 2662.9, "p95_ms": 2925.6, "p99_ms": 2950.5, "max_ms": 2951.7, "server_net_p50_ms": 660.6, "server_queue_p50_ms": 1974.2}
+{"concurrency": 8, "duration_s": 35.2, "requests": 52, "ok": 52, "errors": {}, "throughput_rps": 1.48, "p50_ms": 5351.1, "p95_ms": 5661.3, "p99_ms": 5727.2, "max_ms": 5742.9, "server_net_p50_ms": 666.4, "server_queue_p50_ms": 4656.5}
+{"concurrency": 16, "duration_s": 41.6, "requests": 57, "ok": 57, "errors": {}, "throughput_rps": 1.37, "p50_ms": 11624.8, "p95_ms": 12660.5, "p99_ms": 12701.7, "max_ms": 12721.3, "server_net_p50_ms": 693.2, "server_queue_p50_ms": 10801.6}
+wrote docker_1container_sweep.json and docker_1container_sweep.md
+docker container after sweep: cpu 0.29%, mem 408.8MiB / 2GiB
+== memory probe on a fresh container without a memory limit, 05:21:35
+{"step": "kitti #1", "pillars": 4076, "net_ms": 720.0, "rss_mb": 500.0}
+{"step": "kitti #2", "pillars": 4246, "net_ms": 681.2, "rss_mb": 500.0}
+{"step": "kitti #3", "pillars": 4459, "net_ms": 773.4, "rss_mb": 500.0}
+{"step": "kitti #4", "pillars": 4823, "net_ms": 720.1, "rss_mb": 500.0}
+{"step": "kitti #5", "pillars": 5786, "net_ms": 660.1, "rss_mb": 500.4}
+{"step": "kitti #6", "pillars": 5747, "net_ms": 710.9, "rss_mb": 500.4}
+{"step": "kitti #7", "pillars": 4599, "net_ms": 630.5, "rss_mb": 500.4}
+{"step": "kitti #8", "pillars": 4120, "net_ms": 829.6, "rss_mb": 500.4}
+{"step": "kitti #9", "pillars": 5384, "net_ms": 650.6, "rss_mb": 500.4}
+{"step": "kitti #10", "pillars": 5860, "net_ms": 690.7, "rss_mb": 500.8}
+{"step": "kitti #11", "pillars": 7575, "net_ms": 660.8, "rss_mb": 500.8}
+{"step": "kitti #12", "pillars": 8100, "net_ms": 793.0, "rss_mb": 500.8}
+{"step": "kitti #13", "pillars": 3632, "net_ms": 682.8, "rss_mb": 500.8}
+{"step": "kitti #14", "pillars": 3105, "net_ms": 536.8, "rss_mb": 504.3}
+{"step": "kitti #15", "pillars": 3842, "net_ms": 592.5, "rss_mb": 504.3}
+{"step": "kitti #16", "pillars": 4878, "net_ms": 680.2, "rss_mb": 504.3}
+{"step": "kitti #17", "pillars": 3110, "net_ms": 599.4, "rss_mb": 504.3}
+{"step": "kitti #18", "pillars": 2745, "net_ms": 550.1, "rss_mb": 504.3}
+{"step": "kitti #19", "pillars": 3594, "net_ms": 550.6, "rss_mb": 504.3}
+{"step": "kitti #20", "pillars": 5574, "net_ms": 574.0, "rss_mb": 504.3}
+{"step": "worst-case #1", "pillars": 40000, "net_ms": 1261.6, "rss_mb": 1250.5}
+{"step": "worst-case #2", "pillars": 40000, "net_ms": 1320.6, "rss_mb": 1628.0}
+{"step": "worst-case #3", "pillars": 40000, "net_ms": 795.8, "rss_mb": 1628.3}
+{"step": "worst-case #4", "pillars": 40000, "net_ms": 814.8, "rss_mb": 1628.3}
+{"step": "worst-case #5", "pillars": 40000, "net_ms": 737.1, "rss_mb": 1628.3}
+{"rss_after_warmup_mb": 491.5, "peak_rss_kitti_mb": 504.3, "peak_rss_worst_case_mb": 1628.3}
+== kind, 1 replica (HPA pinned to 1), 05:22:33
+{"concurrency": 1, "duration_s": 30.1, "requests": 49, "ok": 49, "errors": {}, "throughput_rps": 1.63, "p50_ms": 618.0, "p95_ms": 680.3, "p99_ms": 749.7, "max_ms": 784.7, "server_net_p50_ms": 597.5, "server_queue_p50_ms": 0.0}
+{"concurrency": 2, "duration_s": 30.8, "requests": 51, "ok": 51, "errors": {}, "throughput_rps": 1.65, "p50_ms": 1207.8, "p95_ms": 1302.6, "p99_ms": 1362.9, "max_ms": 1395.0, "server_net_p50_ms": 596.0, "server_queue_p50_ms": 582.1}
+{"concurrency": 4, "duration_s": 31.8, "requests": 62, "ok": 62, "errors": {}, "throughput_rps": 1.95, "p50_ms": 2053.8, "p95_ms": 2198.9, "p99_ms": 2257.1, "max_ms": 2260.6, "server_net_p50_ms": 507.7, "server_queue_p50_ms": 1533.7}
+{"concurrency": 8, "duration_s": 33.9, "requests": 68, "ok": 68, "errors": {}, "throughput_rps": 2.01, "p50_ms": 3933.2, "p95_ms": 4153.3, "p99_ms": 4194.8, "max_ms": 4216.0, "server_net_p50_ms": 492.8, "server_queue_p50_ms": 3426.1}
+{"concurrency": 16, "duration_s": 37.3, "requests": 73, "ok": 73, "errors": {}, "throughput_rps": 1.96, "p50_ms": 8096.9, "p95_ms": 8977.5, "p99_ms": 9001.7, "max_ms": 9014.5, "server_net_p50_ms": 496.5, "server_queue_p50_ms": 7617.1}
+wrote kind_1replica_sweep.json and kind_1replica_sweep.md
+== kind memory limit check: 3 worst-case scans (300k uniform points -> 40000 pillars) on one pod, 05:26:17
+pod memory before (kubectl top):
+avp-detector-86db877448-tqvl8   1996m   498Mi   
+request: 300000 points, 40000 pillars, net 1196 ms
+request: 300000 points, 40000 pillars, net 999 ms
+request: 300000 points, 40000 pillars, net 621 ms
+process_resident_memory_bytes 1.669758976e+09
+pod memory after (kubectl top):
+avp-detector-86db877448-tqvl8   467m   1588Mi   
+NAME                            RESTARTS   LAST_TERMINATION
+avp-detector-86db877448-tqvl8   0          <none>
+== HPA run 'closedloop': profile --stages 1:60,8:300,1:240, 05:26:41
+{"t_s": 15, "wall_clock": "05:27:57", "load": 1, "requests": 29, "ok": 29, "errors": {}, "throughput_rps": 1.93, "p50_ms": 504.0, "p95_ms": 538.2, "p99_ms": 594.0, "max_ms": 615.0, "server_net_p50_ms": 489.7, "server_queue_p50_ms": 0.0}
+{"t_s": 30, "wall_clock": "05:28:12", "load": 1, "requests": 31, "ok": 31, "errors": {}, "throughput_rps": 2.07, "p50_ms": 477.6, "p95_ms": 541.0, "p99_ms": 552.3, "max_ms": 554.0, "server_net_p50_ms": 469.2, "server_queue_p50_ms": 0.0}
+{"t_s": 45, "wall_clock": "05:28:27", "load": 1, "requests": 32, "ok": 32, "errors": {}, "throughput_rps": 2.13, "p50_ms": 463.8, "p95_ms": 546.4, "p99_ms": 551.2, "max_ms": 553.0, "server_net_p50_ms": 456.2, "server_queue_p50_ms": 0.0}
+{"t_s": 60, "wall_clock": "05:28:42", "load": 1, "requests": 34, "ok": 34, "errors": {}, "throughput_rps": 2.27, "p50_ms": 443.3, "p95_ms": 488.3, "p99_ms": 524.7, "max_ms": 540.8, "server_net_p50_ms": 435.8, "server_queue_p50_ms": 0.0}
+{"t_s": 75, "wall_clock": "05:28:57", "load": 8, "requests": 73, "ok": 73, "errors": {}, "throughput_rps": 4.87, "p50_ms": 1448.5, "p95_ms": 2910.0, "p99_ms": 3260.8, "max_ms": 3294.3, "server_net_p50_ms": 760.3, "server_queue_p50_ms": 679.7}
+{"t_s": 90, "wall_clock": "05:29:12", "load": 8, "requests": 71, "ok": 71, "errors": {}, "throughput_rps": 4.73, "p50_ms": 1487.6, "p95_ms": 3156.4, "p99_ms": 3280.3, "max_ms": 3485.1, "server_net_p50_ms": 707.4, "server_queue_p50_ms": 761.8}
+{"t_s": 105, "wall_clock": "05:29:27", "load": 8, "requests": 68, "ok": 68, "errors": {}, "throughput_rps": 4.53, "p50_ms": 1401.6, "p95_ms": 3817.1, "p99_ms": 4088.9, "max_ms": 4435.1, "server_net_p50_ms": 711.3, "server_queue_p50_ms": 670.8}
+{"t_s": 120, "wall_clock": "05:29:42", "load": 8, "requests": 67, "ok": 67, "errors": {}, "throughput_rps": 4.47, "p50_ms": 1375.5, "p95_ms": 4499.9, "p99_ms": 4637.3, "max_ms": 4643.3, "server_net_p50_ms": 724.7, "server_queue_p50_ms": 651.2}
+{"t_s": 135, "wall_clock": "05:29:57", "load": 8, "requests": 47, "ok": 47, "errors": {}, "throughput_rps": 3.13, "p50_ms": 1527.1, "p95_ms": 5587.7, "p99_ms": 6220.2, "max_ms": 6534.5, "server_net_p50_ms": 820.2, "server_queue_p50_ms": 672.4}
+{"t_s": 150, "wall_clock": "05:30:12", "load": 8, "requests": 44, "ok": 44, "errors": {}, "throughput_rps": 2.93, "p50_ms": 2283.3, "p95_ms": 6682.2, "p99_ms": 7382.4, "max_ms": 7809.4, "server_net_p50_ms": 972.9, "server_queue_p50_ms": 1155.5}
+{"t_s": 165, "wall_clock": "05:30:27", "load": 8, "requests": 34, "ok": 34, "errors": {}, "throughput_rps": 2.27, "p50_ms": 2744.7, "p95_ms": 6871.1, "p99_ms": 7819.1, "max_ms": 8155.1, "server_net_p50_ms": 1433.2, "server_queue_p50_ms": 1490.9}
+{"t_s": 180, "wall_clock": "05:30:42", "load": 8, "requests": 28, "ok": 28, "errors": {}, "throughput_rps": 1.87, "p50_ms": 3618.4, "p95_ms": 8288.8, "p99_ms": 8856.9, "max_ms": 9037.1, "server_net_p50_ms": 786.0, "server_queue_p50_ms": 1553.5}
+{"t_s": 195, "wall_clock": "05:30:57", "load": 8, "requests": 58, "ok": 58, "errors": {}, "throughput_rps": 3.87, "p50_ms": 1909.8, "p95_ms": 4878.8, "p99_ms": 5272.1, "max_ms": 5484.9, "server_net_p50_ms": 800.8, "server_queue_p50_ms": 782.4}
+{"t_s": 210, "wall_clock": "05:31:12", "load": 8, "requests": 70, "ok": 70, "errors": {}, "throughput_rps": 4.67, "p50_ms": 1352.9, "p95_ms": 3822.9, "p99_ms": 5426.2, "max_ms": 5896.5, "server_net_p50_ms": 645.7, "server_queue_p50_ms": 701.6}
+{"t_s": 225, "wall_clock": "05:31:27", "load": 8, "requests": 83, "ok": 83, "errors": {}, "throughput_rps": 5.53, "p50_ms": 1194.3, "p95_ms": 3002.0, "p99_ms": 3334.0, "max_ms": 3364.7, "server_net_p50_ms": 574.4, "server_queue_p50_ms": 610.3}
+{"t_s": 240, "wall_clock": "05:31:42", "load": 8, "requests": 85, "ok": 85, "errors": {}, "throughput_rps": 5.67, "p50_ms": 1215.8, "p95_ms": 3187.3, "p99_ms": 3327.3, "max_ms": 3613.9, "server_net_p50_ms": 588.9, "server_queue_p50_ms": 572.0}
+{"t_s": 255, "wall_clock": "05:31:57", "load": 8, "requests": 75, "ok": 75, "errors": {}, "throughput_rps": 5.0, "p50_ms": 1484.5, "p95_ms": 2560.1, "p99_ms": 2760.9, "max_ms": 2782.4, "server_net_p50_ms": 638.4, "server_queue_p50_ms": 759.6}
+{"t_s": 270, "wall_clock": "05:32:12", "load": 8, "requests": 50, "ok": 50, "errors": {}, "throughput_rps": 3.33, "p50_ms": 2052.5, "p95_ms": 4695.3, "p99_ms": 5436.6, "max_ms": 5545.2, "server_net_p50_ms": 979.7, "server_queue_p50_ms": 1092.8}
+{"t_s": 285, "wall_clock": "05:32:27", "load": 8, "requests": 87, "ok": 87, "errors": {}, "throughput_rps": 5.8, "p50_ms": 1288.4, "p95_ms": 2700.7, "p99_ms": 3168.5, "max_ms": 3823.3, "server_net_p50_ms": 609.6, "server_queue_p50_ms": 625.9}
+{"t_s": 300, "wall_clock": "05:32:42", "load": 8, "requests": 81, "ok": 81, "errors": {}, "throughput_rps": 5.4, "p50_ms": 1273.3, "p95_ms": 2970.4, "p99_ms": 3595.3, "max_ms": 3663.5, "server_net_p50_ms": 603.0, "server_queue_p50_ms": 650.2}
+{"t_s": 315, "wall_clock": "05:32:57", "load": 8, "requests": 69, "ok": 69, "errors": {}, "throughput_rps": 4.6, "p50_ms": 1533.5, "p95_ms": 3252.9, "p99_ms": 3542.4, "max_ms": 3634.6, "server_net_p50_ms": 776.0, "server_queue_p50_ms": 723.1}
+{"t_s": 330, "wall_clock": "05:33:12", "load": 8, "requests": 56, "ok": 56, "errors": {}, "throughput_rps": 3.73, "p50_ms": 1325.3, "p95_ms": 4618.4, "p99_ms": 5302.4, "max_ms": 5380.3, "server_net_p50_ms": 711.5, "server_queue_p50_ms": 489.4}
+{"t_s": 345, "wall_clock": "05:33:27", "load": 8, "requests": 53, "ok": 53, "errors": {}, "throughput_rps": 3.53, "p50_ms": 2284.3, "p95_ms": 4018.5, "p99_ms": 5581.7, "max_ms": 5822.2, "server_net_p50_ms": 887.3, "server_queue_p50_ms": 1375.3}
+{"t_s": 360, "wall_clock": "05:33:42", "load": 8, "requests": 71, "ok": 71, "errors": {}, "throughput_rps": 4.73, "p50_ms": 1640.3, "p95_ms": 3193.6, "p99_ms": 3678.3, "max_ms": 4198.2, "server_net_p50_ms": 671.5, "server_queue_p50_ms": 828.0}
+{"t_s": 375, "wall_clock": "05:33:57", "load": 1, "requests": 35, "ok": 35, "errors": {}, "throughput_rps": 2.33, "p50_ms": 509.5, "p95_ms": 2636.3, "p99_ms": 3069.2, "max_ms": 3248.7, "server_net_p50_ms": 496.8, "server_queue_p50_ms": 0.0}
+{"t_s": 390, "wall_clock": "05:34:12", "load": 1, "requests": 28, "ok": 28, "errors": {}, "throughput_rps": 1.87, "p50_ms": 505.3, "p95_ms": 570.3, "p99_ms": 605.3, "max_ms": 617.8, "server_net_p50_ms": 493.5, "server_queue_p50_ms": 0.0}
+{"t_s": 405, "wall_clock": "05:34:27", "load": 1, "requests": 28, "ok": 28, "errors": {}, "throughput_rps": 1.87, "p50_ms": 531.1, "p95_ms": 714.6, "p99_ms": 746.3, "max_ms": 756.8, "server_net_p50_ms": 518.0, "server_queue_p50_ms": 0.0}
+{"t_s": 420, "wall_clock": "05:34:42", "load": 1, "requests": 31, "ok": 31, "errors": {}, "throughput_rps": 2.07, "p50_ms": 489.3, "p95_ms": 531.4, "p99_ms": 540.9, "max_ms": 544.4, "server_net_p50_ms": 478.4, "server_queue_p50_ms": 0.0}
+{"t_s": 435, "wall_clock": "05:34:57", "load": 1, "requests": 30, "ok": 30, "errors": {}, "throughput_rps": 2.0, "p50_ms": 504.1, "p95_ms": 571.3, "p99_ms": 585.6, "max_ms": 590.8, "server_net_p50_ms": 494.7, "server_queue_p50_ms": 0.0}
+{"t_s": 450, "wall_clock": "05:35:12", "load": 1, "requests": 30, "ok": 30, "errors": {}, "throughput_rps": 2.0, "p50_ms": 509.4, "p95_ms": 539.9, "p99_ms": 558.7, "max_ms": 565.8, "server_net_p50_ms": 497.4, "server_queue_p50_ms": 0.0}
+{"t_s": 465, "wall_clock": "05:35:27", "load": 1, "requests": 27, "ok": 27, "errors": {}, "throughput_rps": 1.8, "p50_ms": 533.4, "p95_ms": 637.1, "p99_ms": 650.2, "max_ms": 654.5, "server_net_p50_ms": 523.4, "server_queue_p50_ms": 0.0}
+{"t_s": 480, "wall_clock": "05:35:42", "load": 1, "requests": 27, "ok": 27, "errors": {}, "throughput_rps": 1.8, "p50_ms": 545.3, "p95_ms": 706.4, "p99_ms": 742.7, "max_ms": 755.0, "server_net_p50_ms": 531.5, "server_queue_p50_ms": 0.0}
+{"t_s": 495, "wall_clock": "05:35:57", "load": 1, "requests": 29, "ok": 29, "errors": {}, "throughput_rps": 1.93, "p50_ms": 516.6, "p95_ms": 545.1, "p99_ms": 551.7, "max_ms": 552.3, "server_net_p50_ms": 505.4, "server_queue_p50_ms": 0.0}
+{"t_s": 510, "wall_clock": "05:36:12", "load": 1, "requests": 31, "ok": 31, "errors": {}, "throughput_rps": 2.07, "p50_ms": 490.6, "p95_ms": 550.4, "p99_ms": 553.7, "max_ms": 554.0, "server_net_p50_ms": 482.2, "server_queue_p50_ms": 0.0}
+{"t_s": 525, "wall_clock": "05:36:27", "load": 1, "requests": 27, "ok": 27, "errors": {}, "throughput_rps": 1.8, "p50_ms": 528.9, "p95_ms": 684.1, "p99_ms": 697.5, "max_ms": 701.5, "server_net_p50_ms": 522.1, "server_queue_p50_ms": 0.0}
+{"t_s": 540, "wall_clock": "05:36:42", "load": 1, "requests": 25, "ok": 25, "errors": {}, "throughput_rps": 1.67, "p50_ms": 550.3, "p95_ms": 777.6, "p99_ms": 800.2, "max_ms": 801.3, "server_net_p50_ms": 530.0, "server_queue_p50_ms": 0.0}
+{"t_s": 555, "wall_clock": "05:36:57", "load": 1, "requests": 32, "ok": 32, "errors": {}, "throughput_rps": 2.13, "p50_ms": 499.6, "p95_ms": 524.8, "p99_ms": 528.5, "max_ms": 528.7, "server_net_p50_ms": 490.9, "server_queue_p50_ms": 0.0}
+{"t_s": 570, "wall_clock": "05:37:12", "load": 1, "requests": 29, "ok": 29, "errors": {}, "throughput_rps": 1.93, "p50_ms": 517.9, "p95_ms": 545.2, "p99_ms": 555.1, "max_ms": 558.2, "server_net_p50_ms": 507.7, "server_queue_p50_ms": 0.0}
+{"t_s": 585, "wall_clock": "05:37:27", "load": 1, "requests": 26, "ok": 26, "errors": {}, "throughput_rps": 1.73, "p50_ms": 547.8, "p95_ms": 789.3, "p99_ms": 850.7, "max_ms": 861.4, "server_net_p50_ms": 535.7, "server_queue_p50_ms": 0.0}
+{"t_s": 600, "wall_clock": "05:37:42", "load": 1, "requests": 32, "ok": 32, "errors": {}, "throughput_rps": 2.13, "p50_ms": 472.5, "p95_ms": 513.9, "p99_ms": 524.2, "max_ms": 528.3, "server_net_p50_ms": 464.7, "server_queue_p50_ms": 0.0}
+wrote hpa_closedloop_load.json and hpa_closedloop_load.md
+== HPA run 'openloop': rate --stages 0.3:120,3:300,0.3:300, 05:38:27
+{"t_s": 15, "wall_clock": "05:39:47", "load": 0.3, "requests": 5, "ok": 5, "errors": {}, "throughput_rps": 0.33, "p50_ms": 576.6, "p95_ms": 622.0, "p99_ms": 625.5, "max_ms": 626.3, "server_net_p50_ms": 550.4, "server_queue_p50_ms": 0.0}
+{"t_s": 30, "wall_clock": "05:40:02", "load": 0.3, "requests": 4, "ok": 4, "errors": {}, "throughput_rps": 0.27, "p50_ms": 506.1, "p95_ms": 539.6, "p99_ms": 544.1, "max_ms": 545.2, "server_net_p50_ms": 496.5, "server_queue_p50_ms": 0.0}
+{"t_s": 45, "wall_clock": "05:40:17", "load": 0.3, "requests": 5, "ok": 5, "errors": {}, "throughput_rps": 0.33, "p50_ms": 513.7, "p95_ms": 589.5, "p99_ms": 601.9, "max_ms": 605.0, "server_net_p50_ms": 505.2, "server_queue_p50_ms": 0.0}
+{"t_s": 60, "wall_clock": "05:40:32", "load": 0.3, "requests": 4, "ok": 4, "errors": {}, "throughput_rps": 0.27, "p50_ms": 573.7, "p95_ms": 675.7, "p99_ms": 685.0, "max_ms": 687.4, "server_net_p50_ms": 562.1, "server_queue_p50_ms": 0.0}
+{"t_s": 75, "wall_clock": "05:40:47", "load": 0.3, "requests": 5, "ok": 5, "errors": {}, "throughput_rps": 0.33, "p50_ms": 506.2, "p95_ms": 516.2, "p99_ms": 516.9, "max_ms": 517.1, "server_net_p50_ms": 498.1, "server_queue_p50_ms": 0.0}
+{"t_s": 90, "wall_clock": "05:41:02", "load": 0.3, "requests": 4, "ok": 4, "errors": {}, "throughput_rps": 0.27, "p50_ms": 515.0, "p95_ms": 592.3, "p99_ms": 602.4, "max_ms": 604.9, "server_net_p50_ms": 506.8, "server_queue_p50_ms": 0.0}
+{"t_s": 105, "wall_clock": "05:41:17", "load": 0.3, "requests": 5, "ok": 5, "errors": {}, "throughput_rps": 0.33, "p50_ms": 537.9, "p95_ms": 614.9, "p99_ms": 617.2, "max_ms": 617.8, "server_net_p50_ms": 531.9, "server_queue_p50_ms": 0.0}
+{"t_s": 120, "wall_clock": "05:41:32", "load": 0.3, "requests": 4, "ok": 4, "errors": {}, "throughput_rps": 0.27, "p50_ms": 429.7, "p95_ms": 474.1, "p99_ms": 475.8, "max_ms": 476.3, "server_net_p50_ms": 422.3, "server_queue_p50_ms": 0.0}
+{"t_s": 135, "wall_clock": "05:41:47", "load": 3.0, "requests": 36, "ok": 36, "errors": {}, "throughput_rps": 2.4, "p50_ms": 2406.7, "p95_ms": 4416.2, "p99_ms": 4606.1, "max_ms": 4645.3, "server_net_p50_ms": 447.1, "server_queue_p50_ms": 1926.1}
+{"t_s": 150, "wall_clock": "05:42:02", "load": 3.0, "requests": 45, "ok": 39, "errors": {"503": 6}, "throughput_rps": 2.6, "p50_ms": 6924.5, "p95_ms": 8550.7, "p99_ms": 8556.4, "max_ms": 8557.3, "server_net_p50_ms": 462.0, "server_queue_p50_ms": 6443.7}
+{"t_s": 165, "wall_clock": "05:42:17", "load": 3.0, "requests": 45, "ok": 30, "errors": {"503": 15}, "throughput_rps": 2.0, "p50_ms": 8935.4, "p95_ms": 9928.0, "p99_ms": 10106.5, "max_ms": 10158.9, "server_net_p50_ms": 567.8, "server_queue_p50_ms": 8404.0}
+{"t_s": 180, "wall_clock": "05:42:32", "load": 3.0, "requests": 45, "ok": 45, "errors": {}, "throughput_rps": 3.0, "p50_ms": 938.4, "p95_ms": 8336.5, "p99_ms": 8785.3, "max_ms": 8846.9, "server_net_p50_ms": 598.0, "server_queue_p50_ms": 328.5}
+{"t_s": 195, "wall_clock": "05:42:47", "load": 3.0, "requests": 45, "ok": 45, "errors": {}, "throughput_rps": 3.0, "p50_ms": 646.6, "p95_ms": 1402.0, "p99_ms": 1766.2, "max_ms": 1778.4, "server_net_p50_ms": 568.6, "server_queue_p50_ms": 0.0}
+{"t_s": 210, "wall_clock": "05:43:02", "load": 3.0, "requests": 45, "ok": 45, "errors": {}, "throughput_rps": 3.0, "p50_ms": 738.4, "p95_ms": 2903.8, "p99_ms": 3814.1, "max_ms": 3832.4, "server_net_p50_ms": 636.4, "server_queue_p50_ms": 182.2}
+{"t_s": 225, "wall_clock": "05:43:17", "load": 3.0, "requests": 45, "ok": 45, "errors": {}, "throughput_rps": 3.0, "p50_ms": 876.1, "p95_ms": 2633.3, "p99_ms": 3724.9, "max_ms": 3744.5, "server_net_p50_ms": 591.6, "server_queue_p50_ms": 167.9}
+{"t_s": 240, "wall_clock": "05:43:32", "load": 3.0, "requests": 45, "ok": 45, "errors": {}, "throughput_rps": 3.0, "p50_ms": 598.6, "p95_ms": 1120.3, "p99_ms": 1270.6, "max_ms": 1332.3, "server_net_p50_ms": 542.1, "server_queue_p50_ms": 0.0}
+{"t_s": 255, "wall_clock": "05:43:47", "load": 3.0, "requests": 45, "ok": 45, "errors": {}, "throughput_rps": 3.0, "p50_ms": 560.4, "p95_ms": 812.0, "p99_ms": 900.5, "max_ms": 953.8, "server_net_p50_ms": 532.8, "server_queue_p50_ms": 0.0}
+{"t_s": 270, "wall_clock": "05:44:02", "load": 3.0, "requests": 45, "ok": 45, "errors": {}, "throughput_rps": 3.0, "p50_ms": 1104.3, "p95_ms": 2134.5, "p99_ms": 2774.9, "max_ms": 3007.7, "server_net_p50_ms": 770.1, "server_queue_p50_ms": 153.7}
+{"t_s": 285, "wall_clock": "05:44:17", "load": 3.0, "requests": 45, "ok": 45, "errors": {}, "throughput_rps": 3.0, "p50_ms": 641.2, "p95_ms": 1505.1, "p99_ms": 1932.5, "max_ms": 2112.0, "server_net_p50_ms": 550.6, "server_queue_p50_ms": 0.0}
+{"t_s": 300, "wall_clock": "05:44:32", "load": 3.0, "requests": 45, "ok": 45, "errors": {}, "throughput_rps": 3.0, "p50_ms": 516.1, "p95_ms": 706.0, "p99_ms": 907.0, "max_ms": 911.8, "server_net_p50_ms": 499.2, "server_queue_p50_ms": 0.0}
+{"t_s": 315, "wall_clock": "05:44:47", "load": 3.0, "requests": 45, "ok": 45, "errors": {}, "throughput_rps": 3.0, "p50_ms": 520.7, "p95_ms": 703.7, "p99_ms": 801.9, "max_ms": 846.7, "server_net_p50_ms": 506.7, "server_queue_p50_ms": 0.0}
+{"t_s": 330, "wall_clock": "05:45:02", "load": 3.0, "requests": 45, "ok": 45, "errors": {}, "throughput_rps": 3.0, "p50_ms": 633.8, "p95_ms": 1161.7, "p99_ms": 1398.4, "max_ms": 1459.5, "server_net_p50_ms": 518.8, "server_queue_p50_ms": 0.0}
+{"t_s": 345, "wall_clock": "05:45:17", "load": 3.0, "requests": 45, "ok": 45, "errors": {}, "throughput_rps": 3.0, "p50_ms": 651.5, "p95_ms": 1113.2, "p99_ms": 1165.9, "max_ms": 1172.7, "server_net_p50_ms": 596.7, "server_queue_p50_ms": 0.0}
+{"t_s": 360, "wall_clock": "05:45:32", "load": 3.0, "requests": 45, "ok": 45, "errors": {}, "throughput_rps": 3.0, "p50_ms": 616.0, "p95_ms": 1026.2, "p99_ms": 1161.6, "max_ms": 1164.1, "server_net_p50_ms": 571.0, "server_queue_p50_ms": 0.0}
+{"t_s": 375, "wall_clock": "05:45:47", "load": 3.0, "requests": 45, "ok": 45, "errors": {}, "throughput_rps": 3.0, "p50_ms": 535.3, "p95_ms": 733.1, "p99_ms": 759.7, "max_ms": 764.9, "server_net_p50_ms": 523.1, "server_queue_p50_ms": 0.0}
+{"t_s": 390, "wall_clock": "05:46:02", "load": 3.0, "requests": 45, "ok": 45, "errors": {}, "throughput_rps": 3.0, "p50_ms": 1986.2, "p95_ms": 4347.9, "p99_ms": 4733.2, "max_ms": 4889.6, "server_net_p50_ms": 1129.7, "server_queue_p50_ms": 706.7}
+{"t_s": 405, "wall_clock": "05:46:17", "load": 3.0, "requests": 45, "ok": 45, "errors": {}, "throughput_rps": 3.0, "p50_ms": 2024.7, "p95_ms": 5164.1, "p99_ms": 5643.3, "max_ms": 5695.5, "server_net_p50_ms": 1033.0, "server_queue_p50_ms": 959.7}
+{"t_s": 420, "wall_clock": "05:46:32", "load": 3.0, "requests": 45, "ok": 45, "errors": {}, "throughput_rps": 3.0, "p50_ms": 928.9, "p95_ms": 2015.3, "p99_ms": 2280.4, "max_ms": 2452.6, "server_net_p50_ms": 662.3, "server_queue_p50_ms": 14.1}
+{"t_s": 435, "wall_clock": "05:46:47", "load": 0.3, "requests": 15, "ok": 15, "errors": {}, "throughput_rps": 1.0, "p50_ms": 546.5, "p95_ms": 840.4, "p99_ms": 1029.2, "max_ms": 1076.3, "server_net_p50_ms": 510.9, "server_queue_p50_ms": 0.0}
+{"t_s": 450, "wall_clock": "05:47:02", "load": 0.3, "requests": 4, "ok": 4, "errors": {}, "throughput_rps": 0.27, "p50_ms": 466.8, "p95_ms": 485.7, "p99_ms": 487.7, "max_ms": 488.3, "server_net_p50_ms": 457.8, "server_queue_p50_ms": 0.0}
+{"t_s": 465, "wall_clock": "05:47:17", "load": 0.3, "requests": 5, "ok": 5, "errors": {}, "throughput_rps": 0.33, "p50_ms": 417.8, "p95_ms": 456.2, "p99_ms": 460.2, "max_ms": 461.2, "server_net_p50_ms": 411.2, "server_queue_p50_ms": 0.0}
+{"t_s": 480, "wall_clock": "05:47:32", "load": 0.3, "requests": 4, "ok": 4, "errors": {}, "throughput_rps": 0.27, "p50_ms": 442.4, "p95_ms": 458.2, "p99_ms": 460.2, "max_ms": 460.6, "server_net_p50_ms": 434.8, "server_queue_p50_ms": 0.0}
+{"t_s": 495, "wall_clock": "05:47:47", "load": 0.3, "requests": 5, "ok": 5, "errors": {}, "throughput_rps": 0.33, "p50_ms": 442.2, "p95_ms": 459.3, "p99_ms": 461.1, "max_ms": 461.6, "server_net_p50_ms": 434.6, "server_queue_p50_ms": 0.0}
+{"t_s": 510, "wall_clock": "05:48:02", "load": 0.3, "requests": 4, "ok": 4, "errors": {}, "throughput_rps": 0.27, "p50_ms": 457.5, "p95_ms": 486.6, "p99_ms": 490.2, "max_ms": 491.1, "server_net_p50_ms": 450.7, "server_queue_p50_ms": 0.0}
+{"t_s": 525, "wall_clock": "05:48:17", "load": 0.3, "requests": 5, "ok": 5, "errors": {}, "throughput_rps": 0.33, "p50_ms": 466.3, "p95_ms": 490.5, "p99_ms": 491.8, "max_ms": 492.1, "server_net_p50_ms": 459.9, "server_queue_p50_ms": 0.0}
+{"t_s": 540, "wall_clock": "05:48:32", "load": 0.3, "requests": 4, "ok": 4, "errors": {}, "throughput_rps": 0.27, "p50_ms": 436.5, "p95_ms": 485.7, "p99_ms": 492.0, "max_ms": 493.6, "server_net_p50_ms": 430.0, "server_queue_p50_ms": 0.0}
+{"t_s": 555, "wall_clock": "05:48:47", "load": 0.3, "requests": 5, "ok": 5, "errors": {}, "throughput_rps": 0.33, "p50_ms": 457.1, "p95_ms": 489.8, "p99_ms": 492.8, "max_ms": 493.6, "server_net_p50_ms": 448.6, "server_queue_p50_ms": 0.0}
+{"t_s": 570, "wall_clock": "05:49:02", "load": 0.3, "requests": 4, "ok": 4, "errors": {}, "throughput_rps": 0.27, "p50_ms": 500.8, "p95_ms": 523.3, "p99_ms": 526.2, "max_ms": 526.9, "server_net_p50_ms": 492.3, "server_queue_p50_ms": 0.0}
+{"t_s": 585, "wall_clock": "05:49:17", "load": 0.3, "requests": 5, "ok": 5, "errors": {}, "throughput_rps": 0.33, "p50_ms": 450.3, "p95_ms": 470.2, "p99_ms": 471.2, "max_ms": 471.4, "server_net_p50_ms": 443.3, "server_queue_p50_ms": 0.0}
+{"t_s": 600, "wall_clock": "05:49:32", "load": 0.3, "requests": 4, "ok": 4, "errors": {}, "throughput_rps": 0.27, "p50_ms": 451.0, "p95_ms": 469.0, "p99_ms": 470.3, "max_ms": 470.6, "server_net_p50_ms": 444.5, "server_queue_p50_ms": 0.0}
+{"t_s": 615, "wall_clock": "05:49:47", "load": 0.3, "requests": 5, "ok": 5, "errors": {}, "throughput_rps": 0.33, "p50_ms": 453.1, "p95_ms": 473.0, "p99_ms": 473.3, "max_ms": 473.4, "server_net_p50_ms": 445.3, "server_queue_p50_ms": 0.0}
+{"t_s": 630, "wall_clock": "05:50:02", "load": 0.3, "requests": 4, "ok": 4, "errors": {}, "throughput_rps": 0.27, "p50_ms": 454.8, "p95_ms": 457.6, "p99_ms": 457.7, "max_ms": 457.7, "server_net_p50_ms": 447.3, "server_queue_p50_ms": 0.0}
+{"t_s": 645, "wall_clock": "05:50:17", "load": 0.3, "requests": 5, "ok": 5, "errors": {}, "throughput_rps": 0.33, "p50_ms": 434.1, "p95_ms": 449.2, "p99_ms": 452.1, "max_ms": 452.8, "server_net_p50_ms": 427.1, "server_queue_p50_ms": 0.0}
+{"t_s": 660, "wall_clock": "05:50:32", "load": 0.3, "requests": 4, "ok": 4, "errors": {}, "throughput_rps": 0.27, "p50_ms": 452.0, "p95_ms": 464.5, "p99_ms": 466.0, "max_ms": 466.4, "server_net_p50_ms": 443.4, "server_queue_p50_ms": 0.0}
+{"t_s": 675, "wall_clock": "05:50:47", "load": 0.3, "requests": 5, "ok": 5, "errors": {}, "throughput_rps": 0.33, "p50_ms": 445.3, "p95_ms": 461.4, "p99_ms": 464.0, "max_ms": 464.7, "server_net_p50_ms": 436.9, "server_queue_p50_ms": 0.0}
+{"t_s": 690, "wall_clock": "05:51:02", "load": 0.3, "requests": 4, "ok": 4, "errors": {}, "throughput_rps": 0.27, "p50_ms": 470.7, "p95_ms": 484.7, "p99_ms": 485.3, "max_ms": 485.4, "server_net_p50_ms": 463.3, "server_queue_p50_ms": 0.0}
+{"t_s": 705, "wall_clock": "05:51:17", "load": 0.3, "requests": 5, "ok": 5, "errors": {}, "throughput_rps": 0.33, "p50_ms": 481.3, "p95_ms": 541.4, "p99_ms": 544.3, "max_ms": 545.0, "server_net_p50_ms": 473.7, "server_queue_p50_ms": 0.0}
+{"t_s": 720, "wall_clock": "05:51:32", "load": 0.3, "requests": 4, "ok": 4, "errors": {}, "throughput_rps": 0.27, "p50_ms": 480.1, "p95_ms": 579.5, "p99_ms": 592.6, "max_ms": 595.8, "server_net_p50_ms": 472.5, "server_queue_p50_ms": 0.0}
+wrote hpa_openloop_load.json and hpa_openloop_load.md
+== kind, 4 replicas (HPA pinned to 4), 05:52:29
+{"concurrency": 1, "duration_s": 30.1, "requests": 67, "ok": 67, "errors": {}, "throughput_rps": 2.23, "p50_ms": 451.3, "p95_ms": 487.1, "p99_ms": 493.3, "max_ms": 500.1, "server_net_p50_ms": 441.5, "server_queue_p50_ms": 0.0}
+{"concurrency": 2, "duration_s": 30.0, "requests": 97, "ok": 97, "errors": {}, "throughput_rps": 3.23, "p50_ms": 560.7, "p95_ms": 1003.2, "p99_ms": 1039.9, "max_ms": 1051.4, "server_net_p50_ms": 541.1, "server_queue_p50_ms": 0.0}
+{"concurrency": 4, "duration_s": 30.9, "requests": 134, "ok": 134, "errors": {}, "throughput_rps": 4.34, "p50_ms": 717.7, "p95_ms": 1732.7, "p99_ms": 1888.4, "max_ms": 2154.5, "server_net_p50_ms": 615.9, "server_queue_p50_ms": 29.6}
+{"concurrency": 8, "duration_s": 32.1, "requests": 143, "ok": 143, "errors": {}, "throughput_rps": 4.46, "p50_ms": 1684.8, "p95_ms": 2960.9, "p99_ms": 3486.1, "max_ms": 3734.6, "server_net_p50_ms": 713.1, "server_queue_p50_ms": 917.6}
+{"concurrency": 16, "duration_s": 34.0, "requests": 159, "ok": 159, "errors": {}, "throughput_rps": 4.67, "p50_ms": 2470.4, "p95_ms": 7006.6, "p99_ms": 7831.5, "max_ms": 8282.4, "server_net_p50_ms": 708.9, "server_queue_p50_ms": 1762.4}
+wrote kind_4replica_sweep.json and kind_4replica_sweep.md
+== metrics sample, 05:56:04
+done 05:58:20

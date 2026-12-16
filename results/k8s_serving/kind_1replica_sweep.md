@@ -1,3 +1,5 @@
+Note (added in review): mean 1-minute host load average during this sweep was 28.3 on 12 CPUs (host_load.log); the 4-replica sweep ran at 11.5, so compare the two with care.
+
 Data: 40 KITTI raw 'test' frames spread over the split, camera-FOV cropped; median 18527 points (296 kB) per request.
 Keep-alive: False.
 

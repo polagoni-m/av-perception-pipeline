@@ -1,3 +1,5 @@
+Note (added in review): this sweep ran on a quieter host than the 1-replica sweep (mean 1-minute load average 11.5 vs 28.3 on 12 CPUs, host_load.log), so the 4-replica vs 1-replica ratio (2.4x at concurrency 16) is not a pure scaling result.
+
 Data: 40 KITTI raw 'test' frames spread over the split, camera-FOV cropped; median 18527 points (296 kB) per request.
 Keep-alive: False.
 

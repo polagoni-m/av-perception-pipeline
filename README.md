@@ -224,7 +224,7 @@ flowchart LR
 
 | Piece | Where | Notes |
 |---|---|---|
-| Service | `serving/app.py`, `serving/model.py`, `serving/settings.py` | FastAPI + ONNX Runtime CPU. It reuses `avp` unchanged: the C++ voxelizer, `OrtBackend` and `postprocess`. Endpoints: `/healthz` (liveness), `/readyz` (ready only after the model has loaded and two warm-up inferences have run), `/predict`, `/metrics` (Prometheus), `/info`. `/predict` takes `application/octet-stream` (float32 N×4: x, y, z, intensity in the LiDAR frame) or JSON `{"points": [[x, y, z, i], ...]}`, with an optional `?score_thr=`. It validates size, shape and NaN/Inf (422/413/415). Inferences are serialized per pod, and a bounded queue answers 503 + `Retry-After` when it is full. There is no cross-request batching: the exported graph handles one scan (the pillar coordinates have no batch index), and on CPU ONNX Runtime already spreads one scan over its threads. |
+| Service | `serving/app.py`, `serving/model.py`, `serving/settings.py` | FastAPI + ONNX Runtime CPU. It reuses `avp` unchanged: the C++ voxelizer, `OrtBackend` and `postprocess`. Endpoints: `/healthz` (liveness), `/readyz` (ready only after the model has loaded and two warm-up inferences have run), `/predict`, `/metrics` (Prometheus), `/info`. `/predict` takes `application/octet-stream` (float32 N×4: x, y, z, intensity in the LiDAR frame) or JSON `{"points": [[x, y, z, i], ...]}`, with an optional `?score_thr=`. It validates body size (read in chunks, 413 above 64 MiB), point count, shape and NaN/Inf (422/413/415). Inferences are serialized per pod, and a bounded queue answers 503 + `Retry-After` when it is full. There is no cross-request batching: the exported graph handles one scan (the pillar coordinates have no batch index), and on CPU ONNX Runtime already spreads one scan over its threads. |
 | Image | `serving/Dockerfile` | Three stages. *builder*: compiles the C++ kernels into a wheel and builds a venv. *runtime*: `python:3.12-slim` pinned by digest, pinned pip versions, non-root uid 10001, no compiler. *test*: runtime + pytest + the API tests. The ONNX file comes from a named build context (`--build-context model=DIR`), so it is never committed. |
 | Manifests | `k8s/` | Namespace, ConfigMap (settings as env), Deployment, NodePort Service and HPA (`autoscaling/v2`, scale-down window 60 s); `k8s/metrics-server/` (v0.9.1 with `--kubelet-insecure-tls`, local cluster only); `k8s/kind-config.yaml` (kind v0.33.0, Kubernetes v1.37.0, node image pinned by digest). The Deployment has a startupProbe, a readinessProbe and a livenessProbe; a `maxUnavailable: 0` rolling update; a preStop sleep; runAsNonRoot, a read-only root filesystem, all capabilities dropped, seccomp `RuntimeDefault` and no service-account token. |
 | Load test | `serving/loadtest/loadtest.py` | asyncio + httpx with three modes: `sweep` (a fixed number of closed-loop workers per level), `profile` (closed-loop step load) and `rate` (open-loop, fixed arrival rate). Requests are 40 KITTI test frames cropped to the camera field of view (median 18527 points, 296 kB). Each request opens a new TCP connection, because kube-proxy balances connections, not requests. |
@@ -265,22 +265,24 @@ Setup ([`env.txt`](results/k8s_serving/env.txt)):
 
 **Latency and throughput.** Each level ran for 30 s after a 5 s warm-up, with closed-loop workers, so concurrency is the number of requests in flight. Client-side latency includes upload, queueing and JSON. No errors occurred at any level.
 
-| Setup | Concurrency | Throughput (req/s) | p50 (ms) | p95 (ms) | p99 (ms) | Server queue p50 (ms) |
+The three setups ran at different times and at very different host load, shown in the first column (mean 1-minute load average on 12 CPUs during that sweep). Compare rows with that in mind.
+
+| Setup (mean host load) | Concurrency | Throughput (req/s) | p50 (ms) | p95 (ms) | p99 (ms) | Server queue p50 (ms) |
 |---|---|---|---|---|---|---|
-| kind, 1 replica | 1 | 1.63 | 618 | 680 | 750 | 0 |
+| kind, 1 replica (load 28.3) | 1 | 1.63 | 618 | 680 | 750 | 0 |
 | | 4 | 1.95 | 2054 | 2199 | 2257 | 1534 |
 | | 16 | 1.96 | 8097 | 8978 | 9002 | 7617 |
-| kind, 4 replicas | 1 | 2.23 | 451 | 487 | 493 | 0 |
+| kind, 4 replicas (load 11.5, a quieter host) | 1 | 2.23 | 451 | 487 | 493 | 0 |
 | | 4 | 4.34 | 718 | 1733 | 1888 | 30 |
 | | 16 | 4.67 | 2470 | 7007 | 7832 | 1762 |
-| Docker, 1 container (`--cpus 2`) | 1 | 1.29 | 784 | 903 | 955 | 0 |
+| Docker, 1 container (`--cpus 2`) (load 32.1) | 1 | 1.29 | 784 | 903 | 955 | 0 |
 | | 16 | 1.37 | 11625 | 12661 | 12701 | 10802 |
 
 The full tables (concurrency 1, 2, 4, 8, 16) are in [`kind_1replica_sweep.md`](results/k8s_serving/kind_1replica_sweep.md), [`kind_4replica_sweep.md`](results/k8s_serving/kind_4replica_sweep.md) and [`docker_1container_sweep.md`](results/k8s_serving/docker_1container_sweep.md).
 
 * **One pod tops out at about 2 req/s.** A request spends about 0.5 s in the network, on 2 threads. Extra concurrency only adds queueing: at concurrency 16, 7.6 s of the 8.1 s median is waiting for the inference slot.
-* **Four replicas give 2.4× the throughput at concurrency 16 (4.67 vs 1.96 req/s), not 4×.** Four pods with 2-CPU limits want 8 of the 12 host CPUs, which also run the load client, the kind control plane and the other jobs.
-* **Host load differed between phases.** The mean 1-minute load average was 32.1 during the Docker sweep, 28.3 during the 1-replica sweep and 11.5 during the 4-replica sweep. So part of the 2.4× gain, and the lower single-request latency at 4 replicas (451 vs 618 ms), comes from a quieter host, not from scaling.
+* **Four replicas gave 2.4× the throughput of one at concurrency 16 (4.67 vs 1.96 req/s), but the 4-replica sweep ran on a quieter host (mean load 11.5 vs 28.3), so this is not a pure scaling result.** Part of the gain, and the lower single-request latency at 4 replicas (451 vs 618 ms), comes from the lower host load; this run cannot separate the two. It is also far from 4×: four pods with 2-CPU limits want 8 of the 12 host CPUs, which also run the load client, the kind control plane and the other jobs.
+* **Host load by phase** (from [`host_load.log`](results/k8s_serving/host_load.log), averaged over each sweep's time window as logged in [`run_log.txt`](results/k8s_serving/run_log.txt)): 32.1 during the Docker sweep (05:16:52–05:21:35), 28.3 during the 1-replica sweep (05:22:33–05:26:17) and 11.5 during the 4-replica sweep (05:52:29–05:56:04).
 * **Docker vs kind:** the Docker baseline ran first, during the highest host load (it reached 53.6). Its difference from the kind 1-replica row reflects that load, not an overhead of kind.
 
 **Autoscaling, open loop** ([`hpa_openloop_load.md`](results/k8s_serving/hpa_openloop_load.md), [`hpa_openloop_timeline.log`](results/k8s_serving/hpa_openloop_timeline.log), which records `kubectl get hpa`, the pod count and `kubectl top pods` every 5 s). The offered rate was 0.3 req/s for 120 s, then 3 req/s for 300 s, then 0.3 req/s for 300 s.
@@ -288,7 +290,8 @@ The full tables (concurrency 1, 2, 4, 8, 16) are in [`kind_1replica_sweep.md`](r
 | Clock | Offered (req/s) | HPA CPU (of request) | Replicas | Completed / 15 s | 503s / 15 s | p50 (ms) | p95 (ms) |
 |---|---|---|---|---|---|---|---|
 | up to 05:41:32 | 0.3 | 26–33% | 1 | 4–5 | 0 | 430–577 | 474–676 |
-| 05:42:17 | 3 (step at 05:41:32) | 26% (lagging) | 1 | 30 | 15 | 8935 | 9928 |
+| 05:42:02 | 3 (step at 05:41:32) | 28% (lagging) | 1 | 39 | 6 | 6925 | 8551 |
+| 05:42:17 | 3 | 26% (lagging) | 1 | 30 | 15 | 8935 | 9928 |
 | 05:42:32 | 3 | 199% | 3 | 45 | 0 | 938 | 8337 |
 | 05:43:32 | 3 | 101% | 4 | 45 | 0 | 599 | 1120 |
 | 05:44:32–05:45:47 | 3 | 72–84% | 4 | 45 | 0 | 516–652 | 704–1162 |
@@ -312,12 +315,12 @@ The full tables (concurrency 1, 2, 4, 8, 16) are in [`kind_1replica_sweep.md`](r
 * **Second fix:** the first probe settings (liveness timeout 3 s × 3) restarted a pod during the 4-replica, 16-worker test. The host load average was about 59 at that moment, so the event loop could not answer `/healthz` in time, and 35 in-flight requests failed. Liveness is now 5 s × 6 and readiness 5 s × 3. With those settings the rerun had no restarts and no errors.
 
 **Tests and CI** ([`ci_local_log.txt`](results/k8s_serving/ci_local_log.txt)):
-* There are 19 API tests (`serving/tests/test_api.py`):
+* There are 23 API tests (`serving/tests/test_api.py`):
   * health and readiness, including not ready while loading and failed when the model is missing;
-  * both body formats, the score threshold and validation errors;
-  * points outside the detection range, the point limit, queue-full 503 and concurrent requests;
-  * the Prometheus output, and HTTP-vs-direct detector equality.
-* The workflow steps were run locally, using the random-init model, a fresh kind cluster and the smoke test through the NodePort. All 19 tests passed inside the container, and the smoke test passed.
+  * both body formats, the score threshold and validation errors (including ragged JSON rows and values beyond float32);
+  * points outside the detection range, the point and body-size limits, queue-full 503 (with the slot held busy) and concurrent requests;
+  * the Prometheus output with bounded labels, and HTTP-vs-direct detector equality.
+* The workflow steps were run locally, using the random-init model, a fresh kind cluster and the smoke test through the NodePort. The 19 tests that existed then all passed inside the container, and the smoke test passed. A review then added 4 tests with fixes (body-size cap, ragged JSON, label cardinality, queue shedding); all 23 pass inside the rebuilt image ([`review_tests_log.txt`](results/k8s_serving/review_tests_log.txt)).
 
 **Caveats:**
 * Single laptop and a local kind cluster: kind nodes are containers on the same machine, so "4 replicas" share the host's 12 CPUs with the client and with other jobs.
@@ -341,7 +344,7 @@ The full tables (concurrency 1, 2, 4, 8, 16) are in [`kind_1replica_sweep.md`](r
    * the launch test on a generated synthetic bag.
 3. **Serving image ([`.github/workflows/serving.yml`](.github/workflows/serving.yml)):**
    * export a randomly initialised PointPillars to ONNX;
-   * build the serving image, run the 19 API tests inside it and smoke-test the container;
+   * build the serving image, run the 23 API tests inside it and smoke-test the container;
    * create a kind cluster (helm/kind-action), apply `k8s/` and send a request through the Service.
    * The same steps were run locally: [`results/k8s_serving/ci_local_log.txt`](results/k8s_serving/ci_local_log.txt).
 
