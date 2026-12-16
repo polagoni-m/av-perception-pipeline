@@ -327,14 +327,15 @@ Every number below is from [`results/gs_sensor_sim/summary.md`](results/gs_senso
 
 * The GT is 96 required vehicle boxes, 64 of them static.
 * Over all 162 frames (training poses included, 397 boxes), the AP50 gap is 3.4 (all GT) and 1.9 (static only).
+* The pooled gap hides a difference between the two segments: the held-out AP50 gap is 8.2 on drive 0023 (34 boxes) and 2.0 on drive 0009 (62 boxes) (per-segment rows of `detection_gap.csv`). With this few boxes, the pooled number describes these two scenes and should not be read as a general property of 3DGS renders.
 * **The gap is mostly localisation:**
   * at IoU 0.5 the detector loses 3.7 AP on renders, at IoU 0.7 it loses 12.8;
-  * renders still produce detections at the right places, but their boxes are less tight. Blurred object edges are a plausible cause.
+  * renders still produce detections at the right places (all 96 required boxes are matched at IoU 0.5 on renders, as on real images), but their boxes are less tight (85 of 96 matched at IoU 0.7, against 93 on real images). Blurred object edges are a plausible cause.
 * **Agreement is lower than either AP:**
   * on renders the detector agrees with its own real-image detections only to AP50 82.4;
   * it also changes its mind on objects that the labels do not require (far, occluded or unlabelled cars).
 
-**Gap vs novel-view offset** (held-out poses; gap = AP50 on real 621×188 images − AP50 on the render; depth columns against the frame's own LiDAR scan):
+**Gap vs novel-view offset** (held-out poses; gap = AP50 on real 621×188 images − AP50 on the render; depth columns against the frame's own LiDAR scan). Real images exist only at the recorded pose, so every gap uses the recorded-pose real AP50 (91.3) as its reference, while the tracklet GT for a render is re-projected into the offset camera (for example 98 required boxes at 1 m left instead of 96). A gap at an offset therefore mixes render quality with a slightly different set of required boxes:
 
 | Offset | AP50 all GT (gap) | AP50 static GT (gap) | Depth AbsRel | Depth δ<1.25 |
 |---|---|---|---|---|
@@ -347,7 +348,8 @@ Every number below is from [`results/gs_sensor_sim/summary.md`](results/gs_senso
 
 * **Lateral shifts are what breaks the reconstruction:**
   * the AP50 gap grows from 3.7 at the recorded pose to 8.5–10.2 at 1 m and 13.9–21.0 at 2 m;
-  * the LiDAR depth agreement falls in step, from δ<1.25 0.942 to 0.869–0.900.
+  * the LiDAR depth agreement falls in step, from δ<1.25 0.942 to 0.869–0.900;
+  * these are point estimates on 96 boxes from two scenes; no trend or slope is fitted, and differences of a few AP points (for example 0.5 m vs the recorded pose, or between the yaw rows) are within noise.
 * **Pure yaw changes of up to 10° cost little:** a rotation about the camera centre needs no new parallax, and the views it reveals were mostly seen from nearby frames.
 * **2 m to the right is worse than 2 m to the left** in both AP and depth. Neither cause was tested: the scenes are not symmetric (parked-car rows and kerbs), and there are few boxes.
 * Every offset row also has empty-pixel, coverage and sharpness columns, plus a variant over all poses, in [`summary.md`](results/gs_sensor_sim/summary.md). Empty pixels are at most 1.2% at every offset, so the degradation is wrong content, not holes.
@@ -362,7 +364,7 @@ Because tracklets still list the moving objects, they bias the detector gap in t
 * **They inflate the gap:** a ghosted car that is labelled but not detected counts as a miss on the render.
 * **They can hide it:** a moving car that left a smear in the static model can still trigger a detection somewhere else, which counts as a false positive.
 
-The "static GT only" columns treat moving objects as ignore regions. With them, the held-out AP50 gap changes from 3.7 to 3.3, and the all-pose gap from 3.4 to 1.9. So in these mostly static segments, dynamic objects account for a measurable but small part of the gap at the recorded pose. At offsets the two columns do not differ systematically. A proper fix is a decomposed model with one set of Gaussians per tracked actor (as in Street Gaussians or OmniRe), not filtering.
+The "static GT only" columns treat moving objects as ignore regions. With them, the held-out AP50 gap changes from 3.7 to 3.3, and the all-pose gap from 3.4 to 1.9. So in these mostly static segments, dynamic objects account for at most a small part of the gap at the recorded pose; the 0.4-point held-out difference is within noise on 96 boxes. At offsets the two columns do not differ systematically. A proper fix is a decomposed model with one set of Gaussians per tracked actor (as in Street Gaussians or OmniRe), not filtering.
 
 **Ablation: no LiDAR depth loss** (`train.depth_lambda=0`, same everything else; [`summary.md`](results/gs_sensor_sim/summary.md)):
 
@@ -373,7 +375,7 @@ The "static GT only" columns treat moving objects as ignore regions. With them, 
 
 * Without the depth loss the model fits the training images *better* but generalises *worse*.
 * Its geometry is far off: about a third of the LiDAR points disagree by more than 25%.
-* That roughly triples the detector gap even at the recorded pose.
+* The held-out AP50 gap at the recorded pose rises from 3.7 to 10.3.
 * For a forward-moving camera with little parallax, metric depth from LiDAR is what keeps the scene usable away from the training views.
 
 | Held-out frame: real / render / error ×3 | Renders at offset poses (drive 0023) |
@@ -387,7 +389,7 @@ The "static GT only" columns treat moving objects as ignore regions. With them, 
 * [`recon_d0009_f100-260.png`](results/gs_sensor_sim/figures/recon_d0009_f100-260.png): the same real / render / error comparison for drive 0009;
 * [`detections_d0023_f000-160.png`](results/gs_sensor_sim/figures/detections_d0023_f000-160.png): detector boxes on a real image and on its render.
 
-The figures are derived from KITTI and fall under CC BY-NC-SA 3.0.
+The figures are derived from KITTI and fall under CC BY-NC-SA 3.0; every figure made from KITTI images carries that credit line.
 
 ### CI
 
