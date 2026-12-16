@@ -1,0 +1,14 @@
+NAME                           READY   UP-TO-DATE   AVAILABLE   AGE    CONTAINERS   IMAGES              SELECTOR
+deployment.apps/avp-detector   4/4     4            4           152m   detector     avp-serving:0.1.0   app.kubernetes.io/name=avp-detector
+
+NAME                              READY   STATUS    RESTARTS   AGE     IP            NODE         NOMINATED NODE   READINESS GATES
+pod/avp-detector-df56cfbc-2jrg2   1/1     Running   0          17m     10.244.1.18   avp-worker   <none>           <none>
+pod/avp-detector-df56cfbc-mnrmd   1/1     Running   0          3m35s   10.244.1.23   avp-worker   <none>           <none>
+pod/avp-detector-df56cfbc-q4f56   1/1     Running   0          3m35s   10.244.1.22   avp-worker   <none>           <none>
+pod/avp-detector-df56cfbc-w5s2v   1/1     Running   0          3m35s   10.244.1.24   avp-worker   <none>           <none>
+
+NAME                   TYPE       CLUSTER-IP     EXTERNAL-IP   PORT(S)        AGE    SELECTOR
+service/avp-detector   NodePort   10.96.12.151   <none>        80:30080/TCP   152m   app.kubernetes.io/name=avp-detector
+
+NAME                                               REFERENCE                 TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/avp-detector   Deployment/avp-detector   cpu: 169%/60%   4         4         4          152m

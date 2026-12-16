@@ -1,0 +1,200 @@
+# Local run of the steps in .github/workflows/serving.yml (plus the lint step of ci.yml for the new files)
+# 2026-12-16T14:36:14Z, WSL2 Ubuntu 24.04. Differences from the GitHub runner: Python packages come from the
+# existing local venvs instead of a fresh pip install, and the image tag is avp-serving:ci so the pretrained-model image is kept.
+
+$ ruff check . && ruff format --check .
+All checks passed!
+64 files already formatted
+exit 0
+
+$ python scripts/export_onnx.py --random-init --out $RUNNER_TEMP/model/pointpillars.onnx
+wrote /tmp/avp_ci_model/pointpillars.onnx (28.3 MB), ops: Add, BatchNormalization, Cast, Clip, Concat, Constant, ConstantOfShape, Conv, ConvTranspose, Div, Equal, Exp, Expand, Gather, Greater, Identity, Less, MatMul, Mul, Pow, Range, ReduceMax, ReduceSum, Relu, Reshape, ScatterElements, Shape, Sigmoid, Slice, Split, Sqrt, Squeeze, Sub, TopK, Transpose, Unsqueeze, Where
+ORT-CPU vs torch-CPU on the export sample: max|dboxes|=6.53e+01 max|dscores|=9.38e-05
+exit 0
+
+$ bash serving/ci/build_and_test.sh $RUNNER_TEMP/model avp-serving:ci
+== build runtime image avp-serving:ci
+#0 building with "default" instance using docker driver
+
+
+
+#3 docker-image://docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+
+#4 [context model] load .dockerignore
+
+
+
+#7 [builder  1/10] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+
+
+#9 [context model] load from client
+
+#10 [runtime 4/6] WORKDIR /app
+
+#11 [builder  7/10] COPY avp avp
+
+#12 [builder  6/10] COPY cpp cpp
+
+#13 [runtime 3/6] COPY --from=builder /opt/venv /opt/venv
+
+#14 [builder  5/10] COPY pyproject.toml CMakeLists.txt README.md LICENSE ./
+
+#15 [builder  4/10] WORKDIR /src
+
+#16 [builder  3/10] RUN pip install scikit-build-core==0.10.7 pybind11==2.13.6 cmake==3.31.6 ninja==1.11.1.4
+
+#17 [runtime 2/6] RUN groupadd --gid 10001 app && useradd --uid 10001 --gid 10001 --no-create-home --shell /usr/sbin/nologin app
+
+#18 [builder  9/10] COPY serving/requirements.txt /tmp/requirements.txt
+
+#19 [builder  2/10] RUN apt-get update     && apt-get install -y --no-install-recommends g++     && rm -rf /var/lib/apt/lists/*
+
+#20 [builder 10/10] RUN python -m venv /opt/venv     && /opt/venv/bin/pip install -r /tmp/requirements.txt     && /opt/venv/bin/pip install --no-deps /wheels/avp-*.whl     && /opt/venv/bin/pip uninstall -y sympy mpmath     && find /opt/venv -name "__pycache__" -prune -exec rm -rf {} +     && cd / && /opt/venv/bin/python -c "import avp.box_ops as b, onnxruntime; assert b.HAVE_CPP, 'C++ kernels missing'"
+
+#21 [builder  8/10] RUN pip wheel --no-build-isolation --no-deps -w /wheels .
+
+#22 [runtime 5/6] COPY serving/__init__.py serving/app.py serving/model.py serving/settings.py serving/
+
+#23 [runtime 6/6] COPY --from=model pointpillars.onnx /models/pointpillars.onnx
+
+== build test image avp-serving:ci-test
+#0 building with "default" instance using docker driver
+
+
+
+#3 docker-image://docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+
+
+#5 [context model] load .dockerignore
+
+
+#7 [builder  1/10] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+
+
+#9 [context model] load from client
+
+#10 [builder  2/10] RUN apt-get update     && apt-get install -y --no-install-recommends g++     && rm -rf /var/lib/apt/lists/*
+
+#11 [builder 10/10] RUN python -m venv /opt/venv     && /opt/venv/bin/pip install -r /tmp/requirements.txt     && /opt/venv/bin/pip install --no-deps /wheels/avp-*.whl     && /opt/venv/bin/pip uninstall -y sympy mpmath     && find /opt/venv -name "__pycache__" -prune -exec rm -rf {} +     && cd / && /opt/venv/bin/python -c "import avp.box_ops as b, onnxruntime; assert b.HAVE_CPP, 'C++ kernels missing'"
+
+#12 [builder  9/10] COPY serving/requirements.txt /tmp/requirements.txt
+
+#13 [runtime 3/6] COPY --from=builder /opt/venv /opt/venv
+
+#14 [builder  5/10] COPY pyproject.toml CMakeLists.txt README.md LICENSE ./
+
+#15 [runtime 2/6] RUN groupadd --gid 10001 app && useradd --uid 10001 --gid 10001 --no-create-home --shell /usr/sbin/nologin app
+
+#16 [runtime 4/6] WORKDIR /app
+
+#17 [builder  6/10] COPY cpp cpp
+
+#18 [runtime 5/6] COPY serving/__init__.py serving/app.py serving/model.py serving/settings.py serving/
+
+#19 [builder  3/10] RUN pip install scikit-build-core==0.10.7 pybind11==2.13.6 cmake==3.31.6 ninja==1.11.1.4
+
+#20 [builder  4/10] WORKDIR /src
+
+#21 [test 1/3] COPY serving/requirements-test.txt /tmp/requirements-test.txt
+
+#22 [runtime 6/6] COPY --from=model pointpillars.onnx /models/pointpillars.onnx
+
+#23 [test 2/3] RUN pip install --no-cache-dir --disable-pip-version-check -r /tmp/requirements-test.txt
+
+#24 [builder  7/10] COPY avp avp
+
+#25 [builder  8/10] RUN pip wheel --no-build-isolation --no-deps -w /wheels .
+
+#26 [test 3/3] COPY serving/tests serving/tests
+
+== image size
+runtime image [avp-serving:ci]: 396827108 bytes
+test image [avp-serving:ci-test]: 417177252 bytes
+user=10001:10001 cmd=["uvicorn","serving.app:app","--host","0.0.0.0","--port","8080","--no-access-log","--timeout-graceful-shutdown","20"]
+== API tests in the container
+...................                                                      [100%]
+=============================== warnings summary ===============================
+../opt/venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /opt/venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+19 passed, 1 warning in 11.57s
+== container smoke test
+readyz 200 {"status":"ready","model_version":"fba69b153918"} after 2.1 s
+predict ok: 9440 points, 9440 pillars, 50 boxes, timing {'queue_ms': 0.00772500061430037, 'pre_ms': 5.6536030024290085, 'net_ms': 391.77995499630924, 'post_ms': 0.6354770011967048, 'total_ms': 400.23796900641173}
+metrics ok: 165 avp_* samples
+== container user
+uid=10001(app) gid=10001(app) groups=10001(app)
+build_and_test: OK
+exit 0
+
+$ kind create cluster --name avp --config k8s/kind-config.yaml   (helm/kind-action@v1, kind v0.33.0)
+Creating cluster "avp" ...
+ • Ensuring node image (kindest/node:v1.37.0) 🖼️  ...
+ ✓ Ensuring node image (kindest/node:v1.37.0) 🖼️
+ • Preparing nodes 📦 📦   ...
+ ✓ Preparing nodes 📦 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+ • Joining worker nodes 🚜  ...
+ ✓ Joining worker nodes 🚜
+ • Waiting ≤ 2m0s for control-plane = Ready ⏳  ...
+ ✓ Waiting ≤ 2m0s for control-plane = Ready ⏳
+ • Ready after 12s 💚
+Set kubectl context to "kind-avp"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-avp
+
+Not sure what to do next? 😅  Check out https://kind.sigs.k8s.io/docs/user/quick-start/
+exit 0
+
+$ bash serving/ci/kind_smoke.sh avp avp-serving:ci
+Image: "avp-serving:ci" with ID "sha256:2f8f6645fc9bf09420d772b0a7b39aa24a47e268c5fc367aed1d559dd83e7c85" not yet present on node "avp-control-plane", loading...
+Image: "avp-serving:ci" with ID "sha256:2f8f6645fc9bf09420d772b0a7b39aa24a47e268c5fc367aed1d559dd83e7c85" not yet present on node "avp-worker", loading...
+namespace/avp created
+configmap/avp-detector-config created
+service/avp-detector created
+deployment.apps/avp-detector created
+horizontalpodautoscaler.autoscaling/avp-detector created
+Waiting for deployment "avp-detector" rollout to finish: 0 of 1 updated replicas are available...
+deployment "avp-detector" successfully rolled out
+NAME                           READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES           SELECTOR
+deployment.apps/avp-detector   1/1     1            1           11s   detector     avp-serving:ci   app.kubernetes.io/name=avp-detector
+
+NAME                                READY   STATUS    RESTARTS   AGE   IP           NODE         NOMINATED NODE   READINESS GATES
+pod/avp-detector-77666d89ff-qknqd   1/1     Running   0          11s   10.244.1.2   avp-worker   <none>           <none>
+
+NAME                   TYPE       CLUSTER-IP   EXTERNAL-IP   PORT(S)        AGE   SELECTOR
+service/avp-detector   NodePort   10.96.5.29   <none>        80:30080/TCP   11s   app.kubernetes.io/name=avp-detector
+
+NAME                                               REFERENCE                 TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/avp-detector   Deployment/avp-detector   cpu: <unknown>/60%   1         4         1          11s
+readyz via NodePort: 200 {"status":"ready","model_version":"fba69b153918"}
+predict via NodePort: 9440 points, 9440 pillars, 50 boxes
+LAST SEEN   TYPE      REASON                         OBJECT                                 MESSAGE
+12s         Normal    Scheduled                      pod/avp-detector-77666d89ff-qknqd      Successfully assigned avp/avp-detector-77666d89ff-qknqd to avp-worker
+12s         Normal    SuccessfulCreate               replicaset/avp-detector-77666d89ff     Created pod: avp-detector-77666d89ff-qknqd
+12s         Normal    ScalingReplicaSet              deployment/avp-detector                Scaled up replica set avp-detector-77666d89ff from 0 to 1
+12s         Warning   FailedGetResourceMetric        horizontalpodautoscaler/avp-detector   failed to get cpu utilization: unable to get metrics for resource cpu: unable to fetch metrics from resource metrics API: the server could not find the requested resource (get pods.metrics.k8s.io)
+12s         Warning   FailedComputeMetricsReplicas   horizontalpodautoscaler/avp-detector   invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: unable to fetch metrics from resource metrics API: the server could not find the requested resource (get pods.metrics.k8s.io)
+11s         Normal    Pulled                         pod/avp-detector-77666d89ff-qknqd      Container image "avp-serving:ci" already present on machine and can be accessed by the pod
+11s         Normal    Created                        pod/avp-detector-77666d89ff-qknqd      Container created
+11s         Normal    Started                        pod/avp-detector-77666d89ff-qknqd      Container started
+9s          Warning   Unhealthy                      pod/avp-detector-77666d89ff-qknqd      Startup probe failed: Get "http://10.244.1.2:8080/readyz": dial tcp 10.244.1.2:8080: connect: connection refused
+kind_smoke: OK
+exit 0
+
+$ kubectl -n avp logs deploy/avp-detector --tail=50
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)
+2026-12-16 14:37:37,692 INFO avp.serving: model fba69b153918 loaded with ['CPUExecutionProvider'] in 1.33 s (C++ kernels: True)

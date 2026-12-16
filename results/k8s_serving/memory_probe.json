@@ -1,0 +1,162 @@
+{
+ "rss_after_warmup_mb": 491.5,
+ "peak_rss_kitti_mb": 504.3,
+ "peak_rss_worst_case_mb": 1628.3,
+ "steps": [
+  {
+   "step": "after warm-up",
+   "pillars": null,
+   "rss_mb": 491.5
+  },
+  {
+   "step": "kitti #1",
+   "pillars": 4076,
+   "net_ms": 720.0,
+   "rss_mb": 500.0
+  },
+  {
+   "step": "kitti #2",
+   "pillars": 4246,
+   "net_ms": 681.2,
+   "rss_mb": 500.0
+  },
+  {
+   "step": "kitti #3",
+   "pillars": 4459,
+   "net_ms": 773.4,
+   "rss_mb": 500.0
+  },
+  {
+   "step": "kitti #4",
+   "pillars": 4823,
+   "net_ms": 720.1,
+   "rss_mb": 500.0
+  },
+  {
+   "step": "kitti #5",
+   "pillars": 5786,
+   "net_ms": 660.1,
+   "rss_mb": 500.4
+  },
+  {
+   "step": "kitti #6",
+   "pillars": 5747,
+   "net_ms": 710.9,
+   "rss_mb": 500.4
+  },
+  {
+   "step": "kitti #7",
+   "pillars": 4599,
+   "net_ms": 630.5,
+   "rss_mb": 500.4
+  },
+  {
+   "step": "kitti #8",
+   "pillars": 4120,
+   "net_ms": 829.6,
+   "rss_mb": 500.4
+  },
+  {
+   "step": "kitti #9",
+   "pillars": 5384,
+   "net_ms": 650.6,
+   "rss_mb": 500.4
+  },
+  {
+   "step": "kitti #10",
+   "pillars": 5860,
+   "net_ms": 690.7,
+   "rss_mb": 500.8
+  },
+  {
+   "step": "kitti #11",
+   "pillars": 7575,
+   "net_ms": 660.8,
+   "rss_mb": 500.8
+  },
+  {
+   "step": "kitti #12",
+   "pillars": 8100,
+   "net_ms": 793.0,
+   "rss_mb": 500.8
+  },
+  {
+   "step": "kitti #13",
+   "pillars": 3632,
+   "net_ms": 682.8,
+   "rss_mb": 500.8
+  },
+  {
+   "step": "kitti #14",
+   "pillars": 3105,
+   "net_ms": 536.8,
+   "rss_mb": 504.3
+  },
+  {
+   "step": "kitti #15",
+   "pillars": 3842,
+   "net_ms": 592.5,
+   "rss_mb": 504.3
+  },
+  {
+   "step": "kitti #16",
+   "pillars": 4878,
+   "net_ms": 680.2,
+   "rss_mb": 504.3
+  },
+  {
+   "step": "kitti #17",
+   "pillars": 3110,
+   "net_ms": 599.4,
+   "rss_mb": 504.3
+  },
+  {
+   "step": "kitti #18",
+   "pillars": 2745,
+   "net_ms": 550.1,
+   "rss_mb": 504.3
+  },
+  {
+   "step": "kitti #19",
+   "pillars": 3594,
+   "net_ms": 550.6,
+   "rss_mb": 504.3
+  },
+  {
+   "step": "kitti #20",
+   "pillars": 5574,
+   "net_ms": 574.0,
+   "rss_mb": 504.3
+  },
+  {
+   "step": "worst-case #1",
+   "pillars": 40000,
+   "net_ms": 1261.6,
+   "rss_mb": 1250.5
+  },
+  {
+   "step": "worst-case #2",
+   "pillars": 40000,
+   "net_ms": 1320.6,
+   "rss_mb": 1628.0
+  },
+  {
+   "step": "worst-case #3",
+   "pillars": 40000,
+   "net_ms": 795.8,
+   "rss_mb": 1628.3
+  },
+  {
+   "step": "worst-case #4",
+   "pillars": 40000,
+   "net_ms": 814.8,
+   "rss_mb": 1628.3
+  },
+  {
+   "step": "worst-case #5",
+   "pillars": 40000,
+   "net_ms": 737.1,
+   "rss_mb": 1628.3
+  }
+ ]
+}

@@ -1,0 +1,112 @@
+# time | kubectl get hpa (targets, replicas) | ready/total pods | kubectl top pods (pod suffix: cpu/memory)
+05:27:41 | cpu: 0%/60% min=1 max=4 replicas=1 | ready=1 total=1 | ghbdb:3m/499Mi 
+05:27:46 | cpu: 0%/60% min=1 max=4 replicas=1 | ready=1 total=1 | ghbdb:3m/499Mi 
+05:27:54 | cpu: 0%/60% min=1 max=4 replicas=1 | ready=1 total=1 | ghbdb:3m/499Mi 
+05:27:59 | cpu: 0%/60% min=1 max=4 replicas=1 | ready=1 total=1 | ghbdb:1139m/515Mi 
+05:28:04 | cpu: 0%/60% min=1 max=4 replicas=1 | ready=1 total=1 | ghbdb:1139m/515Mi 
+05:28:09 | cpu: 0%/60% min=1 max=4 replicas=1 | ready=1 total=1 | ghbdb:1139m/515Mi 
+05:28:15 | cpu: 113%/60% min=1 max=4 replicas=1 | ready=2 total=2 | ghbdb:1994m/515Mi 
+05:28:20 | cpu: 113%/60% min=1 max=4 replicas=1 | ready=2 total=2 | ghbdb:1994m/515Mi 
+05:28:27 | cpu: 199%/60% min=1 max=4 replicas=2 | ready=2 total=4 | ghbdb:1994m/515Mi 
+05:28:32 | cpu: 199%/60% min=1 max=4 replicas=2 | ready=4 total=4 | 6x289:790m/483Mi ghbdb:1257m/527Mi 
+05:28:38 | cpu: 199%/60% min=1 max=4 replicas=2 | ready=4 total=4 | 6x289:790m/483Mi ghbdb:1257m/527Mi 
+05:28:43 | cpu: 125%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 6x289:790m/483Mi ghbdb:1257m/527Mi 
+05:28:48 | cpu: 125%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:499m/476Mi 6x289:790m/483Mi ghbdb:611m/527Mi rw5xr:340m/475Mi 
+05:28:54 | cpu: 125%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:499m/476Mi 6x289:790m/483Mi ghbdb:611m/527Mi rw5xr:340m/475Mi 
+05:29:01 | cpu: 61%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:499m/476Mi 6x289:790m/483Mi ghbdb:611m/527Mi rw5xr:340m/475Mi 
+05:29:07 | cpu: 61%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:1666m/479Mi 6x289:801m/482Mi ghbdb:1216m/528Mi rw5xr:1493m/480Mi 
+05:29:12 | cpu: 61%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:1666m/479Mi 6x289:801m/482Mi ghbdb:1216m/528Mi rw5xr:1493m/480Mi 
+05:29:18 | cpu: 129%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:1666m/479Mi 6x289:1665m/487Mi ghbdb:1513m/528Mi rw5xr:1710m/486Mi 
+05:29:23 | cpu: 129%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:1666m/479Mi 6x289:1665m/487Mi ghbdb:1513m/528Mi rw5xr:1710m/486Mi 
+05:29:29 | cpu: 129%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:1666m/479Mi 6x289:1665m/487Mi ghbdb:1513m/528Mi rw5xr:1710m/486Mi 
+05:29:36 | cpu: 163%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:1463m/483Mi 6x289:1517m/487Mi ghbdb:1507m/528Mi rw5xr:1710m/486Mi 
+05:29:42 | cpu: 163%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:1463m/483Mi 6x289:1517m/487Mi ghbdb:1507m/528Mi rw5xr:1710m/486Mi 
+05:29:47 | cpu: 154%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:1463m/483Mi 6x289:1517m/487Mi ghbdb:1507m/528Mi rw5xr:1710m/486Mi 
+05:29:53 | cpu: 154%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:1463m/483Mi 6x289:1053m/487Mi ghbdb:1132m/528Mi rw5xr:1698m/488Mi 
+05:29:58 | cpu: 154%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:1463m/483Mi 6x289:1053m/487Mi ghbdb:1132m/528Mi rw5xr:1698m/488Mi 
+05:30:04 | cpu: 133%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:1463m/483Mi 6x289:1053m/487Mi ghbdb:1132m/528Mi rw5xr:1698m/488Mi 
+05:30:12 | cpu: 133%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:1250m/482Mi 6x289:1083m/487Mi ghbdb:1141m/528Mi rw5xr:1843m/488Mi 
+05:30:18 | cpu: 133%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:1250m/482Mi 6x289:1083m/487Mi ghbdb:1141m/528Mi rw5xr:1843m/488Mi 
+05:30:23 | cpu: 132%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:889m/491Mi 6x289:403m/486Mi ghbdb:764m/497Mi rw5xr:1688m/488Mi 
+05:30:29 | cpu: 132%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:889m/491Mi 6x289:403m/486Mi ghbdb:764m/497Mi rw5xr:1688m/488Mi 
+05:30:36 | cpu: 93%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:889m/491Mi 6x289:403m/486Mi ghbdb:764m/497Mi rw5xr:1688m/488Mi 
+05:30:50 | cpu: 93%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:1167m/490Mi 6x289:904m/486Mi ghbdb:465m/498Mi rw5xr:1262m/499Mi 
+05:30:56 | cpu: 94%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:569m/484Mi 6x289:456m/489Mi ghbdb:1044m/485Mi rw5xr:877m/496Mi 
+05:31:02 | cpu: 94%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:569m/484Mi 6x289:456m/489Mi ghbdb:1044m/485Mi rw5xr:877m/496Mi 
+05:31:07 | cpu: 73%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:569m/484Mi 6x289:456m/489Mi ghbdb:1044m/485Mi rw5xr:877m/496Mi 
+05:31:13 | cpu: 73%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:770m/484Mi 6x289:1410m/489Mi ghbdb:1413m/484Mi rw5xr:777m/494Mi 
+05:31:18 | cpu: 73%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:770m/484Mi 6x289:1410m/489Mi ghbdb:1413m/484Mi rw5xr:777m/494Mi 
+05:31:25 | cpu: 109%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:770m/484Mi 6x289:1410m/489Mi ghbdb:1413m/484Mi rw5xr:777m/494Mi 
+05:31:31 | cpu: 109%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:874m/484Mi 6x289:1109m/489Mi ghbdb:1917m/486Mi rw5xr:1722m/494Mi 
+05:31:36 | cpu: 109%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:874m/484Mi 6x289:1109m/489Mi ghbdb:1917m/486Mi rw5xr:1722m/494Mi 
+05:31:41 | cpu: 140%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:1792m/484Mi 6x289:1343m/489Mi ghbdb:1443m/484Mi rw5xr:1722m/494Mi 
+05:31:47 | cpu: 140%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:1792m/484Mi 6x289:1343m/489Mi ghbdb:1443m/484Mi rw5xr:1722m/494Mi 
+05:31:52 | cpu: 140%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:1792m/484Mi 6x289:1343m/489Mi ghbdb:1443m/484Mi rw5xr:1722m/494Mi 
+05:32:00 | cpu: 157%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:1880m/484Mi 6x289:951m/489Mi ghbdb:1939m/485Mi rw5xr:1540m/494Mi 
+05:32:05 | cpu: 157%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:1880m/484Mi 6x289:951m/489Mi ghbdb:1939m/485Mi rw5xr:1540m/494Mi 
+05:32:10 | cpu: 157%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:1880m/484Mi 6x289:951m/489Mi ghbdb:1939m/485Mi rw5xr:1540m/494Mi 
+05:32:16 | cpu: 157%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:1880m/484Mi 6x289:1437m/489Mi ghbdb:1128m/485Mi rw5xr:1561m/493Mi 
+05:32:21 | cpu: 157%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:1880m/484Mi 6x289:1437m/489Mi ghbdb:1128m/485Mi rw5xr:1561m/493Mi 
+05:32:27 | cpu: 150%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:1880m/484Mi 6x289:1437m/489Mi ghbdb:1128m/485Mi rw5xr:1561m/493Mi 
+05:32:34 | cpu: 150%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:1431m/484Mi 6x289:1290m/489Mi ghbdb:1128m/485Mi rw5xr:1561m/493Mi 
+05:32:40 | cpu: 150%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:1431m/484Mi 6x289:1290m/489Mi ghbdb:1128m/485Mi rw5xr:1561m/493Mi 
+05:32:45 | cpu: 135%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:1498m/484Mi 6x289:1564m/489Mi ghbdb:897m/484Mi rw5xr:1383m/494Mi 
+05:32:50 | cpu: 135%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:1498m/484Mi 6x289:1564m/489Mi ghbdb:897m/484Mi rw5xr:1383m/494Mi 
+05:32:56 | cpu: 135%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:1498m/484Mi 6x289:1564m/489Mi ghbdb:897m/484Mi rw5xr:1383m/494Mi 
+05:33:01 | cpu: 133%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:1632m/484Mi 6x289:1990m/489Mi ghbdb:1588m/485Mi rw5xr:1355m/494Mi 
+05:33:08 | cpu: 133%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:1632m/484Mi 6x289:1990m/489Mi ghbdb:1588m/485Mi rw5xr:1355m/494Mi 
+05:33:14 | cpu: 133%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:1632m/484Mi 6x289:1990m/489Mi ghbdb:1588m/485Mi rw5xr:1355m/494Mi 
+05:33:19 | cpu: 164%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:1450m/484Mi 6x289:1990m/489Mi ghbdb:1284m/485Mi rw5xr:1240m/493Mi 
+05:33:25 | cpu: 164%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:1450m/484Mi 6x289:1990m/489Mi ghbdb:1284m/485Mi rw5xr:1240m/493Mi 
+05:33:31 | cpu: 149%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:1450m/484Mi 6x289:1990m/489Mi ghbdb:1284m/485Mi rw5xr:1240m/493Mi 
+05:33:37 | cpu: 149%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:1765m/485Mi 6x289:1403m/489Mi ghbdb:1201m/484Mi rw5xr:1284m/493Mi 
+05:33:45 | cpu: 149%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:1765m/485Mi 6x289:1403m/489Mi ghbdb:1201m/484Mi rw5xr:1284m/493Mi 
+05:33:50 | cpu: 141%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:1114m/484Mi 6x289:945m/489Mi ghbdb:918m/485Mi rw5xr:876m/493Mi 
+05:33:56 | cpu: 141%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:1114m/484Mi 6x289:945m/489Mi ghbdb:918m/485Mi rw5xr:876m/493Mi 
+05:34:01 | cpu: 141%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:1114m/484Mi 6x289:945m/489Mi ghbdb:918m/485Mi rw5xr:876m/493Mi 
+05:34:06 | cpu: 96%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:1687m/485Mi 6x289:882m/490Mi ghbdb:1299m/485Mi rw5xr:1229m/493Mi 
+05:34:12 | cpu: 96%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:1687m/485Mi 6x289:882m/490Mi ghbdb:1299m/485Mi rw5xr:1229m/493Mi 
+05:34:19 | cpu: 96%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:1687m/485Mi 6x289:882m/490Mi ghbdb:1299m/485Mi rw5xr:1229m/493Mi 
+05:34:24 | cpu: 127%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:1518m/484Mi 6x289:1137m/489Mi ghbdb:463m/485Mi rw5xr:1310m/493Mi 
+05:34:30 | cpu: 127%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:1518m/484Mi 6x289:1137m/489Mi ghbdb:463m/485Mi rw5xr:1310m/493Mi 
+05:34:35 | cpu: 110%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:1518m/484Mi 6x289:1137m/489Mi ghbdb:463m/485Mi rw5xr:1310m/493Mi 
+05:34:41 | cpu: 110%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:565m/485Mi 6x289:398m/489Mi ghbdb:463m/485Mi rw5xr:596m/493Mi 
+05:34:46 | cpu: 110%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:565m/485Mi 6x289:398m/489Mi ghbdb:463m/485Mi rw5xr:596m/493Mi 
+05:34:53 | cpu: 50%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:499m/484Mi 6x289:199m/489Mi ghbdb:382m/485Mi rw5xr:596m/493Mi 
+05:34:58 | cpu: 50%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:499m/484Mi 6x289:199m/489Mi ghbdb:382m/485Mi rw5xr:596m/493Mi 
+05:35:04 | cpu: 50%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:499m/484Mi 6x289:199m/489Mi ghbdb:382m/485Mi rw5xr:596m/493Mi 
+05:35:09 | cpu: 41%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:395m/484Mi 6x289:701m/489Mi ghbdb:382m/485Mi rw5xr:426m/493Mi 
+05:35:14 | cpu: 41%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:395m/484Mi 6x289:701m/489Mi ghbdb:382m/485Mi rw5xr:426m/493Mi 
+05:35:20 | cpu: 41%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:395m/484Mi 6x289:701m/489Mi ghbdb:382m/485Mi rw5xr:426m/493Mi 
+05:35:27 | cpu: 47%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:327m/484Mi 6x289:701m/489Mi ghbdb:546m/484Mi rw5xr:595m/493Mi 
+05:35:32 | cpu: 47%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:327m/484Mi 6x289:701m/489Mi ghbdb:546m/484Mi rw5xr:595m/493Mi 
+05:35:38 | cpu: 47%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:327m/484Mi 6x289:701m/489Mi ghbdb:546m/484Mi rw5xr:595m/493Mi 
+05:35:43 | cpu: 54%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:440m/484Mi 6x289:410m/488Mi ghbdb:723m/484Mi rw5xr:203m/493Mi 
+05:35:48 | cpu: 54%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:440m/484Mi 6x289:410m/488Mi ghbdb:723m/484Mi rw5xr:203m/493Mi 
+05:35:54 | cpu: 44%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:440m/484Mi 6x289:410m/488Mi ghbdb:723m/484Mi rw5xr:203m/493Mi 
+05:36:01 | cpu: 44%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:557m/484Mi 6x289:410m/488Mi ghbdb:414m/484Mi rw5xr:530m/493Mi 
+05:36:07 | cpu: 44%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:557m/484Mi 6x289:410m/488Mi ghbdb:414m/484Mi rw5xr:530m/493Mi 
+05:36:12 | cpu: 47%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:402m/484Mi 6x289:454m/489Mi ghbdb:414m/484Mi rw5xr:306m/493Mi 
+05:36:18 | cpu: 47%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:402m/484Mi 6x289:454m/489Mi ghbdb:414m/484Mi rw5xr:306m/493Mi 
+05:36:23 | cpu: 47%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:402m/484Mi 6x289:454m/489Mi ghbdb:414m/484Mi rw5xr:306m/493Mi 
+05:36:28 | cpu: 39%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:443m/485Mi 6x289:502m/489Mi ghbdb:522m/484Mi rw5xr:467m/493Mi 
+05:36:36 | cpu: 39%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:443m/485Mi 6x289:502m/489Mi ghbdb:522m/484Mi rw5xr:467m/493Mi 
+05:36:41 | cpu: 39%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:443m/485Mi 6x289:502m/489Mi ghbdb:522m/484Mi rw5xr:467m/493Mi 
+05:36:46 | cpu: 48%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:232m/485Mi 6x289:373m/489Mi ghbdb:606m/484Mi rw5xr:467m/493Mi 
+05:36:52 | cpu: 48%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:232m/485Mi 6x289:373m/489Mi ghbdb:606m/484Mi rw5xr:467m/493Mi 
+05:36:58 | cpu: 48%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:232m/485Mi 6x289:373m/489Mi ghbdb:606m/484Mi rw5xr:467m/493Mi 
+05:37:03 | cpu: 41%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:589m/484Mi 6x289:500m/488Mi ghbdb:636m/485Mi rw5xr:345m/493Mi 
+05:37:11 | cpu: 41%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:589m/484Mi 6x289:500m/488Mi ghbdb:636m/485Mi rw5xr:345m/493Mi 
+05:37:16 | cpu: 51%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:589m/484Mi 6x289:500m/488Mi ghbdb:636m/485Mi rw5xr:345m/493Mi 
+05:37:21 | cpu: 51%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:525m/484Mi 6x289:209m/488Mi ghbdb:392m/484Mi rw5xr:494m/493Mi 
+05:37:26 | cpu: 51%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:525m/484Mi 6x289:209m/488Mi ghbdb:392m/484Mi rw5xr:494m/493Mi 
+05:37:32 | cpu: 40%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:469m/484Mi 6x289:797m/489Mi ghbdb:430m/484Mi rw5xr:451m/493Mi 
+05:37:37 | cpu: 40%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:469m/484Mi 6x289:797m/489Mi ghbdb:430m/484Mi rw5xr:451m/493Mi 
+05:37:45 | cpu: 40%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:469m/484Mi 6x289:797m/489Mi ghbdb:430m/484Mi rw5xr:451m/493Mi 
+05:37:50 | cpu: 53%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:492m/484Mi 6x289:797m/489Mi ghbdb:426m/485Mi rw5xr:451m/493Mi 
+05:37:56 | cpu: 53%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:492m/484Mi 6x289:797m/489Mi ghbdb:426m/485Mi rw5xr:451m/493Mi 
+05:38:01 | cpu: 53%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:492m/484Mi 6x289:797m/489Mi ghbdb:426m/485Mi rw5xr:451m/493Mi 
+05:38:06 | cpu: 54%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:451m/484Mi 6x289:399m/488Mi ghbdb:431m/484Mi rw5xr:519m/493Mi 
+05:38:12 | cpu: 54%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:451m/484Mi 6x289:399m/488Mi ghbdb:431m/484Mi rw5xr:519m/493Mi 
+05:38:19 | cpu: 54%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:451m/484Mi 6x289:399m/488Mi ghbdb:431m/484Mi rw5xr:519m/493Mi 
+05:38:24 | cpu: 45%/60% min=1 max=4 replicas=4 | ready=4 total=4 | 4lk56:481m/484Mi 6x289:484m/488Mi ghbdb:446m/484Mi rw5xr:580m/493Mi 

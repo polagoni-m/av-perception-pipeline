@@ -1,0 +1,59 @@
+# 4-replica sweep with the first probe settings (readiness timeout 2 s x2, liveness timeout 3 s x3)
+# cluster state and events right after the 16-worker level; host 1-min load average peaked at 59 on 12 CPUs
+NAME                           READY   UP-TO-DATE   AVAILABLE   AGE    CONTAINERS   IMAGES              SELECTOR
+deployment.apps/avp-detector   3/4     4            3           109m   detector     avp-serving:0.1.0   app.kubernetes.io/name=avp-detector
+
+NAME                                READY   STATUS    RESTARTS      AGE   IP            NODE         NOMINATED NODE   READINESS GATES
+pod/avp-detector-7b55dddfd5-fffs2   1/1     Running   0             13m   10.244.1.10   avp-worker   <none>           <none>
+pod/avp-detector-7b55dddfd5-qwww4   0/1     Running   1 (14s ago)   13m   10.244.1.11   avp-worker   <none>           <none>
+pod/avp-detector-7b55dddfd5-tlf4d   1/1     Running   0             15m   10.244.1.8    avp-worker   <none>           <none>
+pod/avp-detector-7b55dddfd5-zrlsp   1/1     Running   0             14m   10.244.1.9    avp-worker   <none>           <none>
+
+NAME                   TYPE       CLUSTER-IP     EXTERNAL-IP   PORT(S)        AGE    SELECTOR
+service/avp-detector   NodePort   10.96.12.151   <none>        80:30080/TCP   109m   app.kubernetes.io/name=avp-detector
+
+NAME                                               REFERENCE                 TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/avp-detector   Deployment/avp-detector   cpu: <unknown>/60%   4         4         4          109m
+
+05:05:11 | 24.25 25.01 16.98
+05:11:08 | 11.81 14.85 14.82
+05:11:21 | 12.84 14.97 14.86
+05:11:32 | 19.86 16.39 15.32
+05:11:42 | 22.68 17.13 15.58
+05:11:55 | 24.99 17.81 15.81
+05:12:05 | 27.30 18.65 16.12
+05:12:15 | 29.09 19.32 16.37
+05:12:29 | 36.46 21.21 17.01
+05:12:39 | 42.60 23.03 17.65
+05:12:53 | 53.51 26.38 18.83
+05:13:06 | 53.85 27.34 19.23
+05:13:16 | 57.88 29.06 19.87
+05:13:29 | 59.42 30.33 20.38
+05:13:42 | 58.42 31.05 20.72
+05:13:52 | 51.12 30.39 20.62
+05:14:02 | 44.66 29.69 20.49
+05:14:15 | 38.42 28.84 20.32
+05:14:25 | 32.89 27.97 20.13
+05:14:35 | 28.46 27.18 19.95
+05:14:47 | 24.83 26.45 19.79
+05:14:57 | 21.32 25.65 19.60
+16m         Normal    Created                        pod/avp-detector-7b55dddfd5-fffs2      Container created
+16m         Normal    Started                        pod/avp-detector-7b55dddfd5-fffs2      Container started
+16m         Warning   Unhealthy                      pod/avp-detector-7b55dddfd5-fffs2      Startup probe failed: Get "http://10.244.1.10:8080/readyz": dial tcp 10.244.1.10:8080: connect: connection refused
+16m         Warning   Unhealthy                      pod/avp-detector-7b55dddfd5-fffs2      Startup probe failed: HTTP probe failed with statuscode: 503
+3m35s       Warning   Unhealthy                      pod/avp-detector-7b55dddfd5-zrlsp      Liveness probe failed: Get "http://10.244.1.9:8080/healthz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+3m26s       Warning   Unhealthy                      pod/avp-detector-7b55dddfd5-qwww4      Liveness probe failed: Get "http://10.244.1.11:8080/healthz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+3m26s       Normal    Killing                        pod/avp-detector-7b55dddfd5-qwww4      Container detector failed liveness probe, will be restarted
+3m26s       Warning   Unhealthy                      pod/avp-detector-7b55dddfd5-fffs2      Liveness probe failed: Get "http://10.244.1.10:8080/healthz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+3m8s        Warning   Unhealthy                      pod/avp-detector-7b55dddfd5-tlf4d      Readiness probe failed: Get "http://10.244.1.8:8080/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+3m          Warning   Unhealthy                      pod/avp-detector-7b55dddfd5-qwww4      Readiness probe failed: Get "http://10.244.1.11:8080/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+3m          Warning   Unhealthy                      pod/avp-detector-7b55dddfd5-zrlsp      Readiness probe failed: Get "http://10.244.1.9:8080/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2m47s       Normal    Started                        pod/avp-detector-7b55dddfd5-qwww4      Container started
+2m47s       Normal    Created                        pod/avp-detector-7b55dddfd5-qwww4      Container created
+2m40s       Warning   Unhealthy                      pod/avp-detector-7b55dddfd5-qwww4      Readiness probe failed: Get "http://10.244.1.11:8080/readyz": dial tcp 10.244.1.11:8080: connect: connection refused
+2m37s       Warning   Unhealthy                      pod/avp-detector-7b55dddfd5-qwww4      Startup probe failed: Get "http://10.244.1.11:8080/readyz": dial tcp 10.244.1.11:8080: connect: connection refused
+2m35s       Warning   Unhealthy                      pod/avp-detector-7b55dddfd5-qwww4      Startup probe failed: HTTP probe failed with statuscode: 503
+81s         Normal    Killing                        pod/avp-detector-7b55dddfd5-qwww4      Stopping container detector
+48s         Normal    Killing                        pod/avp-detector-7b55dddfd5-tlf4d      Stopping container detector
+16s         Normal    Killing                        pod/avp-detector-7b55dddfd5-zrlsp      Stopping container detector
+10s         Warning   Unhealthy                      pod/avp-detector-7b55dddfd5-zrlsp      Readiness probe failed: Get "http://10.244.1.9:8080/readyz": dial tcp 10.244.1.9:8080: connect: connection refused

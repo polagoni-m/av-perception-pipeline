@@ -1,0 +1,82 @@
+{
+ "mode": "sweep",
+ "url": "http://127.0.0.1:18080",
+ "keepalive": false,
+ "data": {
+  "source": "40 KITTI raw 'test' frames spread over the split, camera-FOV cropped",
+  "points_median": 18527,
+  "bytes_median": 296432
+ },
+ "levels": [
+  {
+   "concurrency": 1,
+   "duration_s": 30.1,
+   "requests": 39,
+   "ok": 39,
+   "errors": {},
+   "throughput_rps": 1.29,
+   "p50_ms": 784.4,
+   "p95_ms": 902.7,
+   "p99_ms": 954.9,
+   "max_ms": 974.6,
+   "server_net_p50_ms": 768.7,
+   "server_queue_p50_ms": 0.0
+  },
+  {
+   "concurrency": 2,
+   "duration_s": 30.9,
+   "requests": 49,
+   "ok": 49,
+   "errors": {},
+   "throughput_rps": 1.58,
+   "p50_ms": 1239.4,
+   "p95_ms": 1456.8,
+   "p99_ms": 1543.5,
+   "max_ms": 1554.8,
+   "server_net_p50_ms": 616.0,
+   "server_queue_p50_ms": 599.5
+  },
+  {
+   "concurrency": 4,
+   "duration_s": 32.4,
+   "requests": 48,
+   "ok": 48,
+   "errors": {},
+   "throughput_rps": 1.48,
+   "p50_ms": 2662.9,
+   "p95_ms": 2925.6,
+   "p99_ms": 2950.5,
+   "max_ms": 2951.7,
+   "server_net_p50_ms": 660.6,
+   "server_queue_p50_ms": 1974.2
+  },
+  {
+   "concurrency": 8,
+   "duration_s": 35.2,
+   "requests": 52,
+   "ok": 52,
+   "errors": {},
+   "throughput_rps": 1.48,
+   "p50_ms": 5351.1,
+   "p95_ms": 5661.3,
+   "p99_ms": 5727.2,
+   "max_ms": 5742.9,
+   "server_net_p50_ms": 666.4,
+   "server_queue_p50_ms": 4656.5
+  },
+  {
+   "concurrency": 16,
+   "duration_s": 41.6,
+   "requests": 57,
+   "ok": 57,
+   "errors": {},
+   "throughput_rps": 1.37,
+   "p50_ms": 11624.8,
+   "p95_ms": 12660.5,
+   "p99_ms": 12701.7,
+   "max_ms": 12721.3,
+   "server_net_p50_ms": 693.2,
+   "server_queue_p50_ms": 10801.6
+  }
+ ]
+}

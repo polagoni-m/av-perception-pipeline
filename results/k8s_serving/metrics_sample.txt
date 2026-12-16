@@ -1,0 +1,224 @@
+process_resident_memory_bytes 5.43571968e+08
+# HELP avp_http_requests_total HTTP requests
+# TYPE avp_http_requests_total counter
+avp_http_requests_total{method="GET",path="/readyz",status="503"} 1.0
+avp_http_requests_total{method="GET",path="/readyz",status="200"} 41.0
+avp_http_requests_total{method="GET",path="/healthz",status="200"} 20.0
+avp_http_requests_total{method="POST",path="/predict",status="200"} 209.0
+# HELP avp_http_requests_created HTTP requests
+# TYPE avp_http_requests_created gauge
+avp_http_requests_created{method="GET",path="/readyz",status="503"} 1.7974183543478966e+09
+avp_http_requests_created{method="GET",path="/readyz",status="200"} 1.797418357906923e+09
+avp_http_requests_created{method="GET",path="/healthz",status="200"} 1.7974183619063787e+09
+avp_http_requests_created{method="POST",path="/predict",status="200"} 1.7974183649222407e+09
+# HELP avp_http_request_duration_seconds HTTP request latency
+# TYPE avp_http_request_duration_seconds histogram
+avp_http_request_duration_seconds_bucket{le="0.005",path="/readyz"} 41.0
+avp_http_request_duration_seconds_bucket{le="0.01",path="/readyz"} 41.0
+avp_http_request_duration_seconds_bucket{le="0.025",path="/readyz"} 42.0
+avp_http_request_duration_seconds_bucket{le="0.05",path="/readyz"} 42.0
+avp_http_request_duration_seconds_bucket{le="0.1",path="/readyz"} 42.0
+avp_http_request_duration_seconds_bucket{le="0.2",path="/readyz"} 42.0
+avp_http_request_duration_seconds_bucket{le="0.3",path="/readyz"} 42.0
+avp_http_request_duration_seconds_bucket{le="0.4",path="/readyz"} 42.0
+avp_http_request_duration_seconds_bucket{le="0.5",path="/readyz"} 42.0
+avp_http_request_duration_seconds_bucket{le="0.75",path="/readyz"} 42.0
+avp_http_request_duration_seconds_bucket{le="1.0",path="/readyz"} 42.0
+avp_http_request_duration_seconds_bucket{le="1.5",path="/readyz"} 42.0
+avp_http_request_duration_seconds_bucket{le="2.0",path="/readyz"} 42.0
+avp_http_request_duration_seconds_bucket{le="3.0",path="/readyz"} 42.0
+avp_http_request_duration_seconds_bucket{le="5.0",path="/readyz"} 42.0
+avp_http_request_duration_seconds_bucket{le="10.0",path="/readyz"} 42.0
+avp_http_request_duration_seconds_bucket{le="+Inf",path="/readyz"} 42.0
+avp_http_request_duration_seconds_count{path="/readyz"} 42.0
+avp_http_request_duration_seconds_sum{path="/readyz"} 0.03729330400528852
+avp_http_request_duration_seconds_bucket{le="0.005",path="/healthz"} 19.0
+avp_http_request_duration_seconds_bucket{le="0.01",path="/healthz"} 20.0
+avp_http_request_duration_seconds_bucket{le="0.025",path="/healthz"} 20.0
+avp_http_request_duration_seconds_bucket{le="0.05",path="/healthz"} 20.0
+avp_http_request_duration_seconds_bucket{le="0.1",path="/healthz"} 20.0
+avp_http_request_duration_seconds_bucket{le="0.2",path="/healthz"} 20.0
+avp_http_request_duration_seconds_bucket{le="0.3",path="/healthz"} 20.0
+avp_http_request_duration_seconds_bucket{le="0.4",path="/healthz"} 20.0
+avp_http_request_duration_seconds_bucket{le="0.5",path="/healthz"} 20.0
+avp_http_request_duration_seconds_bucket{le="0.75",path="/healthz"} 20.0
+avp_http_request_duration_seconds_bucket{le="1.0",path="/healthz"} 20.0
+avp_http_request_duration_seconds_bucket{le="1.5",path="/healthz"} 20.0
+avp_http_request_duration_seconds_bucket{le="2.0",path="/healthz"} 20.0
+avp_http_request_duration_seconds_bucket{le="3.0",path="/healthz"} 20.0
+avp_http_request_duration_seconds_bucket{le="5.0",path="/healthz"} 20.0
+avp_http_request_duration_seconds_bucket{le="10.0",path="/healthz"} 20.0
+avp_http_request_duration_seconds_bucket{le="+Inf",path="/healthz"} 20.0
+avp_http_request_duration_seconds_count{path="/healthz"} 20.0
+avp_http_request_duration_seconds_sum{path="/healthz"} 0.018891015031840652
+avp_http_request_duration_seconds_bucket{le="0.005",path="/predict"} 0.0
+avp_http_request_duration_seconds_bucket{le="0.01",path="/predict"} 0.0
+avp_http_request_duration_seconds_bucket{le="0.025",path="/predict"} 0.0
+avp_http_request_duration_seconds_bucket{le="0.05",path="/predict"} 0.0
+avp_http_request_duration_seconds_bucket{le="0.1",path="/predict"} 0.0
+avp_http_request_duration_seconds_bucket{le="0.2",path="/predict"} 0.0
+avp_http_request_duration_seconds_bucket{le="0.3",path="/predict"} 0.0
+avp_http_request_duration_seconds_bucket{le="0.4",path="/predict"} 1.0
+avp_http_request_duration_seconds_bucket{le="0.5",path="/predict"} 25.0
+avp_http_request_duration_seconds_bucket{le="0.75",path="/predict"} 75.0
+avp_http_request_duration_seconds_bucket{le="1.0",path="/predict"} 82.0
+avp_http_request_duration_seconds_bucket{le="1.5",path="/predict"} 108.0
+avp_http_request_duration_seconds_bucket{le="2.0",path="/predict"} 126.0
+avp_http_request_duration_seconds_bucket{le="3.0",path="/predict"} 154.0
+avp_http_request_duration_seconds_bucket{le="5.0",path="/predict"} 186.0
+avp_http_request_duration_seconds_bucket{le="10.0",path="/predict"} 209.0
+avp_http_request_duration_seconds_bucket{le="+Inf",path="/predict"} 209.0
+avp_http_request_duration_seconds_count{path="/predict"} 209.0
+avp_http_request_duration_seconds_sum{path="/predict"} 452.84584070707206
+# HELP avp_http_request_duration_seconds_created HTTP request latency
+# TYPE avp_http_request_duration_seconds_created gauge
+avp_http_request_duration_seconds_created{path="/readyz"} 1.7974183543479779e+09
+avp_http_request_duration_seconds_created{path="/healthz"} 1.7974183619064045e+09
+avp_http_request_duration_seconds_created{path="/predict"} 1.7974183649222558e+09
+# HELP avp_inference_stage_seconds Time per inference stage
+# TYPE avp_inference_stage_seconds histogram
+avp_inference_stage_seconds_bucket{le="0.005",stage="pre"} 196.0
+avp_inference_stage_seconds_bucket{le="0.01",stage="pre"} 209.0
+avp_inference_stage_seconds_bucket{le="0.025",stage="pre"} 209.0
+avp_inference_stage_seconds_bucket{le="0.05",stage="pre"} 209.0
+avp_inference_stage_seconds_bucket{le="0.1",stage="pre"} 209.0
+avp_inference_stage_seconds_bucket{le="0.2",stage="pre"} 209.0
+avp_inference_stage_seconds_bucket{le="0.3",stage="pre"} 209.0
+avp_inference_stage_seconds_bucket{le="0.4",stage="pre"} 209.0
+avp_inference_stage_seconds_bucket{le="0.5",stage="pre"} 209.0
+avp_inference_stage_seconds_bucket{le="0.75",stage="pre"} 209.0
+avp_inference_stage_seconds_bucket{le="1.0",stage="pre"} 209.0
+avp_inference_stage_seconds_bucket{le="1.5",stage="pre"} 209.0
+avp_inference_stage_seconds_bucket{le="2.0",stage="pre"} 209.0
+avp_inference_stage_seconds_bucket{le="3.0",stage="pre"} 209.0
+avp_inference_stage_seconds_bucket{le="5.0",stage="pre"} 209.0
+avp_inference_stage_seconds_bucket{le="10.0",stage="pre"} 209.0
+avp_inference_stage_seconds_bucket{le="+Inf",stage="pre"} 209.0
+avp_inference_stage_seconds_count{stage="pre"} 209.0
+avp_inference_stage_seconds_sum{stage="pre"} 0.4234312219778076
+avp_inference_stage_seconds_bucket{le="0.005",stage="net"} 0.0
+avp_inference_stage_seconds_bucket{le="0.01",stage="net"} 0.0
+avp_inference_stage_seconds_bucket{le="0.025",stage="net"} 0.0
+avp_inference_stage_seconds_bucket{le="0.05",stage="net"} 0.0
+avp_inference_stage_seconds_bucket{le="0.1",stage="net"} 0.0
+avp_inference_stage_seconds_bucket{le="0.2",stage="net"} 0.0
+avp_inference_stage_seconds_bucket{le="0.3",stage="net"} 0.0
+avp_inference_stage_seconds_bucket{le="0.4",stage="net"} 2.0
+avp_inference_stage_seconds_bucket{le="0.5",stage="net"} 28.0
+avp_inference_stage_seconds_bucket{le="0.75",stage="net"} 179.0
+avp_inference_stage_seconds_bucket{le="1.0",stage="net"} 206.0
+avp_inference_stage_seconds_bucket{le="1.5",stage="net"} 209.0
+avp_inference_stage_seconds_bucket{le="2.0",stage="net"} 209.0
+avp_inference_stage_seconds_bucket{le="3.0",stage="net"} 209.0
+avp_inference_stage_seconds_bucket{le="5.0",stage="net"} 209.0
+avp_inference_stage_seconds_bucket{le="10.0",stage="net"} 209.0
+avp_inference_stage_seconds_bucket{le="+Inf",stage="net"} 209.0
+avp_inference_stage_seconds_count{stage="net"} 209.0
+avp_inference_stage_seconds_sum{stage="net"} 130.6539946230332
+avp_inference_stage_seconds_bucket{le="0.005",stage="post"} 209.0
+avp_inference_stage_seconds_bucket{le="0.01",stage="post"} 209.0
+avp_inference_stage_seconds_bucket{le="0.025",stage="post"} 209.0
+avp_inference_stage_seconds_bucket{le="0.05",stage="post"} 209.0
+avp_inference_stage_seconds_bucket{le="0.1",stage="post"} 209.0
+avp_inference_stage_seconds_bucket{le="0.2",stage="post"} 209.0
+avp_inference_stage_seconds_bucket{le="0.3",stage="post"} 209.0
+avp_inference_stage_seconds_bucket{le="0.4",stage="post"} 209.0
+avp_inference_stage_seconds_bucket{le="0.5",stage="post"} 209.0
+avp_inference_stage_seconds_bucket{le="0.75",stage="post"} 209.0
+avp_inference_stage_seconds_bucket{le="1.0",stage="post"} 209.0
+avp_inference_stage_seconds_bucket{le="1.5",stage="post"} 209.0
+avp_inference_stage_seconds_bucket{le="2.0",stage="post"} 209.0
+avp_inference_stage_seconds_bucket{le="3.0",stage="post"} 209.0
+avp_inference_stage_seconds_bucket{le="5.0",stage="post"} 209.0
+avp_inference_stage_seconds_bucket{le="10.0",stage="post"} 209.0
+avp_inference_stage_seconds_bucket{le="+Inf",stage="post"} 209.0
+avp_inference_stage_seconds_count{stage="post"} 209.0
+avp_inference_stage_seconds_sum{stage="post"} 0.08894399594282731
+# HELP avp_inference_stage_seconds_created Time per inference stage
+# TYPE avp_inference_stage_seconds_created gauge
+avp_inference_stage_seconds_created{stage="pre"} 1.797418364921873e+09
+avp_inference_stage_seconds_created{stage="net"} 1.7974183649219146e+09
+avp_inference_stage_seconds_created{stage="post"} 1.7974183649219449e+09
+# HELP avp_queue_wait_seconds Time a request waited for an inference slot
+# TYPE avp_queue_wait_seconds histogram
+avp_queue_wait_seconds_bucket{le="0.005"} 71.0
+avp_queue_wait_seconds_bucket{le="0.01"} 72.0
+avp_queue_wait_seconds_bucket{le="0.025"} 73.0
+avp_queue_wait_seconds_bucket{le="0.05"} 75.0
+avp_queue_wait_seconds_bucket{le="0.1"} 77.0
+avp_queue_wait_seconds_bucket{le="0.2"} 77.0
+avp_queue_wait_seconds_bucket{le="0.3"} 77.0
+avp_queue_wait_seconds_bucket{le="0.4"} 80.0
+avp_queue_wait_seconds_bucket{le="0.5"} 87.0
+avp_queue_wait_seconds_bucket{le="0.75"} 107.0
+avp_queue_wait_seconds_bucket{le="1.0"} 113.0
+avp_queue_wait_seconds_bucket{le="1.5"} 132.0
+avp_queue_wait_seconds_bucket{le="2.0"} 144.0
+avp_queue_wait_seconds_bucket{le="3.0"} 170.0
+avp_queue_wait_seconds_bucket{le="5.0"} 189.0
+avp_queue_wait_seconds_bucket{le="10.0"} 209.0
+avp_queue_wait_seconds_bucket{le="+Inf"} 209.0
+avp_queue_wait_seconds_count 209.0
+avp_queue_wait_seconds_sum 320.4418238430371
+# HELP avp_queue_wait_seconds_created Time a request waited for an inference slot
+# TYPE avp_queue_wait_seconds_created gauge
+avp_queue_wait_seconds_created 1.797418353211874e+09
+# HELP avp_inflight_requests Predict requests being processed or waiting
+# TYPE avp_inflight_requests gauge
+avp_inflight_requests 0.0
+# HELP avp_rejected_total Predict requests rejected
+# TYPE avp_rejected_total counter
+# HELP avp_model_ready 1 once the model is loaded and warmed up
+# TYPE avp_model_ready gauge
+avp_model_ready 1.0
+# HELP avp_model_load_seconds Model load + warm-up time
+# TYPE avp_model_load_seconds gauge
+avp_model_load_seconds 1.8618137179873884
+# HELP avp_points_per_request Points per scan
+# TYPE avp_points_per_request histogram
+avp_points_per_request_bucket{le="1000.0"} 0.0
+avp_points_per_request_bucket{le="10000.0"} 0.0
+avp_points_per_request_bucket{le="20000.0"} 182.0
+avp_points_per_request_bucket{le="50000.0"} 209.0
+avp_points_per_request_bucket{le="100000.0"} 209.0
+avp_points_per_request_bucket{le="150000.0"} 209.0
+avp_points_per_request_bucket{le="200000.0"} 209.0
+avp_points_per_request_bucket{le="300000.0"} 209.0
+avp_points_per_request_bucket{le="+Inf"} 209.0
+avp_points_per_request_count 209.0
+avp_points_per_request_sum 3.876882e+06
+# HELP avp_points_per_request_created Points per scan
+# TYPE avp_points_per_request_created gauge
+avp_points_per_request_created 1.7974183532120044e+09
+# HELP avp_pillars_per_request Non-empty pillars per scan
+# TYPE avp_pillars_per_request histogram
+avp_pillars_per_request_bucket{le="100.0"} 0.0
+avp_pillars_per_request_bucket{le="1000.0"} 0.0
+avp_pillars_per_request_bucket{le="2000.0"} 0.0
+avp_pillars_per_request_bucket{le="4000.0"} 18.0
+avp_pillars_per_request_bucket{le="6000.0"} 143.0
+avp_pillars_per_request_bucket{le="8000.0"} 185.0
+avp_pillars_per_request_bucket{le="12000.0"} 209.0
+avp_pillars_per_request_bucket{le="20000.0"} 209.0
+avp_pillars_per_request_bucket{le="40000.0"} 209.0
+avp_pillars_per_request_bucket{le="+Inf"} 209.0
+avp_pillars_per_request_count 209.0
+avp_pillars_per_request_sum 1.16589e+06
+# HELP avp_pillars_per_request_created Non-empty pillars per scan
+# TYPE avp_pillars_per_request_created gauge
+avp_pillars_per_request_created 1.797418353212038e+09
+# HELP avp_detections_per_request Boxes returned per scan
+# TYPE avp_detections_per_request histogram
+avp_detections_per_request_bucket{le="0.0"} 0.0
+avp_detections_per_request_bucket{le="1.0"} 0.0
+avp_detections_per_request_bucket{le="2.0"} 0.0
+avp_detections_per_request_bucket{le="5.0"} 6.0
+avp_detections_per_request_bucket{le="10.0"} 157.0
+avp_detections_per_request_bucket{le="20.0"} 209.0
+avp_detections_per_request_bucket{le="50.0"} 209.0
+avp_detections_per_request_bucket{le="+Inf"} 209.0
+avp_detections_per_request_count 209.0
+avp_detections_per_request_sum 2022.0
+# HELP avp_detections_per_request_created Boxes returned per scan
+# TYPE avp_detections_per_request_created gauge
+avp_detections_per_request_created 1.7974183532120657e+09

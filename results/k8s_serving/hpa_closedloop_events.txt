@@ -1,0 +1,42 @@
+# kubectl events captured at the end of the closed-loop run (05:38). Events keep for 1 h, so entries older than 12m predate this run (earlier runs on the same cluster); hpa_closedloop_timeline.log is the record for this run.
+LAST SEEN   TYPE      REASON                         OBJECT                                 MESSAGE
+61m         Normal    ScalingReplicaSet              deployment/avp-detector                Scaled down replica set avp-detector-7cd6d7d89 from 1 to 0
+61m         Normal    ScalingReplicaSet              deployment/avp-detector                Scaled up replica set avp-detector-7cd6d7d89 from 0 to 1
+61m         Normal    ScalingReplicaSet              deployment/avp-detector                Scaled up replica set avp-detector-54b76bb76c from 0 to 1
+61m         Normal    ScalingReplicaSet              deployment/avp-detector                Scaled down replica set avp-detector-55887b4c8b from 1 to 0
+49m         Normal    ScalingReplicaSet              deployment/avp-detector                Scaled up replica set avp-detector-87898c5df from 0 to 1
+48m         Normal    ScalingReplicaSet              deployment/avp-detector                Scaled down replica set avp-detector-54b76bb76c from 1 to 0
+48m         Normal    ScalingReplicaSet              deployment/avp-detector                Scaled up replica set avp-detector-87898c5df from 1 to 2
+46m         Normal    ScalingReplicaSet              deployment/avp-detector                Scaled down replica set avp-detector-87898c5df from 2 to 1
+40m         Normal    ScalingReplicaSet              deployment/avp-detector                Scaled up replica set avp-detector-7b55dddfd5 from 0 to 1
+40m         Normal    ScalingReplicaSet              deployment/avp-detector                Scaled down replica set avp-detector-87898c5df from 1 to 0
+38m         Normal    ScalingReplicaSet              deployment/avp-detector                Scaled up replica set avp-detector-7b55dddfd5 from 1 to 2
+38m         Normal    SuccessfulRescale              horizontalpodautoscaler/avp-detector   New size: 4; reason: cpu resource utilization (percentage of request) above target
+38m         Normal    ScalingReplicaSet              deployment/avp-detector                Scaled up replica set avp-detector-7b55dddfd5 from 2 to 4
+24m         Warning   FailedGetResourceMetric        horizontalpodautoscaler/avp-detector   failed to get cpu utilization: unable to get metrics for resource cpu: unable to fetch metrics from resource metrics API: the server is currently unable to handle the request (get pods.metrics.k8s.io)
+24m         Warning   FailedComputeMetricsReplicas   horizontalpodautoscaler/avp-detector   invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: unable to fetch metrics from resource metrics API: the server is currently unable to handle the request (get pods.metrics.k8s.io)
+23m         Normal    SuccessfulRescale              horizontalpodautoscaler/avp-detector   New size: 3; reason: All metrics below target
+23m         Normal    ScalingReplicaSet              deployment/avp-detector                Scaled down replica set avp-detector-7b55dddfd5 from 4 to 3
+22m         Normal    SuccessfulRescale              horizontalpodautoscaler/avp-detector   New size: 2; reason: All metrics below target
+22m         Normal    ScalingReplicaSet              deployment/avp-detector                Scaled down replica set avp-detector-7b55dddfd5 from 3 to 2
+22m         Normal    ScalingReplicaSet              deployment/avp-detector                Scaled down replica set avp-detector-7b55dddfd5 from 2 to 1
+22m         Normal    ScalingReplicaSet              deployment/avp-detector                Scaled up replica set avp-detector-86db877448 from 0 to 1
+21m         Normal    ScalingReplicaSet              deployment/avp-detector                Scaled down replica set avp-detector-7b55dddfd5 from 1 to 0
+21m         Warning   FailedComputeMetricsReplicas   horizontalpodautoscaler/avp-detector   invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+21m         Warning   FailedGetResourceMetric        horizontalpodautoscaler/avp-detector   failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+21m         Warning   FailedComputeMetricsReplicas   horizontalpodautoscaler/avp-detector   invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+21m         Warning   FailedGetResourceMetric        horizontalpodautoscaler/avp-detector   failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+21m         Normal    ScalingReplicaSet              deployment/avp-detector                Scaled up replica set avp-detector-86db877448 from 1 to 2
+21m         Normal    SuccessfulRescale              horizontalpodautoscaler/avp-detector   New size: 2; reason: cpu resource utilization (percentage of request) above target
+20m         Normal    ScalingReplicaSet              deployment/avp-detector                Scaled down replica set avp-detector-86db877448 from 2 to 1
+20m         Normal    SuccessfulRescale              horizontalpodautoscaler/avp-detector   New size: 1; reason: All metrics below target
+11m         Normal    ScalingReplicaSet              deployment/avp-detector                Scaled up replica set avp-detector-fb497dff8 from 0 to 1
+11m         Normal    ScalingReplicaSet              deployment/avp-detector                Scaled down replica set avp-detector-86db877448 from 1 to 0
+11m         Warning   FailedComputeMetricsReplicas   horizontalpodautoscaler/avp-detector   invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+11m         Warning   FailedGetResourceMetric        horizontalpodautoscaler/avp-detector   failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+11m         Warning   FailedGetResourceMetric        horizontalpodautoscaler/avp-detector   failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+11m         Warning   FailedComputeMetricsReplicas   horizontalpodautoscaler/avp-detector   invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+10m         Normal    ScalingReplicaSet              deployment/avp-detector                Scaled up replica set avp-detector-fb497dff8 from 1 to 2
+10m         Normal    SuccessfulRescale              horizontalpodautoscaler/avp-detector   New size: 2; reason: cpu resource utilization (percentage of request) above target
+10m         Normal    SuccessfulRescale              horizontalpodautoscaler/avp-detector   New size: 4; reason: cpu resource utilization (percentage of request) above target
+10m         Normal    ScalingReplicaSet              deployment/avp-detector                Scaled up replica set avp-detector-fb497dff8 from 2 to 4

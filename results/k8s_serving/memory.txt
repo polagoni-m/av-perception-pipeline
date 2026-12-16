@@ -1,0 +1,10 @@
+pod memory before (kubectl top):
+avp-detector-86db877448-tqvl8   1996m   498Mi   
+request: 300000 points, 40000 pillars, net 1196 ms
+request: 300000 points, 40000 pillars, net 999 ms
+request: 300000 points, 40000 pillars, net 621 ms
+process_resident_memory_bytes 1.669758976e+09
+pod memory after (kubectl top):
+avp-detector-86db877448-tqvl8   467m   1588Mi   
+NAME                            RESTARTS   LAST_TERMINATION
+avp-detector-86db877448-tqvl8   0          <none>
