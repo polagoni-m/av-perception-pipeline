@@ -10,6 +10,7 @@ data:
   AVP_ORT_THREADS: "2"        # = CPU limit of the container
   AVP_SCORE_THR: "0.1"
   AVP_MAX_POINTS: "300000"
+  AVP_MAX_BODY_BYTES: "67108864"  # 64 MiB; larger bodies get 413 before they are buffered
   AVP_MAX_CONCURRENCY: "1"    # one inference at a time per pod; ORT uses the 2 threads
   AVP_MAX_QUEUE: "16"         # waiting requests per pod before 503 + Retry-After
   AVP_WARMUP_RUNS: "2"

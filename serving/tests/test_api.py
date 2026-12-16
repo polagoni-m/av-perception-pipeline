@@ -18,6 +18,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 import serving.app as app_mod
+from avp.postprocess import Detections3D
 from serving.app import create_app
 from serving.model import Detector, synthetic_scan
 from serving.settings import Settings
@@ -129,6 +130,8 @@ def test_points_outside_range_give_no_boxes(client):
         (np.array([[1, 2, 3, np.nan]], np.float32).tobytes(), "application/octet-stream", 422),
         (b'{"points": [[1, 2, 3]]}', "application/json", 422),
         (b'{"points": []}', "application/json", 422),
+        (b'{"points": [[1, 2, 3, 4], [1, 2]]}', "application/json", 422),
+        (b'{"points": [[1e39, 2, 3, 4]]}', "application/json", 422),
         (b"{not json", "application/json", 422),
         (b"1,2,3,4", "text/csv", 415),
     ],
@@ -213,12 +216,60 @@ def test_not_ready_while_loading(monkeypatch):
         assert "avp_model_ready 1.0" in c.get("/metrics").text
 
 
+class _SlowDetector(_BlockingDetector):
+    """Loads at once; predict() blocks until ``go`` is set."""
+
+    go = threading.Event()
+
+    def __init__(self, *a, **k):
+        self.version = "stub00000000"
+        self.providers = ["CPUExecutionProvider"]
+        self.cpp_kernels = True
+
+    def predict(self, points, score_thr=None):
+        self.go.wait(10)
+        return Detections3D.empty(("Pedestrian", "Cyclist", "Car")), {"pre_ms": 0.0, "net_ms": 0.0, "post_ms": 0.0, "pillars": 0}
+
+
 def test_queue_full_rejects(monkeypatch):
-    monkeypatch.setattr(app_mod, "Detector", _BlockingDetector)
-    _BlockingDetector.release.set()
+    """With the slot busy and no queue room, a request gets 503; an idle server accepts."""
+    monkeypatch.setattr(app_mod, "Detector", _SlowDetector)
+    _SlowDetector.go.set()
     app = create_app(Settings(model_path="unused", warmup_runs=0, max_queue=0))
     with TestClient(app) as c:
         wait_ready(c, timeout=10)
+        assert post_bin(c, synthetic_scan(100)).status_code == 200  # idle: the slot is free
+        _SlowDetector.go.clear()
+        first = []
+        t = threading.Thread(target=lambda: first.append(post_bin(c, synthetic_scan(100)).status_code))
+        t.start()
+        for _ in range(200):  # wait until the first request holds the slot
+            if "avp_inflight_requests 1.0" in c.get("/metrics").text:
+                break
+            time.sleep(0.02)
         r = post_bin(c, synthetic_scan(100))
         assert r.status_code == 503 and r.headers["retry-after"] == "1"
+        _SlowDetector.go.set()
+        t.join(10)
+        assert first == [200]
         assert 'avp_rejected_total{reason="queue_full"} 1.0' in c.get("/metrics").text
+
+
+def test_body_size_limit(monkeypatch):
+    monkeypatch.setattr(app_mod, "Detector", _SlowDetector)
+    _SlowDetector.go.set()
+    app = create_app(Settings(model_path="unused", warmup_runs=0, max_body_bytes=1600))
+    with TestClient(app) as c:
+        wait_ready(c, timeout=10)
+        assert post_bin(c, synthetic_scan(100)).status_code == 200  # exactly 1600 bytes
+        assert post_bin(c, synthetic_scan(101)).status_code == 413
+
+
+def test_metric_labels_bounded(monkeypatch):
+    monkeypatch.setattr(app_mod, "Detector", _SlowDetector)
+    app = create_app(Settings(model_path="unused", warmup_runs=0))
+    with TestClient(app) as c:
+        c.request("XYZZY", "/no-such-path")
+        text = c.get("/metrics").text
+        assert 'method="other",path="unmatched",status="404"' in text
+        assert "XYZZY" not in text and "no-such-path" not in text
