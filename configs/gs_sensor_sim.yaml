@@ -1,0 +1,65 @@
+# Gaussian-splatting sensor simulation (branch gs-sensor-sim).
+# Override any key from the command line, e.g.
+#   python scripts/gs_train.py --set train.iterations=7000
+data_root: ~/data/av/kitti_raw          # images, Velodyne, tracklets, calib (see configs/data.yaml)
+oxts_root: ~/data/av/kitti_raw_e2       # OXTS GPS/IMU packets for the same drives (sync release)
+work_dir: ~/data/av/work/gs             # checkpoints, renders, detection caches (outside the repo)
+results_dir: results/gs_sensor_sim
+torch_home: ~/data/av/weights/torch     # torchvision COCO Faster R-CNN + AlexNet (LPIPS) weights
+
+# Two short, mostly static segments (raw 10 Hz frame indices, images on disk every 2nd frame).
+# Chosen with scripts/gs_select_segments.py: many parked cars, few moving objects.
+segments:
+  - {name: d0023_f000-160, drive: 2011_09_26_drive_0023_sync, start: 0, end: 160}
+  - {name: d0009_f100-260, drive: 2011_09_26_drive_0009_sync, start: 100, end: 260}
+
+downscale: 2            # 1242x375 -> 621x188
+holdout_every: 4        # every 4th frame of a segment is held out (never the first or last)
+moving_thresh_m: 1.0    # a tracklet whose world centre spans > 1 m in the segment is "moving"
+
+init:
+  lidar_voxel: 0.10           # m, voxel size for the accumulated LiDAR init cloud
+  lidar_max_range: 80.0
+  max_init_points: 300000
+  remove_moving: true         # drop LiDAR points inside moving-object boxes (init + depth loss)
+  sky_points: 20000           # random points on a far shell for sky / far background
+  sky_radius_factor: 3.0      # x the segment's camera-path radius
+
+train:
+  iterations: 15000
+  sh_degree: 3
+  sh_degree_interval: 1000
+  ssim_lambda: 0.2
+  depth_lambda: 0.05          # L1 on inverse depth at projected LiDAR points (0 disables)
+  cap_gaussians: 800000       # densification stops once this many Gaussians exist
+  refine_start_iter: 500
+  refine_stop_iter: 10000
+  refine_every: 100
+  reset_every: 3000
+  grow_grad2d: 0.0002
+  lr:
+    means: 1.6e-4             # x scene_scale, decays to 1% over training
+    scales: 5.0e-3
+    quats: 1.0e-3
+    opacities: 5.0e-2
+    sh0: 2.5e-3
+    shN: 1.25e-4
+  seed: 0
+
+render:
+  near: 0.3
+  far: 400.0
+
+scenarios:
+  laterals: [0.5, 1.0, 2.0]   # m, both sides
+  yaws: [2.5, 5.0, 10.0]      # deg, both sides
+
+detector:
+  score_min: 0.2              # same as configs/pipeline.yaml camera.score_min
+  pseudo_gt_score: 0.5        # real-image detections above this are the pseudo-GT for "agreement"
+
+eval:
+  iou_thr: [0.5, 0.7]
+  min_height_px: 25.0         # at full resolution; scaled with the image
+  max_trunc: 0.5
+  max_occlusion: 1
