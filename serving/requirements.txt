@@ -1,0 +1,8 @@
+# Runtime dependencies of the inference service (pinned; installed into the image venv).
+fastapi==0.168.1
+starlette==1.10.0
+pydantic==2.14.4
+uvicorn==0.57.0
+prometheus-client==0.27.0
+onnxruntime==1.22.0
+numpy==2.5.4
