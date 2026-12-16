@@ -23,6 +23,7 @@ Every number in this README comes from a file in [`results/`](results/). All of 
 | Deployment | `scripts/export_onnx.py`, `scripts/build_trt.py`, `scripts/benchmark.py` | ONNX opset 17 with a dynamic number of pillars. TensorRT 10 engines: FP32, FP16, INT8 with calibration, and INT8 with FP16-pinned layers. Reports latency, throughput, GPU memory and accuracy drift. |
 | Data pipeline | `scripts/prepare_data.py`, `configs/*.yaml`, `data_manifest/` | Checksummed download, a frame/split manifest, a drive-disjointness check, YAML configs with `--set` overrides, and an experiment log (`results/experiments.csv`). |
 | ROS 2 node | `ros2_ws/src/av_perception_ros` | `PointCloud2` + `Image` + `CameraInfo` + tf2 in; `vision_msgs/Detection3DArray` and an annotated image out. Also includes a rosbag2 (MCAP) writer, a launch file and a launch_testing test. |
+| 3DGS sensor simulation | `avp/gs/`, `scripts/gs_*.py` | Gaussian-splatting reconstruction of KITTI segments (gsplat), renders at offset poses, and the camera detector's sim-to-real AP gap. See [3DGS sensor simulation](#3dgs-sensor-simulation-and-sim-to-real-gap-branch-gs-sensor-sim). |
 
 ## Architecture
 
@@ -218,7 +219,195 @@ The image is ROS 2 Jazzy base + ONNX Runtime CPU + the package, with no CUDA and
    * `colcon build`;
    * the launch test on a generated synthetic bag.
 
+3. **3DGS sensor simulation (CPU only):** ruff and the unit tests for pose conventions, split and metrics. gsplat training and rendering are not run in CI (see [the section below](#ci-1)).
+
 GPU benchmarks, TensorRT and the KITTI evaluation are **not** run in CI, because they need the GPU and the dataset. They are run locally with `scripts/reproduce.sh`, and their outputs are committed in `results/`.
+
+## 3DGS sensor simulation and sim-to-real gap (branch `gs-sensor-sim`)
+
+This branch asks a simulation question: if a KITTI drive is reconstructed with 3D Gaussian splatting (3DGS) and re-rendered, does the P5 camera detector behave the same on the renders as on the real images? And how quickly does that break down when the camera leaves the recorded path?
+
+It does four things:
+
+1. reconstructs two short KITTI raw segments with [gsplat](https://github.com/nerfstudio-project/gsplat) (Apache-2.0);
+2. renders the recorded poses and offset poses (lateral shifts of ±0.5/1/2 m, yaw changes of ±2.5/5/10°) as a small scenario benchmark;
+3. runs the unchanged P5 Faster R-CNN on real images and on renders, and reports the AP gap against projected tracklet labels;
+4. checks the rendered geometry against the LiDAR scan of each frame, which also works for views that were never recorded.
+
+It is a measurement harness on a laptop GPU, not a production simulator. See the caveats at the end of this section.
+
+```mermaid
+flowchart LR
+    O[OXTS GPS/IMU] --> P["camera poses<br/>T_w_cam = T_w_imu · inv(T_cam_imu)"]
+    C[calib files] --> P
+    L[Velodyne scans, train frames] --> I["init: LiDAR in world frame, coloured,<br/>10 cm voxels, moving objects removed<br/>+ far shell for sky"]
+    T[tracklets] --> M["moving / static objects"]
+    M --> I
+    P --> G["gsplat training<br/>L1 + SSIM + LiDAR inverse-depth loss<br/>DefaultStrategy, capped growth"]
+    I --> G
+    G --> R["renders: recorded poses<br/>+ lateral / yaw offsets"]
+    R --> Q["PSNR / SSIM / LPIPS (held-out)<br/>LiDAR depth consistency (all poses)"]
+    R --> D["P5 Faster R-CNN"]
+    D --> A["vehicle AP vs projected tracklets<br/>gap = AP(real) − AP(render)"]
+    M --> A
+```
+
+| Component | Where | Notes |
+|---|---|---|
+| Poses and camera conventions | `avp/gs/poses.py` | OXTS → `T_w_imu` (devkit Mercator), `T_cam_imu = T_velo_to_camera · T_velo_imu`, camera-to-world in OpenCV axes. This is what gsplat expects, so no axis flip is needed; `opencv_to_opengl` is provided for nerfstudio-style tools. Intrinsics are rescaled with the pixel-centre convention. |
+| Segment, split, dynamics | `avp/gs/segment.py`, `split.py`, `dynamics.py` | Every 4th frame is held out (never the first or last frame). A tracklet whose world-frame centre spans more than 1 m in the segment is "moving". |
+| Scenario offsets | `avp/gs/novel_view.py` | Lateral shift (+ = left) and yaw (+ = left) in the camera frame. |
+| Metrics | `avp/gs/image_metrics.py`, `det_metrics.py` | PSNR, SSIM, LiDAR depth AbsRel / δ<1.25 / coverage, Laplacian sharpness; 101-point AP with ignore regions, and the gap. LPIPS (AlexNet) is computed in `scripts/gs_render_eval.py`. |
+| Training | `scripts/gs_train.py` | gsplat `rasterization` + `DefaultStrategy`, 15k steps at 621×188, growth stopped at 800k Gaussians to stay within a ~3 GB share of the 6 GB GPU. No pose refinement, no exposure model. |
+| Rendering + scoring | `scripts/gs_render_eval.py` | 81 frames × 13 poses per segment. |
+| Detector gap | `scripts/gs_detect_gap.py` | `avp.detector2d.CameraDetector` unchanged. COCO car/truck/bus → vehicle; tracklet Car/Van/Truck → vehicle. |
+| Report | `scripts/gs_report.py` | Writes [`results/gs_sensor_sim/summary.md`](results/gs_sensor_sim/summary.md) and the figures. |
+
+### Data and choices
+
+* **Segments** (chosen with `scripts/gs_select_segments.py`, log in `results/gs_sensor_sim/logs_select_segments.txt`):
+  * drive 0023, raw frames 0–160: a residential street, 115 m, many parked cars, 2 moving tracklets;
+  * drive 0009, raw frames 100–260: 110 m, 7 moving tracklets (cars, a van, a truck, pedestrians), kept on purpose to measure the dynamic-object bias.
+* Images are on disk for every 2nd raw frame, so each segment has 81 frames: 61 for training and 20 held out.
+* Both drives are in P5's `test` split; nothing here trains the detectors.
+* **Ground truth for the detector:** KITTI raw tracklets projected into each rendered camera, including the offset cameras. Boxes under 25 px tall (at full resolution), more than 50% truncated or with tracklet occlusion state 2 ("largely occluded") are ignore regions, as in KITTI "moderate". On these streets most parked cars are largely occluded, so the number of required boxes is small: 96 on the 40 held-out frames, 397 over all 162 frames.
+* **Resolution:** training and rendering are at 621×188 (half resolution). The main comparison is therefore *real at 621×188* vs *render at 621×188*; full-resolution real AP is shown only for context.
+
+### Environment
+
+The run used a separate venv with torch 2.15.0+cu132 and gsplat 1.5.3 built from source against the CUDA 13.2 toolkit. gsplat has no prebuilt wheel for that torch/CUDA/Python combination, and torch 2.15 headers need C++20, so `-std=c++17` was changed to `-std=c++20` in gsplat's `setup.py` before building. Versions are in `results/gs_sensor_sim/train_*.json` (`env`). To save disk, the run reused an existing torch 2.15.0+cu132 install through a `.pth` file. An equivalent fresh setup:
+
+```bash
+python3 -m venv ~/venvs/gs && source ~/venvs/gs/bin/activate
+pip install torch==2.15.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cu132
+pip install numpy scipy pyyaml pillow matplotlib ninja jaxtyping rich lpips==0.1.4
+curl -sSLO https://files.pythonhosted.org/packages/source/g/gsplat/gsplat-1.5.3.tar.gz && tar xzf gsplat-1.5.3.tar.gz
+sed -i 's/"-std=c++17"/"-std=c++20"/' gsplat-1.5.3/setup.py
+TORCH_CUDA_ARCH_LIST=8.9 MAX_JOBS=4 pip install --no-build-isolation --no-deps ./gsplat-1.5.3
+```
+
+The OXTS packets of the drives (`*_sync/oxts/`) are needed in addition to the P5 data; `oxts_root` in [`configs/gs_sensor_sim.yaml`](configs/gs_sensor_sim.yaml) points to them.
+
+### How to run
+
+```bash
+bash scripts/gs_reproduce.sh          # all steps below, logs in results/gs_sensor_sim/logs_*.txt
+python scripts/gs_train.py            # both segments (~14-15 min each on the laptop GPU)
+python scripts/gs_render_eval.py      # renders + image / depth metrics
+python scripts/gs_detect_gap.py       # P5 camera detector on real images and renders
+python scripts/gs_report.py           # summary.md + figures
+```
+
+Checkpoints, renders and detection caches go to `~/data/av/work/gs/` (outside the repository). No checkpoints, point clouds or bulk images are committed.
+
+### Results
+
+Every number below is from [`results/gs_sensor_sim/summary.md`](results/gs_sensor_sim/summary.md), which `scripts/gs_report.py` builds from the per-frame CSVs and JSON logs in the same folder. Hardware: RTX 4050 Laptop GPU (6 GB, shared with other jobs) under WSL2.
+
+**Reconstruction quality** (20 held-out frames per segment, recorded poses, 621×188):
+
+| Segment | Gaussians | Train time | Peak GPU mem | Held-out PSNR / SSIM / LPIPS | Train-view PSNR | Held-out PSNR, static px / moving-object px | Depth vs LiDAR, AbsRel / δ<1.25 | Raster |
+|---|---|---|---|---|---|---|---|---|
+| drive 0023, frames 0–160 | 746,930 | 828 s | 1437 MB | 19.02 / 0.660 / 0.157 | 24.36 | 19.28 / 15.11 | 0.064 / 0.937 | 9.0 ms |
+| drive 0009, frames 100–260 | 750,912 | 899 s | 1452 MB | 22.10 / 0.748 / 0.134 | 26.40 | 22.12 / 21.66 | 0.057 / 0.948 | 9.1 ms |
+
+* Growth hit the 800k cap at step 2600 (0023) and 2400 (0009) of 15000; pruning then brought both to ~750k.
+* The 5 dB gap between training views and held-out views shows how much of the training-view quality is fitting rather than generalisation.
+* "Raster" is the mean of 100 RGB + depth renders at 621×188, excluding metric computation.
+
+**Camera detector on real images vs renders** (both segments pooled, 40 held-out poses; vehicle AP, 101-point):
+
+| Input to the detector | AP50, all GT | AP50, static GT only | AP70, all GT | AP70, static GT only |
+|---|---|---|---|---|
+| Real image, full resolution (context only) | 89.8 | 88.8 | 80.5 | 78.9 |
+| Real image, 621×188 | 91.3 | 90.7 | 82.8 | 81.5 |
+| 3DGS render, same pose, 621×188 | 87.6 | 87.4 | 70.0 | 69.8 |
+| **Gap** (real 621×188 − render) | **3.7** | **3.3** | **12.8** | **11.7** |
+| Agreement: render detections scored against real-image detections (score ≥ 0.5) as pseudo-GT | 82.4 | | 63.1 | |
+
+* The GT is 96 required vehicle boxes, 64 of them static.
+* Over all 162 frames (training poses included, 397 boxes), the AP50 gap is 3.4 (all GT) and 1.9 (static only).
+* **The gap is mostly localisation:**
+  * at IoU 0.5 the detector loses 3.7 AP on renders, at IoU 0.7 it loses 12.8;
+  * renders still produce detections at the right places, but their boxes are less tight. Blurred object edges are a plausible cause.
+* **Agreement is lower than either AP:**
+  * on renders the detector agrees with its own real-image detections only to AP50 82.4;
+  * it also changes its mind on objects that the labels do not require (far, occluded or unlabelled cars).
+
+**Gap vs novel-view offset** (held-out poses; gap = AP50 on real 621×188 images − AP50 on the render; depth columns against the frame's own LiDAR scan):
+
+| Offset | AP50 all GT (gap) | AP50 static GT (gap) | Depth AbsRel | Depth δ<1.25 |
+|---|---|---|---|---|
+| recorded pose | 87.6 (3.7) | 87.4 (3.3) | 0.061 | 0.942 |
+| 0.5 m left / right | 85.5 (5.9) / 86.6 (4.7) | 84.3 (6.4) / 86.8 (3.8) | 0.063 / 0.068 | 0.934 / 0.931 |
+| 1 m left / right | 81.1 (10.2) / 82.9 (8.5) | 82.0 (8.7) / 82.9 (7.8) | 0.067 / 0.077 | 0.926 / 0.917 |
+| 2 m left / right | 77.4 (13.9) / 70.4 (21.0) | 79.3 (11.4) / 66.2 (24.5) | 0.083 / 0.109 | 0.900 / 0.869 |
+| yaw 5° left / right | 87.5 (3.9) / 87.1 (4.2) | 87.0 (3.7) / 88.8 (1.9) | 0.062 / 0.064 | 0.939 / 0.941 |
+| yaw 10° left / right | 87.0 (4.4) / 86.5 (4.8) | 85.1 (5.5) / 87.0 (3.7) | 0.068 / 0.074 | 0.932 / 0.933 |
+
+* **Lateral shifts are what breaks the reconstruction:**
+  * the AP50 gap grows from 3.7 at the recorded pose to 8.5–10.2 at 1 m and 13.9–21.0 at 2 m;
+  * the LiDAR depth agreement falls in step, from δ<1.25 0.942 to 0.869–0.900.
+* **Pure yaw changes of up to 10° cost little:** a rotation about the camera centre needs no new parallax, and the views it reveals were mostly seen from nearby frames.
+* **2 m to the right is worse than 2 m to the left** in both AP and depth. Neither cause was tested: the scenes are not symmetric (parked-car rows and kerbs), and there are few boxes.
+* Every offset row also has empty-pixel, coverage and sharpness columns, plus a variant over all poses, in [`summary.md`](results/gs_sensor_sim/summary.md). Empty pixels are at most 1.2% at every offset, so the degradation is wrong content, not holes.
+
+**Dynamic objects and how they bias the metric.** The model is static, so moving objects are reconstructed as smears:
+
+* in drive 0023, held-out PSNR inside moving-object boxes is 15.11 dB against 19.28 dB elsewhere;
+* drive 0009's moving objects are mostly far away or small (pedestrians), and there the two numbers are close (21.66 vs 22.12).
+
+Because tracklets still list the moving objects, they bias the detector gap in two directions:
+
+* **They inflate the gap:** a ghosted car that is labelled but not detected counts as a miss on the render.
+* **They can hide it:** a moving car that left a smear in the static model can still trigger a detection somewhere else, which counts as a false positive.
+
+The "static GT only" columns treat moving objects as ignore regions. With them, the held-out AP50 gap changes from 3.7 to 3.3, and the all-pose gap from 3.4 to 1.9. So in these mostly static segments, dynamic objects account for a measurable but small part of the gap at the recorded pose. At offsets the two columns do not differ systematically. A proper fix is a decomposed model with one set of Gaussians per tracked actor (as in Street Gaussians or OmniRe), not filtering.
+
+**Ablation: no LiDAR depth loss** (`train.depth_lambda=0`, same everything else; [`summary.md`](results/gs_sensor_sim/summary.md)):
+
+| | Held-out PSNR (0023 / 0009) | Train-view PSNR (0023 / 0009) | Depth δ<1.25 at recorded pose | AP50 gap at recorded pose | AP50 gap at 2 m left / right |
+|---|---|---|---|---|---|
+| with LiDAR depth loss | 19.02 / 22.10 | 24.36 / 26.40 | 0.942 | 3.7 | 13.9 / 21.0 |
+| without | 18.33 / 21.39 | 25.07 / 27.16 | 0.683 | 10.3 | 19.0 / 32.6 |
+
+* Without the depth loss the model fits the training images *better* but generalises *worse*.
+* Its geometry is far off: about a third of the LiDAR points disagree by more than 25%.
+* That roughly triples the detector gap even at the recorded pose.
+* For a forward-moving camera with little parallax, metric depth from LiDAR is what keeps the scene usable away from the training views.
+
+| Held-out frame: real / render / error ×3 | Renders at offset poses (drive 0023) |
+|---|---|
+| ![recon](results/gs_sensor_sim/figures/recon_d0023_f000-160.png) | ![offsets](results/gs_sensor_sim/figures/offsets_d0023_f000-160.png) |
+
+![gap vs offset](results/gs_sensor_sim/figures/gap_vs_offset.png)
+
+*Top: vehicle AP50 of the P5 detector on renders vs lateral and yaw offset (held-out poses). Bottom: fraction of LiDAR points whose rendered depth is within 25%, with and without the LiDAR depth loss.* Further figures:
+
+* [`recon_d0009_f100-260.png`](results/gs_sensor_sim/figures/recon_d0009_f100-260.png): the same real / render / error comparison for drive 0009;
+* [`detections_d0023_f000-160.png`](results/gs_sensor_sim/figures/detections_d0023_f000-160.png): detector boxes on a real image and on its render.
+
+The figures are derived from KITTI and fall under CC BY-NC-SA 3.0.
+
+### CI
+
+The `gs-sensor-sim` job in [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on `ubuntu-24.04` with NumPy/SciPy only. It runs ruff and 44 unit tests on:
+
+* the pose and camera conventions: a world point projected through the composed camera pose lands on the same pixel as the KITTI chain `P_rect_02 · R_rect_00 · T_velo_to_cam`; OpenCV/OpenGL round trip; intrinsics scaling at pixel centres; offset directions;
+* the split logic;
+* the metrics (PSNR, SSIM, depth consistency, hand-computed AP cases with ignore regions) and the moving-object classification.
+
+**gsplat training and rendering are not run in CI**, because they need a CUDA GPU and the KITTI data. They were run locally, and their outputs are committed in `results/gs_sensor_sim/`. A local run of the CI job's steps in a fresh venv without torch or gsplat is in [`results/gs_sensor_sim/logs_ci_local.txt`](results/gs_sensor_sim/logs_ci_local.txt).
+
+### Caveats
+
+* **Small scenes:** two 16 s segments (~110 m each) and 40 held-out frames. The detector numbers rest on 96 required vehicle boxes on held-out poses (397 over all poses). Differences of a few AP points are within noise; no confidence intervals are computed.
+* **Static-scene model:** moving objects are not modelled. Their LiDAR points are removed from the initialisation and the depth loss, but they are still in the training images, so they turn into blur or ghosts. "Static only" rows and the moving-pixel PSNR show how much this matters; it is not fixed.
+* **Novel views have no real reference image.** Offset views are judged by LiDAR depth consistency, no-reference cues and detector AP against projected tracklet boxes. Tracklet occlusion flags belong to the recorded view, so at 2 m offsets some boxes may be more or less hidden than the labels say.
+* **Half resolution, no exposure or pose refinement, one camera.** The right colour camera, full resolution, per-image appearance codes and pose optimisation would all improve the reconstruction.
+* **No LiDAR simulation.** LiDAR is only used for initialisation, as a depth loss and as a reference; no simulated point clouds are produced, and PointPillars is not run on simulated data.
+* **One shared laptop GPU (RTX 4050, 6 GB) under WSL2.** Timings are indicative only.
+* This is a measurement harness for a sim-to-real gap, **not a production or photoreal simulator**. The figures are derived from KITTI (CC BY-NC-SA 3.0, Geiger et al., IJRR 2013).
 
 ## Design decisions and trade-offs
 
