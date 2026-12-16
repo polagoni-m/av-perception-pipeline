@@ -1,0 +1,3 @@
+# Extra dependencies for the API tests (the image's "test" stage and local runs).
+pytest==9.2.0
+httpx==0.29.0
