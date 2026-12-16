@@ -263,7 +263,7 @@ Setup ([`env.txt`](results/k8s_serving/env.txt)):
 * For comparison, the ROS 2 image in this repo is 1.63 GB.
 * Removing sympy/mpmath, which ONNX Runtime pulls in but does not need for inference, keeps them out of the runtime venv.
 
-**Latency and throughput.** Each level ran for 30 s after a 5 s warm-up, with closed-loop workers, so concurrency is the number of requests in flight. Client-side latency includes upload, queueing and JSON. No errors occurred at any level.
+**Latency and throughput.** Each level ran for 30 s (plus the drain of in-flight requests; 34-42 s measured at concurrency 16) after a 5 s warm-up, with closed-loop workers, so concurrency is the number of requests in flight. Client-side latency includes upload, queueing and JSON. No errors occurred at any level.
 
 The three setups ran at different times and at very different host load, shown in the first column (mean 1-minute load average on 12 CPUs during that sweep). Compare rows with that in mind.
 
