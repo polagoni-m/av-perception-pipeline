@@ -1,0 +1,15 @@
+# local run of the 'gs-sensor-sim' CI job steps (2026-12-16T15:39Z), fresh venv without torch/gsplat
+$ pip install numpy scipy pyyaml pillow pytest==8.3.4 ruff==0.17.7
+Python 3.12.3
+numpy     2.5.5
+pytest    8.3.4
+ruff      0.17.7
+scipy     1.18.1
+torch installed: False | gsplat installed: False
+$ ruff check avp/gs scripts/gs_*.py tests/test_gs_*.py
+All checks passed!
+$ ruff format --check avp/gs scripts/gs_*.py tests/test_gs_*.py
+18 files already formatted
+$ AVP_DISABLE_CPP=1 pytest -q -rs tests/test_gs_poses.py tests/test_gs_split.py tests/test_gs_metrics.py tests/test_gs_dynamics.py
+............................................                             [100%]
+44 passed in 0.34s
