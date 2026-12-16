@@ -7,3 +7,6 @@ ros2_ws/log
 **/__pycache__
 *.onnx
 *.engine
+.pytest_cache
+.ruff_cache
+**/.pytest_cache
