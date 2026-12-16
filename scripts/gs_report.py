@@ -16,6 +16,15 @@ from gs_common import add_common_args, load, results_dir, segments, work_dir
 from PIL import Image, ImageDraw
 
 BLUE, ORANGE, GRID, INK = "#257de0", "#f47230", "#e3e3e3", "#3a3a3a"
+KITTI_CREDIT = "Derived from KITTI raw data (Geiger et al., IJRR 2013), CC BY-NC-SA 3.0"
+
+
+def save_with_credit(im: np.ndarray, path) -> None:
+    """Save a figure made from KITTI images with the dataset licence credit in a footer strip."""
+    w = im.shape[1]
+    foot = Image.new("RGB", (w, 16), (0, 0, 0))
+    ImageDraw.Draw(foot).text((4, 2), KITTI_CREDIT, fill=(255, 255, 255))
+    Image.fromarray(np.concatenate([np.asarray(im, dtype=np.uint8), np.asarray(foot)], axis=0)).save(path, optimize=True)
 
 
 def read_csv(p):
@@ -218,7 +227,7 @@ def fig_recon(seg, wd, raw, path):
     for i, t in enumerate(("real (held-out)", "3DGS render", "|error| x3")):
         dr.rectangle([2, i * h + 2, 8 + 7 * len(t), i * h + 16], fill=(0, 0, 0))
         dr.text((5, i * h + 4), t, fill=(255, 255, 255))
-    pil.save(path, optimize=True)
+    save_with_credit(np.asarray(pil), path)
 
 
 def fig_offsets(wd, raw, names, path, scale=0.6):
@@ -232,7 +241,7 @@ def fig_offsets(wd, raw, names, path, scale=0.6):
         tiles.append(np.asarray(im))
     cols = 2
     rows = [np.concatenate(tiles[i : i + cols] + [np.zeros_like(tiles[0])] * (cols - len(tiles[i : i + cols])), axis=1) for i in range(0, len(tiles), cols)]
-    Image.fromarray(np.concatenate(rows, axis=0)).save(path, optimize=True)
+    save_with_credit(np.concatenate(rows, axis=0), path)
 
 
 def fig_detections(seg, wd, raw, path):
@@ -250,7 +259,7 @@ def fig_detections(seg, wd, raw, path):
         d.rectangle([2, 2, 150, 15], fill=(0, 0, 0))
         d.text((5, 3), f"{'real' if kind == 'real_down' else '3DGS render'}: vehicles >= 0.5", fill=(255, 255, 255))
         out.append(np.asarray(im))
-    Image.fromarray(np.concatenate(out, axis=0)).save(path, optimize=True)
+    save_with_credit(np.concatenate(out, axis=0), path)
 
 
 def main():
