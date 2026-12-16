@@ -1,0 +1,12 @@
+{
+  "env": {
+    "python": "3.12.3",
+    "torch": "2.15.0+cu132",
+    "cuda": "13.2",
+    "numpy": "2.5.5",
+    "gsplat": "1.5.3",
+    "torchvision": "0.29.2+cu132",
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+  },
+  "detector": "torchvision fasterrcnn_resnet50_fpn_v2 COCO_V1 (avp.detector2d.CameraDetector)"
+}

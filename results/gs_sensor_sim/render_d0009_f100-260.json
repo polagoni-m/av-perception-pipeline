@@ -1,0 +1,20 @@
+{
+  "renders": 1053,
+  "elapsed_s": 67.23691439628601,
+  "raster_ms_mean_100": 9.135265950026223,
+  "gaussians": 750912,
+  "ms_per_render_incl_metrics": 63.852720224393174,
+  "image_size": [
+    621,
+    188
+  ],
+  "env": {
+    "python": "3.12.3",
+    "torch": "2.15.0+cu132",
+    "cuda": "13.2",
+    "numpy": "2.5.5",
+    "gsplat": "1.5.3",
+    "torchvision": "0.29.2+cu132",
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+  }
+}

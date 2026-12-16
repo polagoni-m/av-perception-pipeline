@@ -1,0 +1,4 @@
+[d0023_f000-160] 1053 renders in 70 s
+[d0023_f000-160] held-out PSNR 18.33 SSIM 0.632 LPIPS 0.169
+[d0009_f100-260] 1053 renders in 73 s
+[d0009_f100-260] held-out PSNR 21.39 SSIM 0.711 LPIPS 0.153

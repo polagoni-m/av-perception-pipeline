@@ -1,0 +1,37 @@
+[d0023_f000-160] detections real_full/real_pose: 2060
+[d0023_f000-160] detections real_down/real_pose: 1734
+[d0023_f000-160] detections render/real_pose: 1578
+[d0023_f000-160] detections render/lat+0.5m: 1605
+[d0023_f000-160] detections render/lat-0.5m: 1659
+[d0023_f000-160] detections render/lat+1.0m: 1620
+[d0023_f000-160] detections render/lat-1.0m: 1610
+[d0023_f000-160] detections render/lat+2.0m: 1598
+[d0023_f000-160] detections render/lat-2.0m: 1650
+[d0023_f000-160] detections render/yaw+2.5deg: 1625
+[d0023_f000-160] detections render/yaw-2.5deg: 1564
+[d0023_f000-160] detections render/yaw+5.0deg: 1642
+[d0023_f000-160] detections render/yaw-5.0deg: 1586
+[d0023_f000-160] detections render/yaw+10.0deg: 1779
+[d0023_f000-160] detections render/yaw-10.0deg: 1533
+[d0009_f100-260] detections real_full/real_pose: 1639
+[d0009_f100-260] detections real_down/real_pose: 1437
+[d0009_f100-260] detections render/real_pose: 1460
+[d0009_f100-260] detections render/lat+0.5m: 1437
+[d0009_f100-260] detections render/lat-0.5m: 1482
+[d0009_f100-260] detections render/lat+1.0m: 1498
+[d0009_f100-260] detections render/lat-1.0m: 1509
+[d0009_f100-260] detections render/lat+2.0m: 1419
+[d0009_f100-260] detections render/lat-2.0m: 1534
+[d0009_f100-260] detections render/yaw+2.5deg: 1444
+[d0009_f100-260] detections render/yaw-2.5deg: 1431
+[d0009_f100-260] detections render/yaw+5.0deg: 1472
+[d0009_f100-260] detections render/yaw-5.0deg: 1411
+[d0009_f100-260] detections render/yaw+10.0deg: 1511
+[d0009_f100-260] detections render/yaw-10.0deg: 1383
+real_full  all     AP50 0.8980 (gt 96, det 332)
+real_full  static  AP50 0.8879 (gt 64, det 298)
+real_down  all     AP50 0.9133 (gt 96, det 347)
+real_down  static  AP50 0.9067 (gt 64, det 313)
+render     all     AP50 0.8758 (gt 96, det 389)
+render     static  AP50 0.8736 (gt 64, det 353)
+agreement  pseudo  AP50 0.8238 (gt 492, det 606)

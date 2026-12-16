@@ -1,0 +1,68 @@
+[d0023_f000-160] frames 81 (train 61, test 20), image 621x188, init {'lidar_points_raw': 1145694, 'lidar_points_voxel': 300000, 'moving_points_removed': 40959, 'sky_points': 20000, 'sky_radius_m': np.float64(188.4954857400003)}
+[d0023_f000-160] step=0 loss=0.373 l1=0.1879 depth_loss=1.419 train_psnr_batch=11.56 gaussians=320000 peak_mem_mb=398.5 elapsed_s=0.9276
+[d0023_f000-160] step=500 loss=0.1553 l1=0.06747 depth_loss=0.3476 train_psnr_batch=18.78 gaussians=320000 peak_mem_mb=432.8 elapsed_s=23.84
+[d0023_f000-160] step=1000 loss=0.1595 l1=0.06867 depth_loss=0.4004 train_psnr_batch=18.35 gaussians=391719 peak_mem_mb=720.2 elapsed_s=39.51
+[d0023_f000-160] step=1500 loss=0.1679 l1=0.08121 depth_loss=0.2409 train_psnr_batch=17.56 gaussians=503450 peak_mem_mb=908.6 elapsed_s=58.06
+[d0023_f000-160] step=2000 loss=0.1314 l1=0.06763 depth_loss=0.2357 train_psnr_batch=18.73 gaussians=637903 peak_mem_mb=1136 elapsed_s=87.07
+[d0023_f000-160] step=2500 loss=0.09725 l1=0.04635 depth_loss=0.1885 train_psnr_batch=21.88 gaussians=779088 peak_mem_mb=1390 elapsed_s=111.6
+[d0023_f000-160] step 2600: 807733 Gaussians >= cap 800000, growth stopped
+[d0023_f000-160] step=3000 loss=0.1099 l1=0.05783 depth_loss=0.2211 train_psnr_batch=20.27 gaussians=802407 peak_mem_mb=1437 elapsed_s=145.4
+[d0023_f000-160] step=3500 loss=0.1593 l1=0.07386 depth_loss=0.4136 train_psnr_batch=18.63 gaussians=798083 peak_mem_mb=1437 elapsed_s=174
+[d0023_f000-160] step=4000 loss=0.1316 l1=0.05936 depth_loss=0.3244 train_psnr_batch=19.86 gaussians=794305 peak_mem_mb=1437 elapsed_s=205.3
+[d0023_f000-160] step=4500 loss=0.1171 l1=0.05837 depth_loss=0.2079 train_psnr_batch=19.82 gaussians=790486 peak_mem_mb=1437 elapsed_s=231.1
+[d0023_f000-160] step=5000 loss=0.09984 l1=0.04836 depth_loss=0.2751 train_psnr_batch=20.82 gaussians=786698 peak_mem_mb=1437 elapsed_s=262.9
+[d0023_f000-160] step=5500 loss=0.1213 l1=0.05736 depth_loss=0.4007 train_psnr_batch=20.35 gaussians=782937 peak_mem_mb=1437 elapsed_s=287.8
+[d0023_f000-160] step=6000 loss=0.07905 l1=0.03707 depth_loss=0.2834 train_psnr_batch=23.55 gaussians=779258 peak_mem_mb=1437 elapsed_s=318.6
+[d0023_f000-160] step=6500 loss=0.06731 l1=0.03682 depth_loss=0.1863 train_psnr_batch=23.44 gaussians=775149 peak_mem_mb=1437 elapsed_s=348.2
+[d0023_f000-160] step=7000 loss=0.07995 l1=0.04181 depth_loss=0.2181 train_psnr_batch=22.42 gaussians=771270 peak_mem_mb=1437 elapsed_s=370.9
+[d0023_f000-160] step=7500 loss=0.08262 l1=0.04588 depth_loss=0.1379 train_psnr_batch=22.24 gaussians=767136 peak_mem_mb=1437 elapsed_s=404.8
+[d0023_f000-160] step=8000 loss=0.07551 l1=0.04056 depth_loss=0.2202 train_psnr_batch=23.78 gaussians=763234 peak_mem_mb=1437 elapsed_s=440.7
+[d0023_f000-160] step=8500 loss=0.07138 l1=0.04348 depth_loss=0.1595 train_psnr_batch=22.58 gaussians=758922 peak_mem_mb=1437 elapsed_s=466
+[d0023_f000-160] step=9000 loss=0.05982 l1=0.03281 depth_loss=0.1522 train_psnr_batch=24.69 gaussians=754340 peak_mem_mb=1437 elapsed_s=496.9
+[d0023_f000-160] step=9500 loss=0.0583 l1=0.03496 depth_loss=0.1741 train_psnr_batch=24.45 gaussians=750115 peak_mem_mb=1437 elapsed_s=532.2
+[d0023_f000-160] step=10000 loss=0.07647 l1=0.03928 depth_loss=0.2361 train_psnr_batch=22.72 gaussians=746930 peak_mem_mb=1437 elapsed_s=556.9
+[d0023_f000-160] step=10500 loss=0.07471 l1=0.04188 depth_loss=0.2368 train_psnr_batch=22.56 gaussians=746930 peak_mem_mb=1437 elapsed_s=580.5
+[d0023_f000-160] step=11000 loss=0.07051 l1=0.04025 depth_loss=0.1575 train_psnr_batch=23.38 gaussians=746930 peak_mem_mb=1437 elapsed_s=616.1
+[d0023_f000-160] step=11500 loss=0.06101 l1=0.03675 depth_loss=0.1951 train_psnr_batch=23.73 gaussians=746930 peak_mem_mb=1437 elapsed_s=637.3
+[d0023_f000-160] step=12000 loss=0.06912 l1=0.03671 depth_loss=0.2738 train_psnr_batch=23.92 gaussians=746930 peak_mem_mb=1437 elapsed_s=667.1
+[d0023_f000-160] step=12500 loss=0.05072 l1=0.02892 depth_loss=0.1695 train_psnr_batch=25.43 gaussians=746930 peak_mem_mb=1437 elapsed_s=696.3
+[d0023_f000-160] step=13000 loss=0.0523 l1=0.02686 depth_loss=0.2155 train_psnr_batch=26.34 gaussians=746930 peak_mem_mb=1437 elapsed_s=718.6
+[d0023_f000-160] step=13500 loss=0.05805 l1=0.03219 depth_loss=0.1953 train_psnr_batch=25.01 gaussians=746930 peak_mem_mb=1437 elapsed_s=751.3
+[d0023_f000-160] step=14000 loss=0.06004 l1=0.03433 depth_loss=0.1472 train_psnr_batch=24.44 gaussians=746930 peak_mem_mb=1437 elapsed_s=775
+[d0023_f000-160] step=14500 loss=0.05609 l1=0.03263 depth_loss=0.1174 train_psnr_batch=24.54 gaussians=746930 peak_mem_mb=1437 elapsed_s=802.1
+[d0023_f000-160] step=14999 loss=0.05877 l1=0.0314 depth_loss=0.2364 train_psnr_batch=24.64 gaussians=746930 peak_mem_mb=1437 elapsed_s=827.8
+[d0023_f000-160] done in 828 s, 746930 Gaussians, peak 1437 MB -> train_d0023_f000-160.json
+[d0009_f100-260] frames 81 (train 61, test 20), image 621x188, init {'lidar_points_raw': 1044806, 'lidar_points_voxel': 300000, 'moving_points_removed': 66048, 'sky_points': 20000, 'sky_radius_m': np.float64(178.2858587593487)}
+[d0009_f100-260] step=0 loss=0.3758 l1=0.2058 depth_loss=1.694 train_psnr_batch=10.32 gaussians=320000 peak_mem_mb=392.2 elapsed_s=0.2251
+[d0009_f100-260] step=500 loss=0.1435 l1=0.07052 depth_loss=0.2322 train_psnr_batch=17.96 gaussians=320000 peak_mem_mb=431.8 elapsed_s=14.47
+[d0009_f100-260] step=1000 loss=0.1768 l1=0.09135 depth_loss=0.3432 train_psnr_batch=16.09 gaussians=405716 peak_mem_mb=744.1 elapsed_s=30.66
+[d0009_f100-260] step=1500 loss=0.09369 l1=0.04509 depth_loss=0.1633 train_psnr_batch=21.66 gaussians=534755 peak_mem_mb=957.2 elapsed_s=51.14
+[d0009_f100-260] step=2000 loss=0.1016 l1=0.04972 depth_loss=0.296 train_psnr_batch=20.57 gaussians=694123 peak_mem_mb=1230 elapsed_s=75.35
+[d0009_f100-260] step 2400: 823928 Gaussians >= cap 800000, growth stopped
+[d0009_f100-260] step=2500 loss=0.1172 l1=0.05556 depth_loss=0.3069 train_psnr_batch=20.55 gaussians=821786 peak_mem_mb=1452 elapsed_s=102.8
+[d0009_f100-260] step=3000 loss=0.06056 l1=0.03007 depth_loss=0.1158 train_psnr_batch=25.3 gaussians=816798 peak_mem_mb=1452 elapsed_s=130
+[d0009_f100-260] step=3500 loss=0.04069 l1=0.01998 depth_loss=0.08195 train_psnr_batch=29.34 gaussians=811689 peak_mem_mb=1452 elapsed_s=180.5
+[d0009_f100-260] step=4000 loss=0.09029 l1=0.04353 depth_loss=0.2368 train_psnr_batch=21.64 gaussians=807395 peak_mem_mb=1452 elapsed_s=232
+[d0009_f100-260] step=4500 loss=0.05593 l1=0.02835 depth_loss=0.1442 train_psnr_batch=24.77 gaussians=802920 peak_mem_mb=1452 elapsed_s=291.8
+[d0009_f100-260] step=5000 loss=0.05569 l1=0.02649 depth_loss=0.1036 train_psnr_batch=25.91 gaussians=798480 peak_mem_mb=1452 elapsed_s=341
+[d0009_f100-260] step=5500 loss=0.06062 l1=0.03037 depth_loss=0.22 train_psnr_batch=24.5 gaussians=794147 peak_mem_mb=1452 elapsed_s=379.5
+[d0009_f100-260] step=6000 loss=0.04278 l1=0.0219 depth_loss=0.08589 train_psnr_batch=28.72 gaussians=789342 peak_mem_mb=1452 elapsed_s=401.7
+[d0009_f100-260] step=6500 loss=0.04587 l1=0.02385 depth_loss=0.1043 train_psnr_batch=26.78 gaussians=784681 peak_mem_mb=1452 elapsed_s=424.8
+[d0009_f100-260] step=7000 loss=0.07466 l1=0.04256 depth_loss=0.2143 train_psnr_batch=22.53 gaussians=780036 peak_mem_mb=1452 elapsed_s=453.4
+[d0009_f100-260] step=7500 loss=0.08449 l1=0.04968 depth_loss=0.228 train_psnr_batch=21.48 gaussians=774880 peak_mem_mb=1452 elapsed_s=479.3
+[d0009_f100-260] step=8000 loss=0.04869 l1=0.02672 depth_loss=0.1643 train_psnr_batch=25.91 gaussians=770259 peak_mem_mb=1452 elapsed_s=504.2
+[d0009_f100-260] step=8500 loss=0.05549 l1=0.02988 depth_loss=0.1156 train_psnr_batch=25.99 gaussians=765211 peak_mem_mb=1452 elapsed_s=533.8
+[d0009_f100-260] step=9000 loss=0.05179 l1=0.02541 depth_loss=0.2047 train_psnr_batch=27.41 gaussians=759896 peak_mem_mb=1452 elapsed_s=556
+[d0009_f100-260] step=9500 loss=0.04796 l1=0.0248 depth_loss=0.1105 train_psnr_batch=27.22 gaussians=754817 peak_mem_mb=1452 elapsed_s=587.3
+[d0009_f100-260] step=10000 loss=0.04359 l1=0.02374 depth_loss=0.1684 train_psnr_batch=27.7 gaussians=750912 peak_mem_mb=1452 elapsed_s=609.3
+[d0009_f100-260] step=10500 loss=0.0482 l1=0.02524 depth_loss=0.09691 train_psnr_batch=26.38 gaussians=750912 peak_mem_mb=1452 elapsed_s=644.2
+[d0009_f100-260] step=11000 loss=0.08245 l1=0.04616 depth_loss=0.2226 train_psnr_batch=22.08 gaussians=750912 peak_mem_mb=1452 elapsed_s=665.9
+[d0009_f100-260] step=11500 loss=0.06372 l1=0.03694 depth_loss=0.204 train_psnr_batch=23.44 gaussians=750912 peak_mem_mb=1452 elapsed_s=700
+[d0009_f100-260] step=12000 loss=0.052 l1=0.03335 depth_loss=0.1491 train_psnr_batch=24.64 gaussians=750912 peak_mem_mb=1452 elapsed_s=743.7
+[d0009_f100-260] step=12500 loss=0.06257 l1=0.02973 depth_loss=0.291 train_psnr_batch=25.87 gaussians=750912 peak_mem_mb=1452 elapsed_s=772.8
+[d0009_f100-260] step=13000 loss=0.05187 l1=0.02661 depth_loss=0.164 train_psnr_batch=25.2 gaussians=750912 peak_mem_mb=1452 elapsed_s=793.7
+[d0009_f100-260] step=13500 loss=0.03454 l1=0.02115 depth_loss=0 train_psnr_batch=27.82 gaussians=750912 peak_mem_mb=1452 elapsed_s=822.1
+[d0009_f100-260] step=14000 loss=0.05511 l1=0.03314 depth_loss=0.1922 train_psnr_batch=24.41 gaussians=750912 peak_mem_mb=1452 elapsed_s=852.5
+[d0009_f100-260] step=14500 loss=0.05478 l1=0.02872 depth_loss=0.1244 train_psnr_batch=24.62 gaussians=750912 peak_mem_mb=1452 elapsed_s=876.7
+[d0009_f100-260] step=14999 loss=0.05975 l1=0.02972 depth_loss=0.2183 train_psnr_batch=24.64 gaussians=750912 peak_mem_mb=1452 elapsed_s=898.9
+[d0009_f100-260] done in 899 s, 750912 Gaussians, peak 1452 MB -> train_d0009_f100-260.json

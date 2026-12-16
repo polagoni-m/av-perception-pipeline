@@ -1,0 +1,51 @@
+drive 0009: 447 frames, path 332 m, mean speed 7.5 m/s, 98 tracklets
+  frames [  0, 160]  path   173 m  objects  61  vehicles  58  moving  11
+  frames [ 50, 210]  path   134 m  objects  53  vehicles  50  moving   9
+  frames [100, 260]  path   109 m  objects  45  vehicles  43  moving   7
+  frames [150, 310]  path   107 m  objects  40  vehicles  38  moving   7
+  frames [200, 360]  path   131 m  objects  38  vehicles  37  moving   8
+  frames [250, 410]  path   119 m  objects  33  vehicles  32  moving   7
+  frames [300, 446]  path    71 m  objects  22  vehicles  21  moving   7
+  frames [350, 446]  path    21 m  objects   9  vehicles   8  moving   7
+drive 0014: 314 frames, path 403 m, mean speed 12.9 m/s, 41 tracklets
+  frames [  0, 160]  path   175 m  objects  21  vehicles  19  moving  20
+  frames [ 50, 210]  path   210 m  objects  26  vehicles  19  moving  20
+  frames [100, 260]  path   228 m  objects  26  vehicles  18  moving  20
+  frames [150, 310]  path   237 m  objects  24  vehicles  16  moving  16
+  frames [200, 313]  path   172 m  objects  19  vehicles  11  moving  10
+drive 0017: 114 frames, path 0 m, mean speed 0.0 m/s, 4 tracklets
+  frames [  0, 113]  path     0 m  objects   4  vehicles   4  moving   4
+drive 0023: 474 frames, path 414 m, mean speed 8.8 m/s, 167 tracklets
+  frames [  0, 160]  path   115 m  objects  44  vehicles  41  moving   2
+  frames [ 50, 210]  path   137 m  objects  61  vehicles  54  moving   2
+  frames [100, 260]  path   149 m  objects  80  vehicles  72  moving   2
+  frames [150, 310]  path   155 m  objects  81  vehicles  73  moving   5
+  frames [200, 360]  path   155 m  objects  70  vehicles  68  moving   7
+  frames [250, 410]  path   153 m  objects  73  vehicles  70  moving   8
+  frames [300, 460]  path   151 m  objects  66  vehicles  64  moving   3
+  frames [350, 473]  path   115 m  objects  53  vehicles  52  moving   0
+drive 0032: 390 frames, path 579 m, mean speed 14.9 m/s, 28 tracklets
+  frames [  0, 160]  path   269 m  objects  15  vehicles  14  moving  12
+  frames [ 50, 210]  path   251 m  objects  11  vehicles  11  moving   9
+  frames [100, 260]  path   221 m  objects  12  vehicles  12  moving  11
+  frames [150, 310]  path   201 m  objects  10  vehicles  10  moving   9
+  frames [200, 360]  path   212 m  objects  14  vehicles  14  moving  13
+  frames [250, 389]  path   202 m  objects  12  vehicles  12  moving   9
+  frames [300, 389]  path   139 m  objects  10  vehicles  10  moving   9
+drive 0039: 395 frames, path 298 m, mean speed 7.6 m/s, 44 tracklets
+  frames [  0, 160]  path   131 m  objects  28  vehicles  26  moving   4
+  frames [ 50, 210]  path   144 m  objects  30  vehicles  28  moving   2
+  frames [100, 260]  path   134 m  objects  28  vehicles  26  moving   1
+  frames [150, 310]  path   122 m  objects  24  vehicles  21  moving   2
+  frames [200, 360]  path   108 m  objects  16  vehicles  14  moving   1
+  frames [250, 394]  path    92 m  objects  13  vehicles  11  moving   1
+  frames [300, 394]  path    58 m  objects   9  vehicles   7  moving   1
+drive 0093: 433 frames, path 596 m, mean speed 13.8 m/s, 66 tracklets
+  frames [  0, 160]  path   185 m  objects  20  vehicles  15  moving  20
+  frames [ 50, 210]  path   208 m  objects  26  vehicles  20  moving  25
+  frames [100, 260]  path   240 m  objects  25  vehicles  19  moving  24
+  frames [150, 310]  path   268 m  objects  34  vehicles  28  moving  34
+  frames [200, 360]  path   266 m  objects  40  vehicles  35  moving  40
+  frames [250, 410]  path   264 m  objects  38  vehicles  36  moving  38
+  frames [300, 432]  path   205 m  objects  28  vehicles  26  moving  28
+  frames [350, 432]  path   114 m  objects  19  vehicles  18  moving  19
