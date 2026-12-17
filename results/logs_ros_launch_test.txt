@@ -1,8 +1,8 @@
 Finished <<< av_perception_ros [1.47s]
 
 Summary: 1 package finished [1.65s]
-wrote 5 frames to /home/mayank/verify-av/work/bags/synthetic
-wrote 10 frames to /home/mayank/verify-av/work/bags/kitti_0009
+wrote 5 frames to ~/verify-av/work/bags/synthetic
+wrote 10 frames to ~/verify-av/work/bags/kitti_0009
 == launch test: synthetic bag ==
 ============================== 1 passed in 7.58s ===============================
 == launch test: KITTI bag (10 test frames, pretrained model) ==
