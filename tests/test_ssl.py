@@ -225,3 +225,32 @@ def test_detector_builds_and_runs_on_cpu():
     assert set(losses) == {"classification", "bbox_regression", "bbox_ctrness"}
     with pytest.raises(RuntimeError, match="mismatch"):
         build_detector("ssl", ssl_state={"not_a_key": torch.zeros(1)})
+
+
+# ---------------------------------------------------------------- SimCLR
+
+
+def test_nt_xent_low_for_matching_pairs_and_high_for_random():
+    from avp.ssl.simclr import contrastive_stats, nt_xent
+
+    torch.manual_seed(0)
+    z = torch.randn(16, 32)
+    good = nt_xent(z, z + 0.01 * torch.randn_like(z), temperature=0.1)
+    bad = nt_xent(z, torch.randn(16, 32), temperature=0.1)
+    assert good < 0.5 < bad
+    st = contrastive_stats(z, z)
+    assert st["pos_top1"] == 1.0 and abs(st["neg_cos"]) < 0.3
+
+
+def test_nt_xent_constant_embeddings_give_log_2n_minus_1():
+    from avp.ssl.simclr import contrastive_stats, nt_xent
+
+    z = torch.ones(8, 4)  # complete collapse: every pair looks alike, loss = log(2N - 1)
+    assert math.isclose(float(nt_xent(z, z, 0.5)), math.log(15), rel_tol=1e-5)
+    assert math.isclose(contrastive_stats(z, z)["neg_cos"], 1.0, rel_tol=1e-5)
+
+
+def test_projection_head_shape():
+    from avp.ssl.simclr import ProjectionHead
+
+    assert ProjectionHead(512, 64, 16)(torch.randn(4, 512)).shape == (4, 16)
