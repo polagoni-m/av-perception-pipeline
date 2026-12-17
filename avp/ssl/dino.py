@@ -29,17 +29,18 @@ def resnet18_backbone() -> nn.Module:
 
 
 class DINOHead(nn.Module):
-    """3-layer MLP -> L2-normalised bottleneck -> weight-normalised linear layer to ``out_dim`` prototypes."""
+    """3-layer MLP (optionally with BatchNorm) -> L2-normalised bottleneck -> weight-normalised linear layer to ``out_dim`` prototypes."""
 
-    def __init__(self, in_dim: int, out_dim: int = 4096, hidden_dim: int = 1024, bottleneck_dim: int = 256, norm_last_layer: bool = True):
+    def __init__(self, in_dim: int, out_dim: int = 4096, hidden_dim: int = 1024, bottleneck_dim: int = 256, norm_last_layer: bool = True, use_bn: bool = True):
         super().__init__()
-        self.mlp = nn.Sequential(
-            nn.Linear(in_dim, hidden_dim),
-            nn.GELU(),
-            nn.Linear(hidden_dim, hidden_dim),
-            nn.GELU(),
-            nn.Linear(hidden_dim, bottleneck_dim),
-        )
+
+        def block(i, o):
+            # BatchNorm in the MLP is the ``use_bn_in_head`` option of the reference DINO code. Without it, a
+            # randomly initialised ResNet-18 + MLP maps all crops to almost the same point, the centred teacher
+            # output is then nearly uniform, and training stays at the uniform solution (seen in a pilot run).
+            return [nn.Linear(i, o)] + ([nn.BatchNorm1d(o)] if use_bn else []) + [nn.GELU()]
+
+        self.mlp = nn.Sequential(*block(in_dim, hidden_dim), *block(hidden_dim, hidden_dim), nn.Linear(hidden_dim, bottleneck_dim))
         for m in self.mlp:
             if isinstance(m, nn.Linear):
                 nn.init.trunc_normal_(m.weight, std=0.02)
