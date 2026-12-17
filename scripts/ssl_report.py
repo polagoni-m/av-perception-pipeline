@@ -54,12 +54,19 @@ def main() -> None:
 
     # pretraining compute
     lines += ["## Pretraining runs (compute actually used)", ""]
-    lines += ["| run | frames | drives | steps | epochs | images seen | crops | wall clock (h) | GPU | peak mem (GB) | final teacher entropy / log K |",
-              "|---|---:|---:|---:|---:|---:|---|---:|---|---:|---:|"]  # fmt: skip
+    lines += [
+        "| run | method | frames | drives | steps | batch | epochs | images seen | crops | wall clock (h) | GPU | peak mem (GB) | final diagnostic |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---|---:|---|---:|---|",
+    ]
     for n, p in pre.items():
         f = p["final"]
+        if "entropy" in f:
+            diag = f"teacher entropy {f['entropy']:.2f} (log K = {f['log_k']:.2f})"
+        else:
+            diag = f"loss {f['loss']:.2f}, positive top-1 {f['pos_top1']:.2f}"
+        method = p["args"].get("method", "dino")
         lines.append(
-            f"| {n} | {p['frames']} | {p['n_drives']} | {p['steps']} | {p['epochs']} | {p['images_seen']} | {p['crops']} | {p['gpu_hours']:.2f} | {p['gpu']} | {p['peak_mem_gb']} | {f['entropy']:.2f} / {f['log_k']:.2f} |"
+            f"| {n} | {method} | {p['frames']} | {p['n_drives']} | {p['steps']} | {p['args']['batch']} | {p['epochs']} | {p['images_seen']} | {p['crops']} | {p['gpu_hours']:.2f} | {p['gpu']} | {p['peak_mem_gb']} | {diag} |"
         )
     pre_h = sum(p["gpu_hours"] for p in pre.values())
     ft_h = sum(r["train_s"] for r in ft) / 3600
@@ -155,7 +162,7 @@ def figures(groups, pre, fracs, main_tag) -> None:
         for init, col, name in (
             ("random", "#888888", "random init"),
             ("imagenet", "#1f77b4", "ImageNet-supervised"),
-            (main_tag, "#d62728", "DINO SSL (KITTI)"),
+            (main_tag, "#d62728", f"SSL on KITTI ({main_tag})"),
         ):
             xs, ys, es = [], [], []
             for fr in fracs:
@@ -184,14 +191,18 @@ def figures(groups, pre, fracs, main_tag) -> None:
             rows = list(csv.DictReader(open(p)))
             st = [int(r["step"]) for r in rows]
             name = p.stem[: -len("_log")]
-            axes[0].plot(st, [float(r["loss"]) for r in rows], label=name)
-            axes[1].plot(st, [float(r["teacher_entropy"]) for r in rows], label=name)
-        axes[0].set_ylabel("DINO loss")
-        axes[1].set_ylabel("teacher entropy (nats)")
+            if "teacher_entropy" in rows[0]:
+                axes[1].plot(st, [float(r["teacher_entropy"]) for r in rows], label=f"{name}: teacher entropy")
+                axes[1].plot(st, [float(r["loss"]) for r in rows], "--", label=f"{name}: loss")
+                axes[1].axhline(np.log(4096), color="k", lw=0.8, ls=":", label="log K (uniform)")
+            else:
+                axes[0].plot(st, [float(r["loss"]) for r in rows], label=name)
+        axes[0].set_ylabel("SimCLR NT-Xent loss")
+        axes[1].set_ylabel("DINO (nats)")
         for ax in axes:
             ax.set_xlabel("step")
             ax.grid(alpha=0.3)
-        axes[0].legend(fontsize=7)
+            ax.legend(fontsize=7)
         fig.tight_layout()
         fig.savefig(fig_dir / "pretrain_curves.png", dpi=110)
         plt.close(fig)
