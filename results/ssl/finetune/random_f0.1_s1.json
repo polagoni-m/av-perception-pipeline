@@ -1,0 +1,124 @@
+{
+ "name": "random_f0.1_s1",
+ "init": "random",
+ "pretrain": "random",
+ "freeze": false,
+ "fraction": 0.1,
+ "seed": 1,
+ "train_frames": 73,
+ "test_frames": 550,
+ "steps": 1200,
+ "batch": 8,
+ "lr": 0.01,
+ "train_s": 211.1,
+ "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+ "final_losses": {
+  "classification": 0.0002814054605551064,
+  "bbox_regression": 0.03649453818798065,
+  "bbox_ctrness": 0.597913920879364
+ },
+ "headline": {
+  "car_0.7_mod": 5.539262947037084,
+  "car_0.5_mod": 28.402596507536217,
+  "pedestrian_0.5_mod": 0.0,
+  "cyclist_0.5_mod": 0.0006684491978609626
+ },
+ "ap": [
+  {
+   "class": "Car",
+   "metric": "2d",
+   "iou": 0.7,
+   "difficulty": "easy",
+   "ap": 7.540761896673728,
+   "num_gt": 344
+  },
+  {
+   "class": "Car",
+   "metric": "2d",
+   "iou": 0.7,
+   "difficulty": "moderate",
+   "ap": 5.539262947037084,
+   "num_gt": 950
+  },
+  {
+   "class": "Car",
+   "metric": "2d",
+   "iou": 0.7,
+   "difficulty": "hard",
+   "ap": 5.184236553685179,
+   "num_gt": 1214
+  },
+  {
+   "class": "Car",
+   "metric": "2d",
+   "iou": 0.5,
+   "difficulty": "easy",
+   "ap": 28.587003419718194,
+   "num_gt": 344
+  },
+  {
+   "class": "Car",
+   "metric": "2d",
+   "iou": 0.5,
+   "difficulty": "moderate",
+   "ap": 28.402596507536217,
+   "num_gt": 950
+  },
+  {
+   "class": "Car",
+   "metric": "2d",
+   "iou": 0.5,
+   "difficulty": "hard",
+   "ap": 26.69613963620383,
+   "num_gt": 1214
+  },
+  {
+   "class": "Pedestrian",
+   "metric": "2d",
+   "iou": 0.5,
+   "difficulty": "easy",
+   "ap": 0.0,
+   "num_gt": 5
+  },
+  {
+   "class": "Pedestrian",
+   "metric": "2d",
+   "iou": 0.5,
+   "difficulty": "moderate",
+   "ap": 0.0,
+   "num_gt": 49
+  },
+  {
+   "class": "Pedestrian",
+   "metric": "2d",
+   "iou": 0.5,
+   "difficulty": "hard",
+   "ap": 0.011002901061287528,
+   "num_gt": 79
+  },
+  {
+   "class": "Cyclist",
+   "metric": "2d",
+   "iou": 0.5,
+   "difficulty": "easy",
+   "ap": 0.0007867820613690008,
+   "num_gt": 22
+  },
+  {
+   "class": "Cyclist",
+   "metric": "2d",
+   "iou": 0.5,
+   "difficulty": "moderate",
+   "ap": 0.0006684491978609626,
+   "num_gt": 28
+  },
+  {
+   "class": "Cyclist",
+   "metric": "2d",
+   "iou": 0.5,
+   "difficulty": "hard",
+   "ap": 0.006681812107443539,
+   "num_gt": 41
+  }
+ ]
+}
