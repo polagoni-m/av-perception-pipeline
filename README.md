@@ -139,6 +139,93 @@ From [`results/accuracy_drift.md`](results/accuracy_drift.md). Box-level columns
 
 [`results/figures/bev_example.png`](results/figures/bev_example.png) shows a bird's-eye view of detections against tracklets. [`results/ros/ros_annotated_image.png`](results/ros/ros_annotated_image.png) is the last annotated image published by the ROS node during the launch test on a 10-frame KITTI bag. That test received 10 `Detection3DArray` and 10 image messages, containing 81 Car, 2 Pedestrian and 1 Cyclist detections ([`results/ros/ros_launch_test_summary.json`](results/ros/ros_launch_test_summary.json)).
 
+## Self-supervised pretraining study (camera, 2D detection)
+
+Does pretraining a backbone on *unlabelled* driving frames help a camera detector when labels are scarce? This study pretrains a ResNet-18 with self-supervised learning on KITTI raw camera frames, then fine-tunes the same FCOS detector from three starting points and compares them on held-out drives. Code: `avp/ssl/`, `scripts/ssl_*.py`, `configs/ssl.yaml`. All numbers: [`results/ssl/RESULTS.md`](results/ssl/RESULTS.md) (written by `scripts/ssl_report.py` from one JSON file per run).
+
+**Scale, stated plainly.** 4,757 unlabelled frames (32 drives, one city, one day), ResNet-18 at 160 px crops, one RTX 4050 Laptop GPU (6 GB). Pretraining used 1.97 GPU-hours for all 6 runs; the 46 fine-tuning runs used 2.64 GPU-hours (training loops, evaluation excluded). This is a small study; it says nothing about SSL at the scale of millions of frames.
+
+### Setup
+
+| Part | What | Notes |
+|---|---|---|
+| Unlabelled data | Camera 2 of 28 extra KITTI raw drives (every 3rd frame, 4,024 frames) + the 4 downstream-train drives (733 frames, labels not used) = **4,757 frames** | `scripts/ssl_fetch_unlabeled.py` reads only `image_02` PNGs out of the raw zips with HTTP range requests. Frames are cached at 848×256. |
+| Main method | **SimCLR** (NT-Xent, τ = 0.2), batch 256, 2 × 160 px crops, AdamW lr 1e-3, 3,000 steps (161 epochs, 0.36 GPU-h) | Augmentations run batched on the GPU (`avp/ssl/augment.py`: `roi_align` random-resized crops, flip, colour jitter, grayscale, blur, solarise). |
+| Comparison method | **DINO** (EMA teacher, centring + sharpening, 2 × 160 px + 4 × 96 px multi-crop, K = 4096), batch 128, 3,000 steps (81 epochs, 0.34 GPU-h) | See "What did not work" below. |
+| Downstream task | 2D detection, FCOS with ResNet-18-FPN (torchvision); labels = KITTI raw tracklets projected into camera 2 | Only the ResNet-18 trunk changes between runs. Same recipe and same 1,200 SGD steps (batch 8) for every init and label fraction. |
+| Split | **By drive.** Train: drives 0009, 0017, 0023, 0093 (733 frames). Test: 0014, 0032, 0039 (550 frames). | Test drives are never used for pretraining; `check_drive_disjoint` runs in every script and in the tests. Counts per class: [`results/ssl/data_summary.md`](results/ssl/data_summary.md). |
+| Metric | KITTI AP\|R40, Moderate, on 2D boxes (`avp/eval/kitti_ap.py`, `"2d"` overlap) | Car at IoU 0.7 (KITTI standard) and 0.5. |
+| Baselines | random init; ImageNet-supervised (torchvision `ResNet18_Weights.IMAGENET1K_V1`) | |
+| Seeds | 3 per cell (mean ± sample std); the seed changes the label subset, the head init and the batch order | |
+
+### Results: initialisation and label efficiency (Car, Moderate, 3 seeds)
+
+| init | labels (train frames) | Car AP@0.7 | Car AP@0.5 |
+|---|---:|---:|---:|
+| random | 1% (7) | 0.0 ± 0.0 | 0.8 ± 0.3 |
+| ImageNet-supervised | 1% (7) | 2.1 ± 0.9 | 17.0 ± 7.3 |
+| SimCLR on KITTI | 1% (7) | 0.5 ± 0.2 | 5.3 ± 2.4 |
+| random | 10% (73) | 9.7 ± 3.6 | 35.3 ± 5.9 |
+| ImageNet-supervised | 10% (73) | 46.4 ± 0.9 | 82.5 ± 2.8 |
+| SimCLR on KITTI | 10% (73) | **22.9 ± 0.5** | 44.9 ± 1.0 |
+| random | 100% (733) | 35.9 ± 1.0 | 70.4 ± 1.6 |
+| ImageNet-supervised | 100% (733) | 66.4 ± 2.7 | 86.6 ± 1.0 |
+| SimCLR on KITTI | 100% (733) | 39.0 ± 3.4 | 59.6 ± 1.7 |
+
+![label efficiency](results/ssl/figures/label_efficiency.png)
+
+What this shows:
+
+* **ImageNet-supervised initialisation wins everywhere**, by a wide margin. SSL on 4.8k driving frames does not replace 1.28M labelled ImageNet images.
+* **SimCLR beats random init on the strict metric (Car AP@0.7) at every label fraction**, most clearly at 10% labels: 22.9 ± 0.5 vs 9.7 ± 3.6, which closes 36% of the random → ImageNet gap. At 100% labels the gain is small (39.0 vs 35.9, 10% of the gap) and within about one std.
+* **On the loose metric (AP@0.5) the picture is mixed**: SimCLR is ahead of random at 1% and 10% labels but *behind* random at 100% labels (59.6 vs 70.4). So the SSL features help localise tightly when labels are scarce, but with all labels the randomly initialised network finds more cars. I have not isolated why (candidate causes: feature statistics after SimCLR's projection head, too short a fine-tuning schedule to move away from the SSL solution).
+* Pedestrian and Cyclist APs are near 0 for almost every run (the train drives contain about a dozen pedestrian and cyclist tracks); they are reported in `RESULTS.md` but say nothing.
+
+Frozen trunk (only FPN + heads trained, 100% labels, **1 seed**): random 19.2, SimCLR 26.5, DINO 23.0, ImageNet 44.0 Car AP@0.7. The SSL features are better than random features, and far from ImageNet features.
+
+### Ablations (fine-tuned at 10% labels, 3 seeds, Car AP@0.7 / AP@0.5)
+
+| pretraining run | frames (drives) | steps | Car AP@0.7 | Car AP@0.5 |
+|---|---:|---:|---:|---:|
+| SimCLR, 25% of the drives | 1,221 (8) | 3,000 | 17.8 ± 2.5 | 45.2 ± 3.4 |
+| SimCLR, 50% of the drives | 2,387 (17) | 3,000 | 20.2 ± 1.5 | 52.4 ± 1.7 |
+| SimCLR, all drives (main) | 4,757 (32) | 3,000 | 22.9 ± 0.5 | 44.9 ± 1.0 |
+| SimCLR, all drives, shorter schedule | 4,757 (32) | 1,000 | 24.1 ± 3.8 | 53.0 ± 1.1 |
+| SimCLR, no colour jitter / grayscale | 4,757 (32) | 3,000 | 18.3 ± 0.9 | 50.4 ± 4.6 |
+| DINO, all drives | 4,757 (32) | 3,000 | 19.6 ± 3.4 | 52.3 ± 4.9 |
+| (random init, for reference) | — | — | 9.7 ± 3.6 | 35.3 ± 5.9 |
+
+* **Data amount** (whole drives removed, same number of steps): AP@0.7 rises 17.8 → 20.2 → 22.9 from 25% to 100% of the drives. The trend is in the expected direction, but neighbouring points are within about 1–2 std of each other; three points and three seeds do not establish a scaling law.
+* **Schedule length**: 1,000 steps did as well as 3,000 steps (24.1 ± 3.8 vs 22.9 ± 0.5). Lower pretraining loss did not translate into a better detector here.
+* **Colour augmentation**: without colour jitter/grayscale the contrastive task gets easy (final positive top-1 0.80 vs 0.52; lower loss) and AP@0.7 drops to 18.3 ± 0.9. The AP@0.5 column does not show the same drop.
+* **Method**: DINO ended up between random and SimCLR on AP@0.7.
+* Every SSL variant is above random init on both metrics at 10% labels, and every one is far below ImageNet.
+
+### What did not work (and what it taught)
+
+* **DINO collapsed to the uniform solution at first.** With a plain MLP head, the teacher's output entropy climbed to log K (8.32 nats) within 300 steps and stayed there: after a randomly initialised ResNet + MLP all crops map to nearly the same vector, so after centring the teacher temperature has nothing to sharpen. Adding BatchNorm to the head MLP (the reference implementation's `use_bn_in_head` option) let it escape, but slowly: the loss stayed on the plateau for about 20 epochs and the teacher entropy ended at 7.18 nats after 3,000 steps (`results/ssl/figures/pretrain_curves.png`). Those short pilot runs (a few minutes each, not in the tables) are why SimCLR, which cannot collapse this way, became the main method. The DINO run in the tables uses the BatchNorm head and the same settings as its pilot; its result is reported as is.
+* **Driving frames are a hard case for image-level contrastive learning**: many frames in a batch look alike (road, sky, parked cars), so many negatives are near-duplicates of the positive. Even at the end, a frame's nearest embedding in the batch is its own second view only about half the time (`pos_top1` 0.52).
+
+### Limitations
+
+* Small scale: 4,757 frames, ResNet-18, 160 px crops, 1.97 GPU-hours of pretraining on a laptop GPU. ImageNet weights saw 1.28M labelled images.
+* Labels are projected 3D tracklet boxes, not hand-drawn 2D boxes, and only 3 test drives (550 frames, 1,665 car boxes before filtering) from the same day. Pedestrian and cyclist results are not usable.
+* One fine-tuning recipe, chosen before the runs and not tuned per init. A schedule tuned for SSL init (e.g. a lower trunk learning rate) might change the ranking against random init at 100% labels.
+* The frozen-trunk rows have one seed.
+* The 1,200-step fine-tuning budget repeats the 7 frames of the 1% subset hundreds of times; at 1% every init overfits.
+
+### Reproduce
+
+```bash
+pip install torch torchvision remotezip matplotlib   # plus the repo's own requirements
+python scripts/ssl_fetch_unlabeled.py    # ~3.3 GB of camera-2 PNGs from the KITTI raw zips
+python scripts/ssl_prepare.py            # 848x256 frame cache + projected 2D labels
+bash scripts/ssl_reproduce.sh            # 6 pretraining + 46 fine-tuning runs, then results/ssl/RESULTS.md
+pytest -q tests/test_ssl.py              # CPU only: augmentation shapes, loss sanity, split leakage, 2D AP
+```
+
+Credits: KITTI raw (Geiger et al., IJRR 2013, CC BY-NC-SA 3.0); the figures in `results/ssl/figures/` contain no images. ImageNet-supervised ResNet-18 weights from torchvision (BSD-3-Clause; He et al., CVPR 2016). Methods: SimCLR (Chen et al., ICML 2020), DINO (Caron et al., ICCV 2021), FCOS (Tian et al., ICCV 2019).
+
 ## Setup
 
 Tested on Ubuntu 24.04 (WSL2) with Python 3.12.3, ROS 2 Jazzy and an NVIDIA driver with CUDA 12 support.
@@ -266,4 +353,4 @@ GPU benchmarks, TensorRT and the KITTI evaluation are **not** run in CI, because
 
 ## Licence
 
-Code: MIT ([LICENSE](LICENSE)). The KITTI data and figures derived from it are CC BY-NC-SA 3.0. The PointPillars weights are from mmdetection3d (Apache-2.0); the Faster R-CNN weights are from torchvision (BSD-3-Clause).
+Code: MIT ([LICENSE](LICENSE)). The KITTI data and figures derived from it are CC BY-NC-SA 3.0. The PointPillars weights are from mmdetection3d (Apache-2.0); the Faster R-CNN and ImageNet ResNet-18 weights are from torchvision (BSD-3-Clause). No pretrained or self-supervised checkpoints are committed.
