@@ -1,4 +1,4 @@
-# Self-supervised pretraining study (DINO, ResNet-18) on KITTI raw camera frames.
+# Self-supervised pretraining study (SimCLR main, DINO comparison; ResNet-18) on KITTI raw camera frames.
 #
 # All splits are by drive. The downstream test drives are never used for
 # pretraining or for choosing any setting; scripts check this before training.

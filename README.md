@@ -219,6 +219,7 @@ Frozen trunk (only FPN + heads trained, 100% labels, **1 seed**): random 19.2, S
 * **Schedule length**: 1,000 steps did as well as 3,000 steps (24.1 ± 3.8 vs 22.9 ± 0.5). Lower pretraining loss did not translate into a better detector here.
 * **Colour augmentation**: without colour jitter/grayscale the contrastive task gets easy (final positive top-1 0.80 vs 0.52; lower loss) and AP@0.7 drops to 18.3 ± 0.9. The AP@0.5 column does not show the same drop.
 * **Method**: DINO ended up between random and SimCLR on AP@0.7.
+* The AP@0.5 column does not follow the AP@0.7 column: the main SimCLR run has the lowest AP@0.5 of all SSL variants (44.9) and the shorter schedule the highest (53.0), and several seed spreads are 3–5 points. Read the ablations as noisy; none of the differences between SSL variants is established by three seeds.
 * Every SSL variant is above random init on both metrics at 10% labels, and every one is far below ImageNet.
 
 ### What did not work (and what it taught)
@@ -229,9 +230,10 @@ Frozen trunk (only FPN + heads trained, 100% labels, **1 seed**): random 19.2, S
 ### Limitations
 
 * Small scale: 4,757 frames, ResNet-18, 160 px crops, 1.97 GPU-hours of pretraining on a laptop GPU. ImageNet weights saw 1.28M labelled images.
-* Labels are projected 3D tracklet boxes, not hand-drawn 2D boxes, and only 3 test drives (550 frames, 1,665 car boxes before filtering) from the same day. Pedestrian and cyclist results are not usable.
-* One fine-tuning recipe, chosen before the runs and not tuned per init. A schedule tuned for SSL init (e.g. a lower trunk learning rate) might change the ranking against random init at 100% labels.
+* Labels are projected 3D tracklet boxes (the image-space hull of the 3D box), not hand-drawn 2D boxes, so they are looser than KITTI object-benchmark boxes and AP@0.7 is harsher than on the official benchmark. The tracklets have no DontCare regions, so a detection of an unannotated (e.g. distant) object counts as a false positive. The evaluator otherwise follows the devkit: 40 recall points, Moderate = height > 25 px, occlusion ≤ 1, truncation ≤ 0.3 (truncation computed from the projection), Van ignored for Car. Only 3 test drives (550 frames, 1,665 car boxes before filtering) from the same day. Pedestrian and cyclist results are not usable.
+* One fine-tuning recipe, chosen before the runs and not tuned per init. Disclosure: before the runs, one 250-step ImageNet-init fine-tuning pilot was run to time a fine-tuning run, and its evaluation ran on the test drives. All 46 fine-tuning runs in the tables were made after all 6 pretraining runs had finished, so no pretraining method, setting or step count was chosen from detection scores; the SimCLR-over-DINO choice came from the pretraining diagnostics of the DINO pilots. There is no separate validation drive, so the test drives are the only held-out evaluation. A schedule tuned for SSL init (e.g. a lower trunk learning rate) might change the ranking against random init at 100% labels.
 * The frozen-trunk rows have one seed.
+* Runs are not bit-reproducible (`cudnn.benchmark`, fp16 autocast, non-deterministic CUDA kernels). Re-running the 9 runs at 10% labels with the same seeds gave cell means of 9.7 / 45.4 / 23.8 Car AP@0.7 (random / ImageNet / SimCLR) against 9.7 / 46.4 / 22.9 in the table; single runs moved by up to 3.8 points (AP@0.7) and 3.2 points (AP@0.5). So the seed std in the tables understates the run-to-run noise. Details: [`results/ssl/rerun_10pct/`](results/ssl/rerun_10pct/README.md).
 * The 1,200-step fine-tuning budget repeats the 7 frames of the 1% subset hundreds of times; at 1% every init overfits.
 
 ### Reproduce
