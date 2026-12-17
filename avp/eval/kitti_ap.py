@@ -1,4 +1,4 @@
-"""KITTI-style 3D / BEV average precision (40 recall positions).
+"""KITTI-style 3D / BEV / 2D average precision (40 recall positions).
 
 This is a numpy port of the matching logic in the KITTI object devkit
 (``eval.cpp``, as packaged in the widely used ``kitti_object_eval_python``):
@@ -24,6 +24,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from ..box_ops import bev_iou, boxes_to_bev, iou3d
+from ..geometry import iou_2d
 
 MIN_HEIGHT = (40, 25, 25)
 MAX_OCCLUSION = (0, 1, 2)
@@ -183,6 +184,8 @@ def overlaps_for(metric: str, gt_boxes: np.ndarray, dt_boxes: np.ndarray) -> np.
         return bev_iou(boxes_to_bev(gt_boxes), boxes_to_bev(dt_boxes))
     if metric == "3d":
         return iou3d(gt_boxes, dt_boxes)
+    if metric == "2d":  # axis-aligned image boxes [N, 4] (x1, y1, x2, y2)
+        return iou_2d(gt_boxes, dt_boxes)
     raise ValueError(metric)
 
 
