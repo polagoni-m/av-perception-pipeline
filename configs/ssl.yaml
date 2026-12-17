@@ -1,0 +1,47 @@
+# Self-supervised pretraining study (DINO, ResNet-18) on KITTI raw camera frames.
+#
+# All splits are by drive. The downstream test drives are never used for
+# pretraining or for choosing any setting; scripts check this before training.
+cache_dir: ~/data/av/ssl_cache            # resized frame cache (not committed)
+labeled_root: ~/data/av/kitti_raw         # the 7 tracklet-labelled drives used by the rest of this repo
+manifest: data_manifest/manifest.csv      # frames of those drives (every 2nd frame)
+unlabeled_root: ~/data/av/kitti_raw_unlabeled
+base_url: https://s3.eu-central-1.amazonaws.com/avg-kitti
+unlabeled_frame_step: 3                   # keep every 3rd frame (10 Hz -> 3.3 Hz) of the unlabelled drives
+
+downstream:
+  # 2D detection with projected tracklet boxes. Test drives were chosen so that they
+  # contain pedestrians and cyclists (0014, 0039) as well as cars.
+  train: [2011_09_26_drive_0009_sync, 2011_09_26_drive_0017_sync, 2011_09_26_drive_0023_sync, 2011_09_26_drive_0093_sync]
+  test: [2011_09_26_drive_0014_sync, 2011_09_26_drive_0032_sync, 2011_09_26_drive_0039_sync]
+
+# Extra KITTI raw drives used only as unlabelled images for pretraining (camera 2 only).
+unlabeled_drives:
+  - 2011_09_26_drive_0001_sync
+  - 2011_09_26_drive_0005_sync
+  - 2011_09_26_drive_0011_sync
+  - 2011_09_26_drive_0013_sync
+  - 2011_09_26_drive_0015_sync
+  - 2011_09_26_drive_0018_sync
+  - 2011_09_26_drive_0019_sync
+  - 2011_09_26_drive_0022_sync
+  - 2011_09_26_drive_0028_sync
+  - 2011_09_26_drive_0035_sync
+  - 2011_09_26_drive_0036_sync
+  - 2011_09_26_drive_0051_sync
+  - 2011_09_26_drive_0056_sync
+  - 2011_09_26_drive_0057_sync
+  - 2011_09_26_drive_0059_sync
+  - 2011_09_26_drive_0061_sync
+  - 2011_09_26_drive_0064_sync
+  - 2011_09_26_drive_0070_sync
+  - 2011_09_26_drive_0084_sync
+  - 2011_09_26_drive_0086_sync
+  - 2011_09_26_drive_0087_sync
+  - 2011_09_26_drive_0091_sync
+  - 2011_09_26_drive_0095_sync
+  - 2011_09_26_drive_0096_sync
+  - 2011_09_26_drive_0101_sync
+  - 2011_09_26_drive_0104_sync
+  - 2011_09_26_drive_0106_sync
+  - 2011_09_26_drive_0117_sync
