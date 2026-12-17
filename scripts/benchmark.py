@@ -127,11 +127,12 @@ def match_boxes(ref, other, thr=0.5):
     iou = bev_iou(boxes_to_bev(ref.boxes), boxes_to_bev(other.boxes))
     iou = np.where(ref.labels[:, None] == other.labels[None, :], iou, 0)
     pairs, used = [], set()
-    for i in np.argsort(-ref.scores):
-        j = int(np.argmax(iou[i]))
-        if iou[i, j] >= thr and j not in used:
+    for i in np.argsort(-ref.scores, kind="stable"):
+        j = int(np.argmax(iou[i]))  # best box among those not yet matched
+        if iou[i, j] >= thr:
             used.add(j)
             pairs.append((i, j, iou[i, j]))
+            iou[:, j] = -1.0
     return pairs, len(ref) - len(pairs), len(other) - len(used)
 
 

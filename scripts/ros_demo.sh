@@ -8,7 +8,7 @@ set -eo pipefail
 cd "$(dirname "$0")/.."
 REPO=$(pwd)
 export AVP_PYTHON=${AVP_PYTHON:-$(command -v python)}
-WORK=$(python -c "import yaml,os;print(os.path.expanduser(yaml.safe_load(open('configs/pipeline.yaml'))['work_dir']))")
+WORK=${AVP_WORK_DIR:-$(python -c "import yaml,os;print(os.path.expanduser(yaml.safe_load(open('configs/pipeline.yaml'))['work_dir']))")}
 ONNX="$WORK/pointpillars.onnx"
 set +u
 source /opt/ros/jazzy/setup.bash

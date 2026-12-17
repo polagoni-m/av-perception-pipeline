@@ -5,8 +5,11 @@
 ``int8mixed``  the pillar feature net and the detection head are pinned to FP16;
                only the 2D backbone and neck run in INT8.
 
-INT8 uses post-training entropy calibration (IInt8EntropyCalibrator2) on frames
-from the *tune* split only; the test split is never seen during calibration.
+INT8 uses post-training calibration on frames from the *tune* split only; the
+test split is never seen during calibration. The calibrator is set by
+``deploy.int8_calibrator``: ``minmax`` (IInt8MinMaxCalibrator, the default) or
+``entropy`` (IInt8EntropyCalibrator2). MinMax was chosen because entropy
+calibration collapsed Cyclist AP on the tune split (results/history/).
 Under dynamic shapes TensorRT calibrates at the optimisation profile's OPT
 shape, so calibration batches are padded or truncated to ``trt_opt_pillars``
 pillars. Padding pillars have zero points; they all land in BEV cell (0, 0),

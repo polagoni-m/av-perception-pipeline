@@ -29,6 +29,7 @@ camera:
 
 fusion:                       # defaults; scripts/tune_fusion.py writes the tuned values
   params_file: results/fusion_params.yaml
+  merge_riders: true          # v2; the v1 design (results/history/) had no rider merging
   grid:
     camera_weight: [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]
     miss_penalty: [0.3, 0.5, 0.7, 1.0]

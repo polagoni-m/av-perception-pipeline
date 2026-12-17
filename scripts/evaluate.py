@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""KITTI-style AP on the held-out *test* split: LiDAR-only vs late fusion.
+"""KITTI-style AP: LiDAR-only vs late fusion (default: the held-out *test* split).
 
 Writes results/ap_table.csv, results/ap_table.md and appends to
-results/experiments.csv.
+results/experiments.csv. With ``--split tune`` (or ``--tag NAME``) the tables are
+written to results/ap_table_<tag>.{csv,md} instead, e.g. to compare fusion
+variants on the tune split without looking at the test split.
 """
 
 from __future__ import annotations
@@ -30,12 +32,15 @@ def main() -> None:
     ap.add_argument("--config", default=str(REPO / "configs" / "pipeline.yaml"))
     ap.add_argument("--split", default="test")
     ap.add_argument("--set", nargs="*", default=[])
+    ap.add_argument("--tag", default=None, help="output suffix: results/ap_table_<tag>.{csv,md} (default: the split name unless it is 'test')")
     a = ap.parse_args()
+    tag = a.tag if a.tag is not None else ("" if a.split == "test" else a.split)
+    stem = "ap_table" + (f"_{tag}" if tag else "")
     cfg = load_config(a.config, a.set)
     res_dir = REPO / cfg["results_dir"]
 
     params = yaml.safe_load((REPO / cfg["fusion"]["params_file"]).read_text())["params"]
-    fcfg = FusionConfig.from_dict(params)
+    fcfg = FusionConfig.from_dict({**params, "merge_riders": bool(cfg["fusion"].get("merge_riders", True))})
 
     frames, gts = frames_gt(dataset(cfg, a.split))
     lid = run_lidar(cfg, a.split, "torch")
@@ -55,17 +60,17 @@ def main() -> None:
                 "delta": round(rf["ap"] - rl["ap"], 2),
             }
         )
-    with open(res_dir / "ap_table.csv", "w", newline="") as f:
+    with open(res_dir / f"{stem}.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(table[0].keys()))
         w.writeheader()
         w.writerows(table)
 
     d = data_cfg(cfg)
     lines = [
-        f"# KITTI-style AP|R40 on the held-out test split ({len(frames)} frames, drives {', '.join(d['splits'][a.split])}, every {d['frame_step']}nd frame)",
+        f"# KITTI-style AP|R40 on the {'held-out test' if a.split == 'test' else a.split} split ({len(frames)} frames, drives {', '.join(d['splits'][a.split])}, every {d['frame_step']}nd frame)",
         "",
         "LiDAR-only = pretrained PointPillars (PyTorch FP32). Fused = LiDAR boxes re-scored by the COCO Faster R-CNN camera detector,",
-        f"fusion parameters chosen on the tune split: `{json.dumps(params)}`.",
+        f"fusion parameters chosen on the tune split: `{json.dumps(params)}`, rider merging {'on' if fcfg.merge_riders else 'off'}.",
         "",
         "| Class | IoU | Metric | Easy (LiDAR / fused) | Moderate (LiDAR / fused) | Hard (LiDAR / fused) | GT (E/M/H) |",
         "|---|---|---|---|---|---|---|",
@@ -86,12 +91,12 @@ def main() -> None:
         f"Per-frame CPU stages during this run (PyTorch backend): FOV crop + voxelization p50 {summarize_ms([x['pre_ms'] for x in t])['p50']:.1f} ms, "
         f"NMS/post p50 {summarize_ms([x['post_ms'] for x in t])['p50']:.1f} ms; pillars per frame p50 {int(np.median([x['pillars'] for x in t]))}.",
     ]
-    (res_dir / "ap_table.md").write_text("\n".join(lines) + "\n")
+    (res_dir / f"{stem}.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 
     log_experiment(
         {
-            "run": "evaluate",
+            "run": "evaluate" + (f"-{tag}" if tag else ""),
             "split": a.split,
             "frames": len(frames),
             "backend": "torch-fp32",

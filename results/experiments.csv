@@ -15,3 +15,13 @@ time,commit,run,split,frames,backend,config_hash,fusion_params,car_3d_mod_lidar,
 2026-12-12 23:00:27,51ce025,benchmark,test,,trt-int8,bfd7ef45f1,,84.97,,,,7.13,8.82
 2026-12-12 23:00:27,51ce025,benchmark,test,,trt-int8mixed,bfd7ef45f1,,85.27,,,,6.52,8.04
 2026-12-12 23:00:27,51ce025,benchmark,test,,ort-cpu-fp32,bfd7ef45f1,,87.5,,,,343.53,389.76
+2026-12-12 23:51:15,d65e64d,evaluate,test,1069,torch-fp32,03584612fc,"{""camera_weight"": 0.8, ""miss_penalty"": 0.5, ""iou_min"": 0.5}",87.5,87.63,94.02,94.28,,
+2026-12-12 23:51:31,d65e64d,evaluate-tune,tune,214,torch-fp32,03584612fc,"{""camera_weight"": 0.8, ""miss_penalty"": 0.5, ""iou_min"": 0.5}",61.83,62.55,79.09,80.37,,
+2026-12-12 23:51:46,d65e64d,evaluate-tune_fusion_v1,tune,214,torch-fp32,cf2a8f9391,"{""camera_weight"": 0.6, ""miss_penalty"": 0.3, ""iou_min"": 0.5}",61.83,62.42,79.09,80.22,,
+2026-12-13 00:18:44,d65e64d,benchmark,test,,torch-fp32,03584612fc,,87.5,,,,35.91,77.83
+2026-12-13 00:18:44,d65e64d,benchmark,test,,ort-cuda-fp32,03584612fc,,87.5,,,,37.31,58.02
+2026-12-13 00:18:44,d65e64d,benchmark,test,,trt-fp32,03584612fc,,87.5,,,,20.04,25.36
+2026-12-13 00:18:44,d65e64d,benchmark,test,,trt-fp16,03584612fc,,87.43,,,,11.01,20.62
+2026-12-13 00:18:44,d65e64d,benchmark,test,,trt-int8,03584612fc,,84.97,,,,8.73,26.36
+2026-12-13 00:18:44,d65e64d,benchmark,test,,trt-int8mixed,03584612fc,,85.25,,,,8.48,26.35
+2026-12-13 00:18:44,d65e64d,benchmark,test,,ort-cpu-fp32,03584612fc,,87.5,,,,400.46,435.36
