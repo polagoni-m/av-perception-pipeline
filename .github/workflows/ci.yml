@@ -17,7 +17,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install ruff==0.17.7 pytest==8.3.4
-          pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cpu
           pip install onnx==1.17.0 onnxruntime==1.22.0
           pip install -e .
           python -c "import avp.box_ops as b; assert b.HAVE_CPP, 'C++ extension missing'"
@@ -25,7 +25,7 @@ jobs:
         run: |
           ruff check .
           ruff format --check .
-      - name: Unit tests (geometry, fusion, metrics, manifest, ONNX vs PyTorch on CPU)
+      - name: Unit tests (geometry, fusion, metrics, manifest, ONNX vs PyTorch, SSL augmentation / DINO loss / split leakage / 2D AP on CPU)
         run: pytest -q -rs
       - name: Unit tests with the pure-Python fallbacks
         run: AVP_DISABLE_CPP=1 pytest -q tests/test_box_ops.py tests/test_kitti_ap.py tests/test_fusion.py
